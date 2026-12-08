@@ -6,3 +6,5 @@ langdetect
 opencc-python-reimplemented
 openai
 python-dotenv
+holidays>=0.60
+requests

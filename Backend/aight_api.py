@@ -93,4 +93,14 @@ def make_prompt(q:PromptRequest):
         r.raise_for_status()
         return {'text':r.json()['choices'][0]['message']['content']}
     except Exception:raise HTTPException(502,'AI 프롬프트 생성 실패')
+from .holiday_service import router as holiday_router
+app.include_router(holiday_router)
+# AIGHT_UPDATE_20261207_V3
+from .native_holidays import router as aight_native_holiday_router
+app.include_router(aight_native_holiday_router)
+
+# AIGHT_UPDATE_20261208_V6
+from .aight_reset_v6 import router as aight_reset_v6_router
+app.include_router(aight_reset_v6_router)
 app.mount('/', StaticFiles(directory=ROOT/'Frontend',html=True),name='frontend')
+
