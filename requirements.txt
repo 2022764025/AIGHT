@@ -1,6 +1,10 @@
-streamlit>=1.50
+fastapi
+uvicorn
+python-multipart
+pandas
+langdetect
+opencc-python-reimplemented
 openai
 python-dotenv
-pytest
-altair
-pandas
+holidays>=0.60
+requests
