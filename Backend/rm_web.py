@@ -9,6 +9,7 @@ from pydantic import BaseModel
 router=APIRouter(prefix='/api/rm')
 F=Path(__file__).resolve().parents[1]/'data'/'rm'
 HOTELS={'아르반호텔':('Arban Hotel Busan','arban|아르반'),'라이온호텔':('Lion Hotel Seomyeon Busan','lion|라이온'),'하운드호텔':('Hound Hotel Seomyeon Busan','hound|하운드'),'레니스호텔':('Lenith Hotel Seomyeon Busan','lenith|레니스'),'덴바스타호텔':('Denbasta Central Hotel Seomyeon','denbasta|덴바스타')}
+HOTELS['부산비즈니스호텔'] = ('Busan Business Hotel Seomyeon', 'business|비즈니스')
 class Query(BaseModel):
     start:date
     end:date

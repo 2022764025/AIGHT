@@ -102,5 +102,7 @@ app.include_router(aight_native_holiday_router)
 # AIGHT_UPDATE_20261208_V6
 from .aight_reset_v6 import router as aight_reset_v6_router
 app.include_router(aight_reset_v6_router)
+from .image_prompt_v8 import router as image_prompt_v8_router
+app.include_router(image_prompt_v8_router)
 app.mount('/', StaticFiles(directory=ROOT/'Frontend',html=True),name='frontend')
 
