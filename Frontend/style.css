@@ -496,3 +496,11 @@
 .aight-v19-platforms .aight-v19-platform-status.running{color:#087e91}
 .aight-v19-platforms .aight-v19-platform-status.complete{color:#26764a}
 @media(max-width:650px){.aight-v19-platforms{overflow-x:auto}.aight-v19-platforms .aight-v17-platform-head,.aight-v19-platforms .aight-v17-platform-row{min-width:380px}.aight-v19-meta{grid-template-columns:1fr}}
+
+/* AIGHT_UI_V22 */
+.home .hero{grid-template-columns:minmax(0,1fr);justify-items:center;}
+.home .hero>div{width:100%;min-width:0;}
+.home .hero .hero-logo{display:flex;justify-content:center;align-items:center;line-height:1;margin:0 auto;}
+.home .hero .aight-main-logo{display:block;width:min(100%,760px);height:auto;max-height:32vh;object-fit:contain;mix-blend-mode:normal;}
+.aight-v8-image .aight-v8-reference{display:flex;align-items:center;justify-content:center;padding:12px;margin:8px 0 16px;min-width:0;}
+.aight-v8-image .aight-v8-reference img.aight-v13-reference{display:block;width:100%;max-width:560px;height:auto;max-height:250px;object-fit:contain;margin:auto;}

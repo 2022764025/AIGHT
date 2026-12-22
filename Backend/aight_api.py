@@ -104,5 +104,8 @@ from .aight_reset_v6 import router as aight_reset_v6_router
 app.include_router(aight_reset_v6_router)
 from .image_prompt_v8 import router as image_prompt_v8_router
 app.include_router(image_prompt_v8_router)
+# AIGHT_APIFY_V21
+from .apify_v21 import router as apify_v21_router
+app.include_router(apify_v21_router)
 app.mount('/', StaticFiles(directory=ROOT/'Frontend',html=True),name='frontend')
 

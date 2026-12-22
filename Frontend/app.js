@@ -36,7 +36,7 @@ async function api(url, body) { let r = await fetch(url, body === undefined ? {}
 function group() { return menus.find(([k, t, sub]) => k === page || sub.some(([a, b, children]) => a === page || children?.some(([x]) => x === page)))?.[0] || 'home' }
 function fly(items) { return `<div class="fly">${items.map(([k, t, children]) => `<div class="sub-item"><button ${children ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${t}${children ? ' <span class="chev-sub">›</span>' : ''}</button>${children ? fly(children) : ''}</div>`).join('')}</div>` }
 function sidebar() { return `<aside class="sidebar"><div class="brand">AIGHT</div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div><nav class="nav">${menus.map(([k, t, sub]) => `<div class="nav-item" data-group="${k}"><button class="nav-button ${group() === k ? 'active' : ''}" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${icon(k)}<span class="nav-text">${t}</span>${sub.length ? '<span class="chev">›</span>' : ''}</button>${sub.length ? fly(sub) : ''}</div>`).join('')}</nav></aside>` }
-function home() { let desc = ['고객 리뷰 수집 및 분석', '경쟁 호텔 객실 요금 비교', '맞춤형 홍보 프롬프트 생성 및 관리', '아리 & 루 이미지 생성 프롬프트 제작', '국가별 공휴일 및 연휴 확인']; return `<main class="home"><div class="hero"><img src="assets/ari_main.png" alt="아리"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo">AIGHT</div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div><img src="assets/ru_main.png" alt="루"></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k, t, sub], i) => `<div class="home-nav-item"><button class="home-card" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}><span class="badge-icon">${icon(k)}</span><span class="arrow">↗</span><h3>${t}</h3></button>${sub.length ? fly(sub) : ''}</div>`).join('')}</div></main>` }
+function home() { let desc = ['고객 리뷰 수집 및 분석', '경쟁 호텔 객실 요금 비교', '맞춤형 홍보 프롬프트 생성 및 관리', '아리 & 루 이미지 생성 프롬프트 제작', '국가별 공휴일 및 연휴 확인']; return `<main class="home"><div class="hero"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo"><img class="aight-main-logo" src="assets/aight_logo.png" alt="AIGHT"></div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k, t, sub], i) => `<div class="home-nav-item"><button class="home-card" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}><span class="badge-icon">${icon(k)}</span><span class="arrow">↗</span><h3>${t}</h3></button>${sub.length ? fly(sub) : ''}</div>`).join('')}</div></main>` }
 function select(id, opts, val) { return `<select class="field" id="${id}">${val === '' ? '<option value="" disabled selected>선택하세요</option>' : ''}${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` }
 function reviewCard(title, r, bad) { return `<div class="review-card"><h3><span class="dot ${bad ? 'bad' : ''}"></span>${title}</h3>${r ? `<div class="small">${esc(r['작성일'])} / ${esc(r['출처'])} / ${esc(r['평점'])}점</div><div class="review-text">${esc(r['리뷰 원문'])}</div>${r['리뷰 번역문'] ? `<div class="review-text">번역: ${esc(r['리뷰 번역문'])}</div>` : ''}` : `<div class="small">${bad ? '부정적인' : '긍정적인'} 대표 리뷰 원문 및 번역<br>작성일 / 플랫폼 / 평점</div>`}</div>` }
 function review(){return `<h1>리뷰 분석</h1><div class="aight-v17-review-grid">${aightV19ReviewCollect()}</div><div class="section-head"><h2>리뷰 분석 결과</h2></div><div class="filters"><div class="tabs">${platforms.map(p=>`<button class="tab ${p===(platform||platforms[0])?'active':''}" data-platform="${p}">${p}</button>`).join('')}</div>${select('lang',langs,lang)}</div><div id="summary">${summaryHTML()}</div>`;}
@@ -1127,10 +1127,12 @@ var aightV19Names=['Google Maps','Tripadvisor','Trip.com'];
 var aightV19Jobs={review:{state:'idle',message:'',platforms:{}},rm:{state:'idle',message:'',rows:[]}};
 var aightV19Busy='',aightV19Credit=null;
 // UI-only hook. A future server-side integration must supply real results.
-async function aightV19Transport(kind,params){throw new Error('Apify API 미연동');}
+async function aightV19Transport(kind,params){
+    return api('/api/apify/'+kind,params);
+}
 function aightV19Status(kind){
     const job=aightV19Jobs[kind];
-    return ({idle:'대기',running:'연동 확인 중',complete:'완료',error:'오류'})[job.state];
+    return ({idle:'대기',running:'수집 중',complete:'완료',error:'오류'})[job.state];
 }
 function aightV19Meta(kind){
     const job=aightV19Jobs[kind], busy=aightV19Busy;
@@ -1138,13 +1140,13 @@ function aightV19Meta(kind){
 }
 function aightV19ReviewCollect(){
     const j=aightV19Jobs.review;
-    return `<section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3><button type="button" class="primary aight-v17-pending" id="aightCollectReviews" ${aightV19Busy?'disabled':''}>${aightV19Busy==='review'?'연동 확인 중…':'전체 리뷰 수집'}</button></div><div class="aight-v17-platforms aight-v19-platforms" role="table" aria-label="플랫폼별 수집 현황"><div class="aight-v17-platform-head" role="row"><span role="columnheader">플랫폼</span><span role="columnheader">마지막 수집일</span><span role="columnheader">신규 리뷰</span><span role="columnheader">수집 상태</span></div>${aightV19Names.map(name=>{
+    return `<section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3><button type="button" class="primary aight-v17-pending" id="aightCollectReviews" ${aightV19Busy?'disabled':''}>${aightV19Busy==='review'?'수집 중…':'전체 리뷰 수집'}</button></div><div class="aight-v17-platforms aight-v19-platforms" role="table" aria-label="플랫폼별 수집 현황"><div class="aight-v17-platform-head" role="row"><span role="columnheader">플랫폼</span><span role="columnheader">마지막 수집일</span><span role="columnheader">신규 리뷰</span><span role="columnheader">수집 상태</span></div>${aightV19Names.map(name=>{
         const p=j.platforms[name]||{};
-        return `<div class="aight-v17-platform-row" role="row"><strong role="cell">${esc(name)}</strong><span role="cell">${esc(aightV18Date(p.lastCollectedAt))}</span><span role="cell">${Number.isInteger(p.newCount)&&p.newCount>=0?p.newCount.toLocaleString('ko-KR')+'개':'—'}</span><span role="cell" class="aight-v19-platform-status ${j.state}">${j.state==='running'?'연동 확인 중':j.state==='error'?'오류':esc(p.status||'대기')}</span></div>`;
+        return `<div class="aight-v17-platform-row" role="row"><strong role="cell">${esc(name)}</strong><span role="cell">${esc(aightV18Date(p.lastCollectedAt))}</span><span role="cell">${Number.isInteger(p.newCount)&&p.newCount>=0?p.newCount.toLocaleString('ko-KR')+'개':'—'}</span><span role="cell" class="aight-v19-platform-status ${j.state}">${j.state==='running'?'수집 중':j.state==='error'?'오류':esc(p.status||'대기')}</span></div>`;
     }).join('')}</div>${aightV19Meta('review')}</section>`;
 }
 function aightV19RMPage(){
-    return `<h1>호텔 요금 비교</h1><section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>객실 요금 조회</h3></div><div class="aight-v17-rm-dates"><label for="aightRMStart">체크인<input class="field" type="date" id="aightRMStart" value="${esc(aightV17Stay.start)}" ${aightV19Busy?'disabled':''}></label><label for="aightRMEnd">체크아웃<input class="field" type="date" id="aightRMEnd" value="${esc(aightV17Stay.end)}" ${aightV19Busy?'disabled':''}></label><button type="button" class="primary aight-v17-pending" id="aightRMCompare" ${aightV19Busy?'disabled':''}>${aightV19Busy==='rm'?'연동 확인 중…':'요금 비교'}</button></div>${aightV19Meta('rm')}</section><div class="section-head"><h2>호텔별 최저가</h2></div><div id="rmResults">${aightV17RMResults(aightV19Jobs.rm.rows)}</div>`;
+    return `<h1>호텔 요금 비교</h1><section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>객실 요금 조회</h3></div><div class="aight-v17-rm-dates"><label for="aightRMStart">체크인<input class="field" type="date" id="aightRMStart" value="${esc(aightV17Stay.start)}" ${aightV19Busy?'disabled':''}></label><label for="aightRMEnd">체크아웃<input class="field" type="date" id="aightRMEnd" value="${esc(aightV17Stay.end)}" ${aightV19Busy?'disabled':''}></label><button type="button" class="primary aight-v17-pending" id="aightRMCompare" ${aightV19Busy?'disabled':''}>${aightV19Busy==='rm'?'수집 중…':'요금 비교'}</button></div>${aightV19Meta('rm')}</section><div class="section-head"><h2>호텔별 최저가</h2></div><div id="rmResults">${aightV17RMResults(aightV19Jobs.rm.rows)}</div>`;
 }
 function aightV19Refresh(){if(page==='review'||page==='rm')render();}
 async function aightV19Run(kind,params={}){
@@ -1153,14 +1155,14 @@ async function aightV19Run(kind,params={}){
     if(kind==='rm'&&(!params.start||!params.end||params.start<aightCalToday()||params.end<=params.start)){
         j.state='error';j.message='체크인 및 체크아웃 날짜를 확인하세요.';j.rows=[];aightV19Refresh();return;
     }
-    aightV19Busy=kind;j.state='running';j.message='연동 확인 중…';if(kind==='rm')j.rows=[];
+    aightV19Busy=kind;j.state='running';j.message='수집 중…';if(kind==='rm')j.rows=[];
     aightV19Refresh();
     try{
         const r=await aightV19Transport(kind,params);
         if(!r||r.ok!==true||(kind==='rm'&&!Array.isArray(r.rows))||(kind==='review'&&(!r.platforms||typeof r.platforms!=='object')))throw Error('수집 결과 확인 불가');
         if(Number.isFinite(r.credit)&&r.credit>=0)aightV19Credit=r.credit;
-        if(kind==='review'){j.platforms=r.platforms;keys=Array.isArray(r.keys)?r.keys.filter(k=>typeof k==='string'&&k):[];summary={};insight=null;++seq;if(page==='review')updateSummary();}else j.rows=r.rows;
-        j.state='complete';j.message='수집 완료';
+        if(kind==='review'){await refresh();j.platforms=r.platforms;keys=Array.isArray(r.keys)?r.keys.filter(k=>typeof k==='string'&&k):[];summary={};insight=null;++seq;if(page==='review')updateSummary();}else j.rows=r.rows;
+        j.state='complete';j.message=r.message||'수집 완료';
     }catch(e){j.state='error';j.message=e.message||'수집 오류';}
     finally{aightV19Busy='';aightV19Refresh();}
 }
@@ -1188,3 +1190,58 @@ function aightV19BindRM(){
     start.onchange=()=>sync(true);end.onchange=()=>sync(true);sync();
     btn.onclick=()=>{sync();return aightV19Run('rm',{...aightV17Stay});};
 }
+
+// AIGHT_APIFY_V21
+(async function aightApifyInitialStatus(){
+    try{
+        const r=await api('/api/apify/status');
+        if(aightV19Busy)return;
+        if(Number.isFinite(r.credit))aightV19Credit=r.credit;
+        aightV19Jobs.review.platforms=Object.fromEntries(['Google Maps','Tripadvisor','Trip.com'].map(n=>[n,{lastCollectedAt:null,newCount:0,status:'대기'}]));
+        if(!keys.length&&Array.isArray(r.keys))keys=r.keys;
+        aightV19Refresh();
+        if(page==='review')updateSummary();
+    }catch(e){}
+})();
+
+// AIGHT_USER_TOKEN_V24
+(() => {
+  let token = '';
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, location.href);
+    if (url.origin === location.origin && url.pathname.startsWith('/api/apify/')) {
+      const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+      if(token) headers.set('X-Aight-Apify-Token', token);
+      return originalFetch(input, {...init, headers});
+    }
+    return originalFetch(input, init);
+  };
+  const button = document.createElement('button');
+  button.type='button'; button.textContent='API 연결';
+  button.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9999;padding:10px 16px;border:1px solid #087e91;border-radius:8px;background:#fff;color:#087e91;font:inherit;cursor:pointer';
+  const dialog=document.createElement('dialog');
+  dialog.style.cssText='width:min(420px,90vw);border:1px solid #ddd;border-radius:12px;padding:24px;color:#263536';
+  dialog.innerHTML='<h3>Apify API 연결</h3><p>본인의 API 토큰을 입력하세요.</p><input type="password" autocomplete="off" aria-label="Apify API 토큰" placeholder="Apify API 토큰" style="width:100%;box-sizing:border-box;padding:10px;margin:8px 0"><p role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-connect>연결</button><button type="button" data-delete>연결 해제</button><button type="button" data-close>닫기</button></div>';
+  const field=dialog.querySelector('input'), msg=dialog.querySelector('[role=status]'), connect=dialog.querySelector('[data-connect]');
+  function update(r){
+    aightV19Credit=Number.isFinite(r?.credit)?r.credit:null;
+    aightV19Refresh();
+  }
+  button.onclick=()=>{field.value='';msg.textContent=token?'연결됨':'미연결';dialog.showModal();};
+  connect.onclick=async()=>{
+    const candidate=field.value.trim(); if(!candidate){msg.textContent='토큰을 입력하세요.';return;}
+    if(aightV19Busy){msg.textContent='수집 완료 후 변경하세요.';return;}
+    connect.disabled=true;msg.textContent='연결 확인 중…';
+    try{
+      const response=await originalFetch('/api/apify/status',{headers:{'X-Aight-Apify-Token':candidate},cache:'no-store'});
+      const r=await response.json();
+      if(!response.ok||!Number.isFinite(r.credit))throw Error('토큰 또는 Apify 연결을 확인하세요.');
+      token=candidate;field.value='';button.textContent='API 연결됨';msg.textContent='연결 완료 / 잔여 크레딧 $'+r.credit;update(r);
+    }catch(e){msg.textContent=e.message;}finally{connect.disabled=false;}
+  };
+  dialog.querySelector('[data-delete]').onclick=()=>{if(aightV19Busy||connect.disabled)return;token='';field.value='';button.textContent='API 연결';msg.textContent='연결 해제';update(null);};
+  dialog.querySelector('[data-close]').onclick=()=>{field.value='';dialog.close();};
+  dialog.addEventListener('close',()=>{field.value='';});
+  document.body.append(button,dialog);
+})();
