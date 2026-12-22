@@ -29,7 +29,7 @@ const icons = { rm: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M
 icons.holiday = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>';
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k] || icons.prompt}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review', '리뷰 분석'], ['insight', '리뷰 인사이트']]], ['rm', '호텔 요금 비교', []], ['prompt', '프롬프트 제작', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 프롬프트', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '캐릭터 보관함']]], ['holiday', '국가별 공휴일', []]];
+const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review', '리뷰 분석'], ['insight', '리뷰 인사이트']]], ['rm', '호텔 요금 비교', []], ['prompt', '프롬프트 제작', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 프롬프트', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '프롬프트 보관함']]], ['holiday', '국가별 공휴일', []]];
 const langs = ['전체 언어', '중국어 간체', '중국어 번체', '영어', '러시아어', '일본어', '한국어', '기타']; const platforms = ['전체 플랫폼', 'Google Maps', 'Trip.com', 'Tripadvisor'];
 let page = 'home', files = [], keys = [], selected = [], confirmed = [], lang = langs[0], insLang = langs[0], platform = '', pending = [], summary = {}, insight = null, search = '', seq = 0;
 async function api(url, body) { let r = await fetch(url, body === undefined ? {} : body instanceof FormData ? { method: 'POST', body } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); let j = await r.json(); if (!r.ok) throw Error(typeof j.detail === 'string' ? j.detail : '요청 실패'); return j }
@@ -39,7 +39,7 @@ function sidebar() { return `<aside class="sidebar"><div class="brand">AIGHT</di
 function home() { let desc = ['고객 리뷰 수집 및 분석', '경쟁 호텔 객실 요금 비교', '맞춤형 홍보 프롬프트 생성 및 관리', '아리 & 루 이미지 생성 프롬프트 제작', '국가별 공휴일 및 연휴 확인']; return `<main class="home"><div class="hero"><img src="assets/ari_main.png" alt="아리"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo">AIGHT</div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div><img src="assets/ru_main.png" alt="루"></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k, t, sub], i) => `<div class="home-nav-item"><button class="home-card" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}><span class="badge-icon">${icon(k)}</span><span class="arrow">↗</span><h3>${t}</h3></button>${sub.length ? fly(sub) : ''}</div>`).join('')}</div></main>` }
 function select(id, opts, val) { return `<select class="field" id="${id}">${val === '' ? '<option value="" disabled selected>선택하세요</option>' : ''}${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` }
 function reviewCard(title, r, bad) { return `<div class="review-card"><h3><span class="dot ${bad ? 'bad' : ''}"></span>${title}</h3>${r ? `<div class="small">${esc(r['작성일'])} / ${esc(r['출처'])} / ${esc(r['평점'])}점</div><div class="review-text">${esc(r['리뷰 원문'])}</div>${r['리뷰 번역문'] ? `<div class="review-text">번역: ${esc(r['리뷰 번역문'])}</div>` : ''}` : `<div class="small">${bad ? '부정적인' : '긍정적인'} 대표 리뷰 원문 및 번역<br>작성일 / 플랫폼 / 평점</div>`}</div>` }
-function review(){return `<h1>리뷰 분석</h1><div class="aight-v17-review-grid">${aightV17ReviewCollect()}</div><div class="section-head"><h2>리뷰 분석 결과</h2></div><div class="filters"><div class="tabs">${platforms.map(p=>`<button class="tab ${p===(platform||platforms[0])?'active':''}" data-platform="${p}">${p}</button>`).join('')}</div>${select('lang',langs,lang)}</div><div id="summary">${summaryHTML()}</div>`;}
+function review(){return `<h1>리뷰 분석</h1><div class="aight-v17-review-grid">${aightV19ReviewCollect()}</div><div class="section-head"><h2>리뷰 분석 결과</h2></div><div class="filters"><div class="tabs">${platforms.map(p=>`<button class="tab ${p===(platform||platforms[0])?'active':''}" data-platform="${p}">${p}</button>`).join('')}</div>${select('lang',langs,lang)}</div><div id="summary">${summaryHTML()}</div>`;}
 function summaryHTML() { return `<div class="two"><div class="metric"><p class="small">평균 평점</p><strong>${summary.average == null ? '—' : summary.average.toFixed(2)} / 5.0</strong></div><div class="metric"><p class="small">분석 리뷰 수</p><strong>${summary.count ?? '—'}</strong></div></div><div class="two">${reviewCard('가장 호의적인 리뷰', summary.positive, false)}${reviewCard('가장 비판적인 리뷰', summary.negative, true)}</div>` }
 function rows() { return files.filter(f => (f.name + ' ' + f.platform).toLowerCase().includes(search.toLowerCase())).map(f => `<label class="file-row"><input type="checkbox" data-file="${esc(f.key)}" ${selected.includes(f.key) ? 'checked' : ''}><span class="file-icon">${icon('table')}</span><span class="file-name">${esc(f.name)}<br><span class="small">${esc(f.platform)} / 리뷰 ${f.count}개</span></span><span class="status">분석 완료</span></label>`).join('') || '<p class="small">분석된 파일이 없습니다.</p>' }
 function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${esc(insight.evidence[id]?.translation || insight.evidence[id]?.original)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과 없음</p>'}</section>`).join('')}</div>` }
@@ -48,8 +48,8 @@ function clock() { let d = new Date(); let a = document.querySelector('#date'); 
 function aightRenderOriginal() { app.innerHTML = page === 'home' ? home() : `<div class="layout">${sidebar()}<main class="content">${page === 'review' ? review() : page === 'insight' ? insightPage() : page === 'rm' ? rmPage() : page === 'holiday' ? holidayPage() : extraPage()}</main></div>`; clock(); bind(); bindExtra(); if (page === 'rm') bindRM(); if (page === 'holiday') bindHoliday() }
 async function refresh() { files = await api('/api/files'); selected = selected.filter(k => files.some(f => f.key === k)); }
 async function updateSummary() { let n = ++seq; if (!keys.length) { summary = {}; let e = document.querySelector('#summary'); if (e) e.innerHTML = summaryHTML(); return; } try { let s = await api('/api/summary', { keys, language: lang, platform: platform || platforms[0] }); if (n === seq) { summary = s; let e = document.querySelector('#summary'); if (e) e.innerHTML = summaryHTML() } } catch (e) { let m = document.querySelector('#uploadMsg'); if (m) m.textContent = e.message } }
-async function go(p) { if (['settings','delete-prompt','delete-file','reset'].includes(p)) p='home'; if (p !== page) { aightV18Edit=null;aightV18InsightCount=null;aightV18InsightPlatform='전체 플랫폼';insight=null; draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false }; characterFilter = ''; characterSelected = ''; platform = ''; lang = langs[0]; insLang = langs[0]; } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if (p === 'review' || p === 'insight' || p === 'delete-file') { try { await refresh(); if (page === p) { if(p==='review')keys=files.map(f=>f.key);render(); if (p === 'review') updateSummary() } } catch (e) { console.error(e) } } }
-function bind() { document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const item = b.parentElement, open = !item.classList.contains('menu-open'); for (const other of document.querySelectorAll('.menu-open')) { if (other !== item && !other.contains(item)) { other.classList.remove('menu-open'); other.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded','false'); } } item.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { b.blur(); go(b.dataset.go) }); let q = id => document.getElementById(id); if(page==='review')aightV18BindReview();if(page==='insight')aightV18BindInsight(); }
+async function go(p) { if (['settings','delete-prompt','delete-file','reset'].includes(p)) p='home'; if (p !== page) { aightV18Edit=null;aightV18InsightCount=null;aightV18InsightPlatform='전체 플랫폼';insight=null; draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false }; characterFilter = ''; characterSelected = ''; platform = ''; lang = langs[0]; insLang = langs[0]; } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if(p==='review')updateSummary(); }
+function bind() { document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const item = b.parentElement, open = !item.classList.contains('menu-open'); for (const other of document.querySelectorAll('.menu-open')) { if (other !== item && !other.contains(item)) { other.classList.remove('menu-open'); other.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded','false'); } } item.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { b.blur(); go(b.dataset.go) }); let q = id => document.getElementById(id); if(page==='review')aightV19BindReview();if(page==='insight')aightV18BindInsight(); }
 // New screens, based on the six supplied 1440 x 900 designs.
 // AIGHT_UPDATE_20261207_V2
 // AIGHT prompt storage v2 — keep the existing storage key and format.
@@ -58,11 +58,12 @@ const AIGHT_STORAGE_BUDGET = 4 * 1024 * 1024; // Conservative application budget
 let aightPromptReadError = false;
 function aightReadPrompts() {
     try {
+        if(aightV20MigrationError)throw Error('프롬프트 분리 실패');
         const raw = localStorage.getItem(AIGHT_PROMPT_KEY);
         const value = raw ? JSON.parse(raw) : [];
         if (!Array.isArray(value)) throw new Error('Invalid storage format');
         aightPromptReadError = false;
-        return value;
+        return value.filter(p=>!aightV20IsImage(p));
     } catch (e) {
         aightPromptReadError = true;
         return [];
@@ -82,20 +83,20 @@ function aightFormatBytes(n) {
     if (n >= 1024) return (n / 1024).toFixed(1) + ' KiB';
     return n + ' B';
 }
-function aightStorageInfo() {
-    const used = aightBytes(JSON.stringify(savedPrompts));
+function aightStorageInfo(list=savedPrompts) {
+    const used = aightBytes(JSON.stringify(list));
     try {
         const origin = aightOriginBytes();
         const remaining = Math.max(0, AIGHT_STORAGE_BUDGET - origin);
-        const average = savedPrompts.length ? Math.ceil(Math.max(1, used - 4) / savedPrompts.length) + 2 : 0;
+        const average = list.length ? Math.ceil(Math.max(1, used - 4) / list.length) + 2 : 0;
         return {used, origin, remaining, average, extra: average ? Math.floor(remaining / average) : null};
     } catch { return {used, origin:null, remaining:null, extra:null}; }
 }
-function aightStoragePanel() {
-    const s = aightStorageInfo();
+function aightStoragePanel(list=savedPrompts,readError=aightPromptReadError) {
+    const s = aightStorageInfo(list);
     const available = s.remaining === null ? '확인 불가' : aightFormatBytes(s.remaining);
     const percent = s.origin === null ? 0 : Math.min(100, s.origin / AIGHT_STORAGE_BUDGET * 100);
-    return `<section class="panel white aight-storage-panel" aria-label="프롬프트 저장 현황"><div class="aight-storage-head"><div><h3>프롬프트 저장 현황</h3></div><button type="button" class="extra-choice" id="aightPromptBackup" ${savedPrompts.length ? '' : 'disabled'}>JSON 백업</button></div><div class="aight-storage-metrics"><div><small>저장된 프롬프트</small><strong>${savedPrompts.length.toLocaleString('ko-KR')}개</strong></div><div><small>프롬프트 사용 용량</small><strong>${aightFormatBytes(s.used)}</strong></div><div><small>관리 기준 남은 용량</small><strong>${available}</strong></div><div><small>추가 저장 예상 개수</small><strong>${s.extra === null ? '산정 전' : s.extra.toLocaleString('ko-KR') + '개'}</strong></div></div><div class="aight-storage-caption"><span>전체 사용량 (관리 기준)</span><b>${s.origin === null ? '확인 불가' : aightFormatBytes(s.origin)} / 4 MiB</b></div><div class="aight-storage-track" role="progressbar" aria-label="관리 기준 사용 비율" aria-valuenow="${Math.round(percent)}" aria-valuemin="0" aria-valuemax="100"><div style="width:${percent}%"></div></div>${aightPromptReadError ? '<p class="message">기존 저장 데이터를 읽지 못했습니다. 원본 보호를 위해 저장을 중단합니다.</p>' : ''}</section>`;
+    return `<section class="panel white aight-storage-panel" aria-label="프롬프트 저장 현황"><div class="aight-storage-head"><div><h3>프롬프트 저장 현황</h3></div><button type="button" class="extra-choice" id="aightPromptBackup" ${list.length ? '' : 'disabled'}>JSON 백업</button></div><div class="aight-storage-metrics"><div><small>저장된 프롬프트</small><strong>${list.length.toLocaleString('ko-KR')}개</strong></div><div><small>프롬프트 사용 용량</small><strong>${aightFormatBytes(s.used)}</strong></div><div><small>관리 기준 남은 용량</small><strong>${available}</strong></div><div><small>추가 저장 예상 개수</small><strong>${s.extra === null ? '산정 전' : s.extra.toLocaleString('ko-KR') + '개'}</strong></div></div><div class="aight-storage-caption"><span>전체 사용량 (관리 기준)</span><b>${s.origin === null ? '확인 불가' : aightFormatBytes(s.origin)} / 4 MiB</b></div><div class="aight-storage-track" role="progressbar" aria-label="관리 기준 사용 비율" aria-valuenow="${Math.round(percent)}" aria-valuemin="0" aria-valuemax="100"><div style="width:${percent}%"></div></div>${readError ? '<p class="message">기존 저장 데이터를 읽지 못했습니다. 원본 보호를 위해 저장을 중단합니다.</p>' : ''}</section>`;
 }
 function aightPersistPrompts(next = savedPrompts) {
     if (aightPromptReadError) throw new Error('기존 데이터를 읽지 못했습니다. 원본 보호를 위해 저장을 중단합니다.');
@@ -115,14 +116,77 @@ function aightPersistPrompts(next = savedPrompts) {
         throw e;
     }
 }
-function aightExportPrompts() {
-    const blob = new Blob([JSON.stringify(savedPrompts,null,2)], {type:'application/json;charset=utf-8'});
+function aightExportPrompts(list=savedPrompts,kind='prompts') {
+    if(!Array.isArray(list))list=savedPrompts;
+    const blob = new Blob([JSON.stringify(list,null,2)], {type:'application/json;charset=utf-8'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'AIGHT_prompts_' + new Date().toLocaleDateString('sv-SE') + '.json';
+    a.download = 'AIGHT_'+kind+'_' + new Date().toLocaleDateString('sv-SE') + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// AIGHT_UPDATE_20261222_V20
+const AIGHT_IMAGE_PROMPT_KEY='aight-image-prompts';
+let aightV20MigrationError=false;
+let aightV20ImageReadError=false;
+function aightV20IsImage(p){return p?.channel==='캐릭터'||p?.imageStyle==='2D'||p?.imageStyle==='3D';}
+function aightV20RawRead(key){
+    const raw=localStorage.getItem(key),data=raw===null?[]:JSON.parse(raw);
+    if(!Array.isArray(data)||data.some(p=>!p||typeof p!=='object'||typeof p.id!=='string'))throw Error('저장 데이터 형식 오류');
+    return data;
+}
+function aightV20Migrate(){
+    try{
+        const all=aightV20RawRead(AIGHT_PROMPT_KEY),image=aightV20RawRead(AIGHT_IMAGE_PROMPT_KEY);
+        const oldImages=all.filter(aightV20IsImage);
+        if(!oldImages.length)return;
+        const merged=image.slice();
+        for(const p of oldImages){
+            const found=merged.find(x=>x.id===p.id);
+            if(found&&JSON.stringify(found)!==JSON.stringify(p))throw Error('프롬프트 ID 충돌');
+            if(!found)merged.push(p);
+        }
+        // Destination first: never remove a source record until it is safely stored.
+        const prior=localStorage.getItem(AIGHT_IMAGE_PROMPT_KEY);
+        localStorage.setItem(AIGHT_IMAGE_PROMPT_KEY,JSON.stringify(merged));
+        try{localStorage.setItem(AIGHT_PROMPT_KEY,JSON.stringify(all.filter(p=>!aightV20IsImage(p))));}
+        catch(e){
+            if(prior===null)localStorage.removeItem(AIGHT_IMAGE_PROMPT_KEY);
+            else localStorage.setItem(AIGHT_IMAGE_PROMPT_KEY,prior);
+            throw e;
+        }
+    }catch(e){aightV20MigrationError=true;}
+}
+function aightV20ReadImagePrompts(){
+    try{
+        const data=aightV20RawRead(AIGHT_IMAGE_PROMPT_KEY);
+        aightV20ImageReadError=aightV20MigrationError;
+        return data;
+    }catch(e){aightV20ImageReadError=true;return [];}
+}
+function aightV20WriteImagePrompts(next){
+    if(aightV20MigrationError||aightV20ImageReadError)throw Error('기존 저장 데이터를 읽지 못했습니다. 원본 보호를 위해 저장을 중단합니다.');
+    const value=JSON.stringify(next),previous=localStorage.getItem(AIGHT_IMAGE_PROMPT_KEY);
+    const before=previous===null?0:aightBytes(AIGHT_IMAGE_PROMPT_KEY)+aightBytes(previous);
+    const after=aightBytes(AIGHT_IMAGE_PROMPT_KEY)+aightBytes(value);
+    if(after>before&&aightOriginBytes()-before+after>AIGHT_STORAGE_BUDGET)throw Error('저장 용량을 초과했습니다.');
+    localStorage.setItem(AIGHT_IMAGE_PROMPT_KEY,value);
+    aightImagePrompts=next;
+}
+aightV20Migrate();
+let aightImagePrompts=aightV20ReadImagePrompts();
+function aightV20ImageLibrary(){return page==='character-library';}
+function aightV20LibraryItems(){return aightV20ImageLibrary()?aightImagePrompts:savedPrompts;}
+function aightV20LibraryRead(){
+    const arr=aightV20ImageLibrary()?aightV20ReadImagePrompts():aightReadPrompts();
+    if(aightV20MigrationError||(aightV20ImageLibrary()?aightV20ImageReadError:aightPromptReadError))throw Error('저장 데이터를 읽지 못했습니다.');
+    return arr;
+}
+function aightV20LibraryWrite(arr){if(aightV20ImageLibrary())aightV20WriteImagePrompts(arr);else aightPersistPrompts(arr);}
+function aightV20Filtered(){
+    return aightV20LibraryItems().filter(p=>(!promptFilter||promptFilter==='전체'||(aightV20ImageLibrary()?p.country:p.channel)===promptFilter)&&`${p.title} ${p.keywords} ${p.text}`.toLowerCase().includes(promptSearch.toLowerCase()));
 }
 
 let savedPrompts = aightReadPrompts();
@@ -167,12 +231,12 @@ ${goals[f.purpose]}
 1. ${f.language}로 작성한 게시용 완성 문안
 2. 한국어 검토용 번역
 3. 핵심 홍보 포인트 및 추가 확인이 필요한 정보`}
-function extraPage() { switch (page) { case 'prompt': return promptPage(); case 'prompt-library': return libraryPage(); case 'character-library': return characterLibraryPage(); case 'character': case 'ari': case 'ru': case 'both': return characterPage(); case 'delete-prompt': case 'delete-file': return deletionPage(); case 'reset': return resetPage();  default: return '<div class="empty"></div>' } }
+function extraPage() { switch (page) { case 'prompt': return promptPage(); case 'prompt-library': return libraryPage(); case 'character-library': return aightV18Library(); case 'character': case 'ari': case 'ru': case 'both': return characterPage(); case 'delete-prompt': case 'delete-file': return deletionPage(); case 'reset': return resetPage();  default: return '<div class="empty"></div>' } }
 function aightV6OriginalBindExtra() { if (page === 'character-library') bindCharacterLibrary(); let q = id => document.getElementById(id); let on = (id, event, fn) => { if (q(id)) q(id)[event] = fn }; let msg = t => { if (q('extraMsg')) q('extraMsg').textContent = t }; document.querySelectorAll('[data-choice]').forEach(b => b.onclick = () => { let k = b.dataset.choice, v = b.dataset.value; if (k === 'promptFilter') promptFilter = v; else if (k === 'deleteFilter') { deleteFilter = v; deleteSelection.clear() } else if (k in form) { form[k] = v; draftPrompt = ''; promptEpoch++ } else characterForm[k] = v; render() }); on('country', 'onchange', e => { form.country = e.target.value; form.language = ''; draftPrompt = ''; promptEpoch++; render() });  on('keywords', 'oninput', e => { form.keywords = e.target.value; draftPrompt = ''; promptEpoch++; let preview = document.querySelector('.extra-preview'); if (preview) { preview.classList.remove('has-content'); preview.textContent = '생성된 프롬프트가 표시됩니다.'; } if (q('savePrompt')) q('savePrompt').disabled = true; if (q('copyPrompt')) q('copyPrompt').disabled = true; if (q('copyPromptTop')) q('copyPromptTop').disabled = true; if (q('regeneratePrompt')) q('regeneratePrompt').disabled = true }); on('makePrompt', 'onclick', async () => { if (!form.channel || !form.country || !form.language || !form.purpose) return msg('콘텐츠 유형, 타깃 국가 및 언어, 홍보 목적을 선택하세요.'); if (!form.keywords.trim()) return msg('핵심 키워드를 입력하세요.'); let epoch = ++promptEpoch, f = { ...form }; let btn = q('makePrompt'); btn.disabled = true; btn.textContent = '프롬프트 생성 중…'; try { let result = await api('/api/prompt/generate', f); if (epoch !== promptEpoch || page !== 'prompt') return; draftPrompt = result.text; render(); msg('AI 프롬프트 생성 완료') } catch (e) { if (epoch !== promptEpoch || page !== 'prompt') return; draftPrompt = detailedPrompt(f); render(); msg('AI 미연결 또는 호출 실패 · 상세 규칙 기반 프롬프트') } finally { if (epoch === promptEpoch && q('makePrompt')) { q('makePrompt').disabled = false; q('makePrompt').textContent = '프롬프트 생성' } } }); on('regeneratePrompt', 'onclick', () => q('makePrompt').click()); on('copyPromptTop', 'onclick', () => q('copyPrompt').click()); on('copyPrompt', 'onclick', async () => { try { await navigator.clipboard.writeText(draftPrompt); msg('복사 완료') } catch { msg('복사할 수 없습니다.') } }); on('savePrompt', 'onclick', () => { let title = window.prompt('프롬프트 이름', `${form.country} 고객 대상 ${form.purpose}`); if (!title?.trim()) return; try { const current = aightReadPrompts(); if (aightPromptReadError) throw new Error('기존 저장 데이터를 읽지 못했습니다.'); const next = [{ ...form, title: title.trim(), text: draftPrompt, id: crypto.randomUUID(), date: new Date().toLocaleDateString('sv-SE') }, ...current]; persist(next); msg('저장 완료 · 총 ' + savedPrompts.length + '개') } catch(e) { msg(e.message || '저장하지 못했습니다.') } }); on('promptSearch', 'oninput', e => { promptSearch = e.target.value; let pos = e.target.selectionStart; render(); q('promptSearch').focus(); q('promptSearch').setSelectionRange(pos, pos) }); document.querySelectorAll('[data-prompt-id]').forEach(b => b.onclick = () => { promptId = b.dataset.promptId; render() }); on('aightPromptBackup', 'onclick', aightExportPrompts); on('copySaved', 'onclick', () => navigator.clipboard.writeText(savedPrompts.find(p => p.id === promptId)?.text || '')); on('charText', 'oninput', e => { characterForm.text = e.target.value; q('charCount').textContent = `${characterForm.text.length} / 1000` }); on('charSaved', 'onchange', e => { characterForm.text = (savedPrompts.find(p => p.id === e.target.value)?.text || '').slice(0, 1000); render() }); on('transparent', 'onchange', e => characterForm.transparent = e.target.checked);  on('deleteSearch', 'oninput', e => { deleteSearch = e.target.value; let pos = e.target.selectionStart; render(); q('deleteSearch').focus(); q('deleteSearch').setSelectionRange(pos, pos) }); document.querySelectorAll('[data-delete],[data-reset]').forEach(b => b.onchange = () => { let id = b.dataset.delete || b.dataset.reset; b.checked ? deleteSelection.add(id) : deleteSelection.delete(id); render() }); on('deleteAll', 'onchange', e => { deletionItems().forEach(x => e.target.checked ? deleteSelection.add(x.id) : deleteSelection.delete(x.id)); render() }); on('resetAll', 'onchange', e => { deleteSelection = new Set(e.target.checked ? ['review', 'prompt', 'character'] : []); render() }); on('deleteNow', 'onclick', async () => { if (!confirm('선택한 항목을 삭제할까요? 복구할 수 없습니다.')) return; try { if (page === 'delete-prompt') { savedPrompts = savedPrompts.filter(x => !deleteSelection.has(x.id)); persist() } else { await api('/api/manage/delete-reviews', { keys: [...deleteSelection] }); await refresh(); keys = keys.filter(k => files.some(f => f.key === k)); confirmed = []; summary = {}; insight = null } deleteSelection.clear(); render(); msg('삭제 완료') } catch (e) { msg(e.message) } }); on('resetNow', 'onclick', async () => { if (!confirm('선택한 데이터를 초기화할까요? 복구할 수 없습니다.')) return; try { if (deleteSelection.has('review')) { await refresh(); await api('/api/manage/delete-reviews', { keys: files.map(f => f.key) }); await refresh(); keys = []; selected = []; confirmed = []; summary = {}; insight = null; pending = [] } if (deleteSelection.has('prompt')) { savedPrompts = []; persist(); draftPrompt = ''; promptId = null } if (deleteSelection.has('character')) characterForm = { source: '', type: '', text: '', ratio: '', transparent: false }; deleteSelection.clear(); render(); msg('초기화 완료') } catch (e) { msg(e.message) } }) }
 
 
 const rmHotels = ['아르반호텔', '라이온호텔', '하운드호텔', '레니스호텔', '덴바스타호텔', '부산비즈니스호텔']; let rmData = null, rmBusy = false; const rmMoney = n => Number(n).toLocaleString('ko-KR') + '원';
-function rmPage(){return aightV13RMPage();}
+function rmPage(){return aightV19RMPage();}
 function normalizePlatform(name) {
     const value = String(name ?? '').trim();
     const aliases = {
@@ -199,7 +263,7 @@ function aightOriginalRmTable() {
     let pg = rmPlatformGroups(base).filter(g => !q('rmPlatformFilter').value || g.prices.has(q('rmPlatformFilter').value)); q('rmPlatformCompare').innerHTML = pg.length ? `<div class="rm-scroll"><table class="rm-table rm-platform-table"><thead><tr><th>호텔 / 객실</th><th>예약 조건</th><th>플랫폼별 1박 최저 요금</th><th>최고–최저 차이</th></tr></thead><tbody>${pg.map(g => { let x = g.sample, ps = [...g.prices.entries()].sort((a, b) => a[1] - b[1]); return `<tr><td><small>${esc(x['호텔명'])}</small><br><b>${esc(x['객실명'])}</b></td><td>${esc(rmIncludes(x['포함사항']).join(' · ') || '정보 미제공')}<small class="rm-room-label">${esc(x['세금조건'] || '세금 미확인')}</small></td><td>${ps.map(([n, p]) => `<div class="rm-platform-price"><span>${esc(n)}</span><b>${rmMoney(p)}</b></div>`).join('')}</td><td class="rm-price">${rmMoney(ps.at(-1)[1] - ps[0][1])}</td></tr>` }).join('')}</tbody></table></div>` : '<p class="small">동일 조건으로 비교할 수 있는 복수 플랫폼 데이터가 없습니다.</p>';
     let eligible = all.filter(x => x['객실유형'] && x['객실유형'] !== '미확인'); let groups = new Map(); for (let x of eligible.filter(x => x['호텔명'] === '아르반호텔')) { let k = JSON.stringify([x['객실명'], x['체크인'], x['체크아웃'], x['투숙인원']]); if (!groups.has(k) || groups.get(k)['1박요금'] > x['1박요금']) groups.set(k, x) } let tips = []; for (let x of groups.values()) { let same = eligible.filter(y => y['호텔명'] !== '아르반호텔' && y['객실유형'] === x['객실유형'] && y['체크인'] === x['체크인'] && y['체크아웃'] === x['체크아웃'] && y['투숙인원'] === x['투숙인원'] && !(x['세금조건'] !== '세금 여부 미확인' && y['세금조건'] !== '세금 여부 미확인' && x['세금조건'] !== y['세금조건'])); let grade = rmGrade(x['객실명']); let exact = same.filter(y => grade && rmGrade(y['객실명']) === grade); let m = exact.length ? exact : same; let prices = new Map(); for (let y of m) { let h = y['호텔명']; if (!prices.has(h) || prices.get(h)['1박요금'] > y['1박요금']) prices.set(h, y) } let candidates = [...prices.values()]; if (!candidates.length) { tips.push(`<article class="rm-advice-card"><h3>${esc(x['객실명'])}</h3><p>아르반 ${rmMoney(x['1박요금'])} · 비교 후보 없음</p><small>같은 객실 유형의 추가 요금 확보 필요</small></article>`); continue } let avg = candidates.reduce((a, y) => a + y['1박요금'], 0) / candidates.length; let diff = x['1박요금'] - avg, pct = diff / avg * 100; let sign = n => n > 0 ? '+' : ''; let tax = [x, ...candidates].some(y => y['세금조건'] === '세금 여부 미확인'); tips.push(`<article class="rm-advice-card"><div class="rm-advice-head"><h3>${esc(x['객실명'])}</h3><span class="rm-tag">${exact.length ? '등급·유형 일치' : '유형만 일치'}</span></div><div class="rm-advice-metrics"><div><small>아르반 요금</small><b>${rmMoney(x['1박요금'])}</b></div><div><small>경쟁 ${candidates.length}곳 평균</small><b>${rmMoney(Math.round(avg))}</b></div><div><small>평균 대비</small><b>${sign(diff)}${rmMoney(Math.round(diff))} (${sign(pct)}${pct.toFixed(1)}%)</b></div></div><div class="rm-candidates">${candidates.map(y => `<div><span>${esc(y['호텔명'])} · ${esc(y['객실명'])}</span><b>${rmMoney(y['1박요금'])}</b></div>`).join('')}</div><p><b>조정 검토:</b> ${pct > 10 ? '경쟁 요금보다 높음. 시설 차별점과 예약률을 확인하고 수요가 낮다면 할인 또는 혜택 추가 검토.' : pct < -10 ? '경쟁 요금보다 낮음. 점유율이 높고 수요가 충분할 경우 단계적 인상 검토.' : '경쟁 평균과 유사. 현재 요금을 유지하며 예약률과 경쟁 요금 변동 확인.'}</p><small>참고용 비교 · ${tax ? '세금 조건 미확인 포함 · ' : ''}객실 면적, 조식 및 취소 조건 별도 확인 필요</small></article>`) } q('rmAdvice').innerHTML = '<p class="small">아르반 객실별 최저 수집 요금과 경쟁 호텔별 유사 객실 최저 수집 요금의 평균을 비교합니다. 동일 등급 우선, 없으면 동일 유형을 참고합니다. ±10%는 검토 기준이며 실제 권장 판매가는 아닙니다.</p>' + (tips.join('') || '<p>비교 가능한 아르반 객실 요금이 없습니다.</p>')
 }
-function bindRM(){return aightV17BindRM();}
+function bindRM(){return aightV19BindRM();}
 
 
 let characterLibrary = [];
@@ -239,6 +303,7 @@ document.addEventListener('click', event => {
     if (btn) document.getElementById(btn.dataset.aightRmJump)?.scrollIntoView({behavior:'smooth',block:'start'});
 });
 window.addEventListener('storage', event => {
+    if(event.key===AIGHT_IMAGE_PROMPT_KEY||event.key===null){aightImagePrompts=aightV20ReadImagePrompts();if(page==='character-library')render();}
     if (event.key === AIGHT_PROMPT_KEY || event.key === null) {
         savedPrompts = aightReadPrompts();
         if (page === 'prompt-library' || page === 'delete-prompt') render();
@@ -570,7 +635,7 @@ function aightV6BindReset(){
     };
 }
 function bindExtra(){
-    if(page==='prompt-library'){aightV18BindLibrary();return;}
+    if(page==='prompt-library'||page==='character-library'){aightV18BindLibrary();return;}
     if(['character','ari','ru','both'].includes(page)){aightV8BindCharacter();return;}
     aightV6OriginalBindExtra();
     aightV6BindPrompt();
@@ -616,7 +681,7 @@ function aightV8CharacterPage(){
     <div class="extra-form"><label>이미지 스타일</label>${choices('imageStyle',['2D','3D'],f.imageStyle||'2D')}<label>제작 유형</label>${choices('type',['엽서 제작','포스터 제작','홍보물 제작','굿즈 제작'],f.type||'홍보물 제작')}
     <div class="aight-v8-fields">${fields.map(([k,l,h])=>`<label>${l}<input class="field" data-v8-field="${k}" maxlength="300" value="${esc(f[k]||'')}" placeholder="${h}"></label>`).join('')}</div>
     <label for="v8Details">추가 요청</label><textarea id="v8Details" maxlength="1500" rows="4" placeholder="추가할 세부 조건을 입력하세요.">${esc(f.text||'')}</textarea>
-    <label for="v8Saved">저장된 프롬프트 불러오기</label><select class="field" id="v8Saved"><option value="">선택</option>${savedPrompts.map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}</select>
+    <label for="v8Saved">저장된 프롬프트 불러오기</label><select class="field" id="v8Saved"><option value="">선택</option>${aightImagePrompts.filter(p=>p.country===kind).map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}</select>
     <label>이미지 비율</label>${choices('ratio',['1 : 1','3 : 4','4 : 3','9 : 16'],f.ratio||'1 : 1')}
     <label class="extra-check"><input type="checkbox" id="v8Transparent" ${f.transparent?'checked':''}>배경 제거</label>
     </div><button class="primary wide extra-bottom" id="v8Make" ${f.imageBusy?'disabled':''}>${f.imageBusy?'프롬프트 제작 중…':'프롬프트 제작'}</button></section>
@@ -648,7 +713,7 @@ function aightV8BindCharacter(){
     document.querySelectorAll('[data-v8-field]').forEach(el=>el.oninput=()=>{f[el.dataset.v8Field]=el.value;invalidate();});
     q('v8Details').oninput=e=>{f.text=e.target.value;invalidate();};
     q('v8Transparent').onchange=e=>{f.transparent=e.target.checked;invalidate();};
-    q('v8Saved').onchange=e=>{const item=savedPrompts.find(p=>p.id===e.target.value);if(!item)return;f.text=String(item.text||'').slice(0,1500);if(item.imageStyle==='2D'||item.imageStyle==='3D')f.imageStyle=item.imageStyle;q('v8Details').value=f.text;invalidate();render();};
+    q('v8Saved').onchange=e=>{const item=aightImagePrompts.find(p=>p.id===e.target.value&&p.country===aightV8Kind());if(!item)return;f.text=String(item.text||'').slice(0,1500);if(item.imageStyle==='2D'||item.imageStyle==='3D')f.imageStyle=item.imageStyle;q('v8Details').value=f.text;invalidate();render();};
     q('v8Make').onclick=async()=>{
         const kind=aightV8Kind(), startPage=page, revision=(f.imageRevision||0)+1;
         f.imageRevision=revision;f.imageBusy=true;f.imageDraft='';f.imageSummary='';msg('');render();
@@ -662,8 +727,8 @@ function aightV8BindCharacter(){
     };
     q('v8Copy').onclick=async()=>{try{await navigator.clipboard.writeText(f.imageDraft);msg('복사 완료');}catch{q('v8Result').focus();q('v8Result').select();msg('선택된 프롬프트를 복사하세요.');}};
     q('v8Save').onclick=()=>{if(!f.imageDraft)return;const title=window.prompt('프롬프트 이름',aightV8Kind()+' '+(f.type||'홍보물 제작'));if(!title?.trim())return;
-        try{const current=aightReadPrompts();if(aightPromptReadError)throw new Error('기존 저장 데이터를 읽지 못했습니다.');
-            persist([{id:crypto.randomUUID(),title:title.trim(),channel:'캐릭터',country:aightV8Kind(),language:f.imageTranslated?'영어':'영어 + 원문',purpose:f.type||'홍보물 제작',keywords:[f.outfit,f.pose,f.background,f.mood,f.text].filter(Boolean).join(', '),text:f.imageDraft,summaryKo:f.imageSummary,imageStyle:f.imageStyle||'2D',date:new Date().toLocaleDateString('sv-SE')},...current]);msg('저장 완료');
+        try{const current=aightV20ReadImagePrompts();if(aightV20ImageReadError)throw new Error('기존 저장 데이터를 읽지 못했습니다.');
+            aightV20WriteImagePrompts([{id:crypto.randomUUID(),title:title.trim(),channel:'캐릭터',country:aightV8Kind(),language:f.imageTranslated?'영어':'영어 + 원문',purpose:f.type||'홍보물 제작',keywords:[f.outfit,f.pose,f.background,f.mood,f.text].filter(Boolean).join(', '),text:f.imageDraft,summaryKo:f.imageSummary,imageStyle:f.imageStyle||'2D',date:new Date().toLocaleDateString('sv-SE')},...current]);msg('저장 완료');
         }catch(e){msg(e.message||'저장하지 못했습니다.');}};
 }
 
@@ -949,7 +1014,7 @@ function aightV18BindInsight(){
     if(!button||!langPicker)return;
     const active=()=>page==='insight'&&q('confirm')===button;
     const request=++aightV18InsightRequest;
-    const payload=()=>({keys:files.map(f=>f.key),language:insLang,platform:aightV18InsightPlatform});
+    const payload=()=>({keys:keys.slice(),language:insLang,platform:aightV18InsightPlatform});
     const countNode=q('v18InsightCount');
     if(countNode){
         countNode.textContent='—';
@@ -998,20 +1063,20 @@ function aightV18Date(value){
     return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ko-KR',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Seoul'}).format(d):String(value);
 }
 function aightV18Library(){
-    const list=filteredPrompts().slice().sort((a,b)=>String(b.updatedAt||b.date||'').localeCompare(String(a.updatedAt||a.date||'')));
+    const list=aightV20Filtered().slice().sort((a,b)=>String(b.updatedAt||b.date||'').localeCompare(String(a.updatedAt||a.date||'')));
     const p=list.find(x=>x.id===promptId), editing=p&&aightV18Edit?.id===p.id;
-    return `<h1>프롬프트 보관함</h1>${aightStoragePanel()}<div class="two extra-columns"><section class="panel extra-panel"><h3>저장된 프롬프트</h3><div class="search-wrap extra-search">${icon('search')}<input id="promptSearch" class="field" placeholder="프롬프트 검색" value="${esc(promptSearch)}"></div>${choices('promptFilter',['전체',...channelsExtra,'캐릭터'],promptFilter)}<div class="file-actions"><span class="small">${list.length}개</span></div><div class="extra-list">${list.map(x=>`<button class="extra-record ${x.id===promptId?'chosen':''}" data-prompt-id="${esc(x.id)}"><span class="badge-icon">${icon('prompt')}</span><span><b>${esc(x.title)}</b><small>${esc([x.channel,x.country,x.language].filter(Boolean).join(' / '))}</small><small>저장일 ${esc(aightV18Date(x.date))}</small><small>최근 편집일 ${esc(aightV18Date(x.updatedAt))}</small></span></button>`).join('')||'<p class="small">저장된 프롬프트 없음</p>'}</div></section><section class="panel extra-panel"><div class="aight-v18-detail-head"><h3>프롬프트 상세</h3>${p&&!editing?'<div class="aight-v18-detail-actions"><button type="button" id="v18Edit" class="extra-choice">수정</button><button type="button" id="v18Delete" class="danger">삭제</button></div>':''}</div>${p?`<div class="aight-v18-dates"><span>저장일 <b>${esc(aightV18Date(p.date))}</b></span><span>최근 편집일 <b>${esc(aightV18Date(p.updatedAt))}</b></span></div>${editing?`<div class="aight-v18-edit-form"><label for="v18Title">프롬프트 이름</label><input id="v18Title" class="field" value="${esc(p.title)}"><label for="v18Keywords">핵심 키워드</label><textarea id="v18Keywords" rows="2">${esc(p.keywords||'')}</textarea><label for="v18Text">프롬프트 내용</label><textarea id="v18Text" rows="12">${esc(p.text||'')}</textarea>${p.summaryKo!==undefined?`<label for="v18Summary">한국어 해석</label><textarea id="v18Summary" rows="5">${esc(p.summaryKo||'')}</textarea>`:''}<div class="aight-v18-detail-actions"><button type="button" class="extra-choice" id="v18Cancel">취소</button><button type="button" class="primary" id="v18Save">저장</button></div></div>`:`<h3 class="detail-title">${esc(p.title)}</h3><div class="detail-tags">${[p.channel,p.country,p.language,p.purpose].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div><label>핵심 키워드</label><p>${esc(p.keywords||'—')}</p><div class="extra-preview has-content"><b>프롬프트 내용</b><p>${esc(p.text)}</p></div>${p.summaryKo?`<section class="aight-v11-summary"><h4>한국어 해석</h4><p>${esc(p.summaryKo)}</p></section>`:''}<button class="extra-choice extra-bottom" id="copySaved">프롬프트 복사</button>`}`:'<div class="extra-preview">프롬프트를 선택하세요.</div>'}<div id="extraMsg" class="message" role="status"></div></section></div>`;
+    return `<h1>${aightV20ImageLibrary()?'이미지 프롬프트 보관함':'프롬프트 보관함'}</h1>${aightStoragePanel(aightV20LibraryItems(),aightV20ImageLibrary()?aightV20ImageReadError:aightPromptReadError)}<div class="two extra-columns"><section class="panel extra-panel"><h3>저장된 프롬프트</h3><div class="search-wrap extra-search">${icon('search')}<input id="promptSearch" class="field" placeholder="프롬프트 검색" value="${esc(promptSearch)}"></div>${choices('promptFilter',(aightV20ImageLibrary()?['전체','아리','루','아리 & 루']:['전체',...channelsExtra]),promptFilter)}<div class="file-actions"><span class="small">${list.length}개</span></div><div class="extra-list">${list.map(x=>`<button class="extra-record ${x.id===promptId?'chosen':''}" data-prompt-id="${esc(x.id)}"><span class="badge-icon">${icon('prompt')}</span><span><b>${esc(x.title)}</b><small>${esc([x.channel,x.country,x.language].filter(Boolean).join(' / '))}</small><small>저장일 ${esc(aightV18Date(x.date))}</small><small>최근 편집일 ${esc(aightV18Date(x.updatedAt))}</small></span></button>`).join('')||'<p class="small">저장된 프롬프트 없음</p>'}</div></section><section class="panel extra-panel"><div class="aight-v18-detail-head"><h3>프롬프트 상세</h3>${p&&!editing?'<div class="aight-v18-detail-actions"><button type="button" id="v18Edit" class="extra-choice">수정</button><button type="button" id="v18Delete" class="danger">삭제</button></div>':''}</div>${p?`<div class="aight-v18-dates"><span>저장일 <b>${esc(aightV18Date(p.date))}</b></span><span>최근 편집일 <b>${esc(aightV18Date(p.updatedAt))}</b></span></div>${editing?`<div class="aight-v18-edit-form"><label for="v18Title">프롬프트 이름</label><input id="v18Title" class="field" value="${esc(p.title)}"><label for="v18Keywords">핵심 키워드</label><textarea id="v18Keywords" rows="2">${esc(p.keywords||'')}</textarea><label for="v18Text">프롬프트 내용</label><textarea id="v18Text" rows="12">${esc(p.text||'')}</textarea>${p.summaryKo!==undefined?`<label for="v18Summary">한국어 해석</label><textarea id="v18Summary" rows="5">${esc(p.summaryKo||'')}</textarea>`:''}<div class="aight-v18-detail-actions"><button type="button" class="extra-choice" id="v18Cancel">취소</button><button type="button" class="primary" id="v18Save">저장</button></div></div>`:`<h3 class="detail-title">${esc(p.title)}</h3><div class="detail-tags">${[p.channel,p.country,p.language,p.purpose].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div><label>핵심 키워드</label><p>${esc(p.keywords||'—')}</p><div class="extra-preview has-content"><b>프롬프트 내용</b><p>${esc(p.text)}</p></div>${p.summaryKo?`<section class="aight-v11-summary"><h4>한국어 해석</h4><p>${esc(p.summaryKo)}</p></section>`:''}<button class="extra-choice extra-bottom" id="copySaved">프롬프트 복사</button>`}`:'<div class="extra-preview">프롬프트를 선택하세요.</div>'}<div id="extraMsg" class="message" role="status"></div></section></div>`;
 }
 function aightV18BindLibrary(){
     const q=id=>document.getElementById(id), msg=t=>{if(q('extraMsg'))q('extraMsg').textContent=t;};
     const on=(id,fn)=>{if(q(id))q(id).onclick=fn;};
-    function current(){const arr=aightReadPrompts();if(aightPromptReadError)throw Error('저장 데이터를 읽지 못했습니다.');return arr;}
+    function current(){return aightV20LibraryRead();}
     document.querySelectorAll('[data-choice="promptFilter"]').forEach(b=>b.onclick=()=>{promptFilter=b.dataset.value;aightV18Edit=null;render();});
     if(q('promptSearch'))q('promptSearch').oninput=e=>{const pos=e.target.selectionStart;promptSearch=e.target.value;aightV18Edit=null;render();q('promptSearch')?.focus();q('promptSearch')?.setSelectionRange(pos,pos);};
     document.querySelectorAll('[data-prompt-id]').forEach(b=>b.onclick=()=>{promptId=b.dataset.promptId;aightV18Edit=null;render();});
-    on('aightPromptBackup',aightExportPrompts);
-    on('copySaved',async()=>{try{await navigator.clipboard.writeText(savedPrompts.find(p=>p.id===promptId)?.text||'');msg('복사 완료');}catch{msg('복사 실패');}});
-    on('v18Edit',()=>{const p=savedPrompts.find(x=>x.id===promptId);if(p){aightV18Edit={id:p.id,snapshot:JSON.stringify(p)};render();}});
+    on('aightPromptBackup',()=>aightExportPrompts(aightV20LibraryItems(),aightV20ImageLibrary()?'image_prompts':'prompts'));
+    on('copySaved',async()=>{try{await navigator.clipboard.writeText(aightV20LibraryItems().find(p=>p.id===promptId)?.text||'');msg('복사 완료');}catch{msg('복사 실패');}});
+    on('v18Edit',()=>{const p=aightV20LibraryItems().find(x=>x.id===promptId);if(p){aightV18Edit={id:p.id,snapshot:JSON.stringify(p)};render();}});
     on('v18Cancel',()=>{aightV18Edit=null;render();});
     on('v18Save',()=>{
         const title=q('v18Title')?.value.trim(), text=q('v18Text')?.value;
@@ -1023,16 +1088,16 @@ function aightV18BindLibrary(){
             if(q('v18Summary'))next.summaryKo=q('v18Summary').value;
             if(JSON.stringify(next)===JSON.stringify(old)){aightV18Edit=null;render();return;}
             next.updatedAt=new Date().toISOString();
-            arr[i]=next;aightPersistPrompts(arr);aightV18Edit=null;render();msg('수정 완료');
+            arr[i]=next;aightV20LibraryWrite(arr);aightV18Edit=null;render();msg('수정 완료');
         }catch(e){msg(e.message||'저장 실패');}
     });
     on('v18Delete',()=>{
-        const p=savedPrompts.find(x=>x.id===promptId);
+        const p=aightV20LibraryItems().find(x=>x.id===promptId);
         if(!p||!window.confirm('이 프롬프트를 삭제할까요?'))return;
         try{
             const arr=current(), item=arr.find(x=>x.id===p.id);
             if(!item||JSON.stringify(item)!==JSON.stringify(p))throw Error('다른 화면에서 변경된 프롬프트입니다. 다시 선택하세요.');
-            aightPersistPrompts(arr.filter(x=>x.id!==p.id));promptId=null;aightV18Edit=null;render();msg('삭제 완료');
+            aightV20LibraryWrite(arr.filter(x=>x.id!==p.id));promptId=null;aightV18Edit=null;render();msg('삭제 완료');
         }catch(e){msg(e.message||'삭제 실패');}
     });
 }
@@ -1055,4 +1120,71 @@ function aightV18CalendarEvent(e,detail=false){
     const work=e.kind==='workday', sub=e.kind==='substitute',type=work?'근무':sub?'대체':'';
     const compact=aightV9HolidayShort(native)||native;
     return `<span class="aight-v18-cal-chip ${work?'work':sub?'substitute':''}" style="--holiday-bg:${c[3]};--holiday-ink:${c[4]}" title="${esc(c[1]+' '+title+(type?' · '+type:''))}"><span class="aight-v18-cal-flag">${c[2]}</span><span class="aight-v18-cal-name">${esc(compact)}</span>${type?`<span class="aight-v18-cal-type">${type}</span>`:''}</span>`;
+}
+
+// AIGHT_UPDATE_20261222_V19
+var aightV19Names=['Google Maps','Tripadvisor','Trip.com'];
+var aightV19Jobs={review:{state:'idle',message:'',platforms:{}},rm:{state:'idle',message:'',rows:[]}};
+var aightV19Busy='',aightV19Credit=null;
+// UI-only hook. A future server-side integration must supply real results.
+async function aightV19Transport(kind,params){throw new Error('Apify API 미연동');}
+function aightV19Status(kind){
+    const job=aightV19Jobs[kind];
+    return ({idle:'대기',running:'연동 확인 중',complete:'완료',error:'오류'})[job.state];
+}
+function aightV19Meta(kind){
+    const job=aightV19Jobs[kind], busy=aightV19Busy;
+    return `<div class="aight-v17-meta aight-v19-meta"><div><span>Apify 잔여 크레딧</span><strong>${aightV19Credit===null?'—':'$'+aightV19Credit.toFixed(2)}</strong></div><div><span>수집 진행 상태</span><strong>${busy&&busy!==kind?'다른 수집 진행 중':aightV19Status(kind)}</strong></div></div><div class="aight-v19-message ${job.state}" role="status" aria-live="polite" ${job.message?'':'hidden'}>${esc(job.message)}</div>`;
+}
+function aightV19ReviewCollect(){
+    const j=aightV19Jobs.review;
+    return `<section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3><button type="button" class="primary aight-v17-pending" id="aightCollectReviews" ${aightV19Busy?'disabled':''}>${aightV19Busy==='review'?'연동 확인 중…':'전체 리뷰 수집'}</button></div><div class="aight-v17-platforms aight-v19-platforms" role="table" aria-label="플랫폼별 수집 현황"><div class="aight-v17-platform-head" role="row"><span role="columnheader">플랫폼</span><span role="columnheader">마지막 수집일</span><span role="columnheader">신규 리뷰</span><span role="columnheader">수집 상태</span></div>${aightV19Names.map(name=>{
+        const p=j.platforms[name]||{};
+        return `<div class="aight-v17-platform-row" role="row"><strong role="cell">${esc(name)}</strong><span role="cell">${esc(aightV18Date(p.lastCollectedAt))}</span><span role="cell">${Number.isInteger(p.newCount)&&p.newCount>=0?p.newCount.toLocaleString('ko-KR')+'개':'—'}</span><span role="cell" class="aight-v19-platform-status ${j.state}">${j.state==='running'?'연동 확인 중':j.state==='error'?'오류':esc(p.status||'대기')}</span></div>`;
+    }).join('')}</div>${aightV19Meta('review')}</section>`;
+}
+function aightV19RMPage(){
+    return `<h1>호텔 요금 비교</h1><section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>객실 요금 조회</h3></div><div class="aight-v17-rm-dates"><label for="aightRMStart">체크인<input class="field" type="date" id="aightRMStart" value="${esc(aightV17Stay.start)}" ${aightV19Busy?'disabled':''}></label><label for="aightRMEnd">체크아웃<input class="field" type="date" id="aightRMEnd" value="${esc(aightV17Stay.end)}" ${aightV19Busy?'disabled':''}></label><button type="button" class="primary aight-v17-pending" id="aightRMCompare" ${aightV19Busy?'disabled':''}>${aightV19Busy==='rm'?'연동 확인 중…':'요금 비교'}</button></div>${aightV19Meta('rm')}</section><div class="section-head"><h2>호텔별 최저가</h2></div><div id="rmResults">${aightV17RMResults(aightV19Jobs.rm.rows)}</div>`;
+}
+function aightV19Refresh(){if(page==='review'||page==='rm')render();}
+async function aightV19Run(kind,params={}){
+    if(aightV19Busy)return;
+    const j=aightV19Jobs[kind];
+    if(kind==='rm'&&(!params.start||!params.end||params.start<aightCalToday()||params.end<=params.start)){
+        j.state='error';j.message='체크인 및 체크아웃 날짜를 확인하세요.';j.rows=[];aightV19Refresh();return;
+    }
+    aightV19Busy=kind;j.state='running';j.message='연동 확인 중…';if(kind==='rm')j.rows=[];
+    aightV19Refresh();
+    try{
+        const r=await aightV19Transport(kind,params);
+        if(!r||r.ok!==true||(kind==='rm'&&!Array.isArray(r.rows))||(kind==='review'&&(!r.platforms||typeof r.platforms!=='object')))throw Error('수집 결과 확인 불가');
+        if(Number.isFinite(r.credit)&&r.credit>=0)aightV19Credit=r.credit;
+        if(kind==='review'){j.platforms=r.platforms;keys=Array.isArray(r.keys)?r.keys.filter(k=>typeof k==='string'&&k):[];summary={};insight=null;++seq;if(page==='review')updateSummary();}else j.rows=r.rows;
+        j.state='complete';j.message='수집 완료';
+    }catch(e){j.state='error';j.message=e.message||'수집 오류';}
+    finally{aightV19Busy='';aightV19Refresh();}
+}
+function aightV19BindReview(){
+    aightV18BindReview();
+    const b=document.getElementById('aightCollectReviews');
+    if(b)b.onclick=()=>aightV19Run('review');
+}
+function aightV19BindRM(){
+    const start=document.getElementById('aightRMStart'),end=document.getElementById('aightRMEnd'),btn=document.getElementById('aightRMCompare');
+    if(!start||!end||!btn)return;
+    const today=aightCalToday();start.min=today;end.min=today;
+    function sync(change=false){
+        const before=aightV17Stay.start+'|'+aightV17Stay.end;
+        if(start.value){
+            const d=new Date(start.value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);
+            end.min=d.toISOString().slice(0,10);
+            if(end.value&&end.value<end.min)end.value='';
+        }else end.min=today;
+        aightV17Stay.start=start.value;aightV17Stay.end=end.value;
+        if(change&&before!==start.value+'|'+end.value&&!aightV19Busy){
+            Object.assign(aightV19Jobs.rm,{state:'idle',message:'',rows:[]});aightV19Refresh();
+        }
+    }
+    start.onchange=()=>sync(true);end.onchange=()=>sync(true);sync();
+    btn.onclick=()=>{sync();return aightV19Run('rm',{...aightV17Stay});};
 }
