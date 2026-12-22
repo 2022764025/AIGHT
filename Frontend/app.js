@@ -29,27 +29,27 @@ const icons = { rm: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M
 icons.holiday = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>';
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k] || icons.prompt}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review', '리뷰 분석'], ['insight', '리뷰 인사이트']]], ['rm', '호텔 요금 비교', []], ['prompt', '프롬프트 제작', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 프롬프트', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '캐릭터 보관함']]], ['holiday', '국가별 공휴일', []], ['settings', '설정', [['delete-prompt', '프롬프트 삭제'], ['delete-file', '파일 삭제'], ['reset', '데이터 초기화']]]];
+const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review', '리뷰 분석'], ['insight', '리뷰 인사이트']]], ['rm', '호텔 요금 비교', []], ['prompt', '프롬프트 제작', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 프롬프트', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '캐릭터 보관함']]], ['holiday', '국가별 공휴일', []]];
 const langs = ['전체 언어', '중국어 간체', '중국어 번체', '영어', '러시아어', '일본어', '한국어', '기타']; const platforms = ['전체 플랫폼', 'Google Maps', 'Trip.com', 'Tripadvisor'];
 let page = 'home', files = [], keys = [], selected = [], confirmed = [], lang = langs[0], insLang = langs[0], platform = '', pending = [], summary = {}, insight = null, search = '', seq = 0;
 async function api(url, body) { let r = await fetch(url, body === undefined ? {} : body instanceof FormData ? { method: 'POST', body } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); let j = await r.json(); if (!r.ok) throw Error(typeof j.detail === 'string' ? j.detail : '요청 실패'); return j }
 function group() { return menus.find(([k, t, sub]) => k === page || sub.some(([a, b, children]) => a === page || children?.some(([x]) => x === page)))?.[0] || 'home' }
 function fly(items) { return `<div class="fly">${items.map(([k, t, children]) => `<div class="sub-item"><button ${children ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${t}${children ? ' <span class="chev-sub">›</span>' : ''}</button>${children ? fly(children) : ''}</div>`).join('')}</div>` }
-function sidebar() { return `<aside class="sidebar"><div class="brand">AIGHT</div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div><nav class="nav">${menus.map(([k, t, sub]) => `<div class="nav-item" data-group="${k}"><button class="nav-button ${group() === k ? 'active' : ''}" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${icon(k)}<span class="nav-text">${t}</span>${sub.length ? '<span class="chev">›</span>' : ''}</button>${sub.length ? fly(sub) : ''}</div>`).join('')}</nav><img class="mascot" src="assets/${group()==='holiday'?'review':group()}.webp" alt="아리와 루"></aside>` }
-function home() { let desc = ['고객 리뷰 수집 및 분석', '경쟁 호텔 객실 요금 비교', '맞춤형 홍보 프롬프트 생성 및 관리', '아리 & 루 이미지 생성 프롬프트 제작', '국가별 공휴일 및 연휴 확인', '서비스 환경 및 데이터 관리']; return `<main class="home"><div class="hero"><img src="assets/ari_main.png" alt="아리"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo">AIGHT</div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div><img src="assets/ru_main.png" alt="루"></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k, t, sub], i) => `<div class="home-nav-item"><button class="home-card" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}><span class="badge-icon">${icon(k)}</span><span class="arrow">↗</span><h3>${t}</h3><p class="small">${desc[i]}</p></button>${sub.length ? fly(sub) : ''}</div>`).join('')}</div></main>` }
+function sidebar() { return `<aside class="sidebar"><div class="brand">AIGHT</div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div><nav class="nav">${menus.map(([k, t, sub]) => `<div class="nav-item" data-group="${k}"><button class="nav-button ${group() === k ? 'active' : ''}" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${icon(k)}<span class="nav-text">${t}</span>${sub.length ? '<span class="chev">›</span>' : ''}</button>${sub.length ? fly(sub) : ''}</div>`).join('')}</nav></aside>` }
+function home() { let desc = ['고객 리뷰 수집 및 분석', '경쟁 호텔 객실 요금 비교', '맞춤형 홍보 프롬프트 생성 및 관리', '아리 & 루 이미지 생성 프롬프트 제작', '국가별 공휴일 및 연휴 확인']; return `<main class="home"><div class="hero"><img src="assets/ari_main.png" alt="아리"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo">AIGHT</div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div><img src="assets/ru_main.png" alt="루"></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k, t, sub], i) => `<div class="home-nav-item"><button class="home-card" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}><span class="badge-icon">${icon(k)}</span><span class="arrow">↗</span><h3>${t}</h3></button>${sub.length ? fly(sub) : ''}</div>`).join('')}</div></main>` }
 function select(id, opts, val) { return `<select class="field" id="${id}">${val === '' ? '<option value="" disabled selected>선택하세요</option>' : ''}${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` }
 function reviewCard(title, r, bad) { return `<div class="review-card"><h3><span class="dot ${bad ? 'bad' : ''}"></span>${title}</h3>${r ? `<div class="small">${esc(r['작성일'])} / ${esc(r['출처'])} / ${esc(r['평점'])}점</div><div class="review-text">${esc(r['리뷰 원문'])}</div>${r['리뷰 번역문'] ? `<div class="review-text">번역: ${esc(r['리뷰 번역문'])}</div>` : ''}` : `<div class="small">${bad ? '부정적인' : '긍정적인'} 대표 리뷰 원문 및 번역<br>작성일 / 플랫폼 / 평점</div>`}</div>` }
-function review() { return `<h1>리뷰 분석</h1><div class="aight-v10-review-upload"><section class="panel collection"><h3>CSV 파일 업로드</h3><label class="drop" id="drop"><input id="upload" type="file" accept=".csv" multiple>${icon('upload')}<span>${pending.length ? esc(pending.map(f => f.name).join(', ')) : '파일을 선택하거나 드래그하세요.'}</span><small>CSV 파일 / 여러 파일 업로드 가능</small></label><button class="primary wide" id="analyze">리뷰 분석 시작</button><div id="uploadMsg" class="message"></div></section></div><div class="section-head"><h2>리뷰 분석 결과</h2></div><div class="filters"><div class="tabs">${platforms.map(p => `<button class="tab ${p === platform ? 'active' : ''}" data-platform="${p}">${p}</button>`).join('')}</div>${select('lang', langs, lang)}</div><div id="summary">${summaryHTML()}</div>` }
+function review(){return `<h1>리뷰 분석</h1><div class="aight-v17-review-grid">${aightV17ReviewCollect()}</div><div class="section-head"><h2>리뷰 분석 결과</h2></div><div class="filters"><div class="tabs">${platforms.map(p=>`<button class="tab ${p===(platform||platforms[0])?'active':''}" data-platform="${p}">${p}</button>`).join('')}</div>${select('lang',langs,lang)}</div><div id="summary">${summaryHTML()}</div>`;}
 function summaryHTML() { return `<div class="two"><div class="metric"><p class="small">평균 평점</p><strong>${summary.average == null ? '—' : summary.average.toFixed(2)} / 5.0</strong></div><div class="metric"><p class="small">분석 리뷰 수</p><strong>${summary.count ?? '—'}</strong></div></div><div class="two">${reviewCard('가장 호의적인 리뷰', summary.positive, false)}${reviewCard('가장 비판적인 리뷰', summary.negative, true)}</div>` }
 function rows() { return files.filter(f => (f.name + ' ' + f.platform).toLowerCase().includes(search.toLowerCase())).map(f => `<label class="file-row"><input type="checkbox" data-file="${esc(f.key)}" ${selected.includes(f.key) ? 'checked' : ''}><span class="file-icon">${icon('table')}</span><span class="file-name">${esc(f.name)}<br><span class="small">${esc(f.platform)} / 리뷰 ${f.count}개</span></span><span class="status">분석 완료</span></label>`).join('') || '<p class="small">분석된 파일이 없습니다.</p>' }
-function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${esc(insight.evidence[id]?.translation || insight.evidence[id]?.original)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과가 여기에 표시됩니다.</p>'}</section>`).join('')}</div>` }
-function insightPage() { return `<h1>리뷰 분석 인사이트</h1><section class="panel white file-panel"><h3>분석된 파일 선택</h3><div class="search-wrap">${icon('search')}<input class="field" id="search" placeholder="파일명 또는 플랫폼 검색" value="${esc(search)}"></div><div class="file-list" id="fileList">${rows()}</div><div class="file-actions"><span class="small" id="selectedCount">${selected.length}개 파일 선택됨</span><button class="primary" id="confirm">파일 선택 완료</button></div><div id="insMsg" class="message"></div></section><div class="section-head"><h2>인사이트 결과</h2>${select('insLang', langs, insLang)}</div><div id="insights">${insightHTML()}</div>` }
+function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${esc(insight.evidence[id]?.translation || insight.evidence[id]?.original)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과 없음</p>'}</section>`).join('')}</div>` }
+function insightPage(){return aightV18InsightPage();}
 function clock() { let d = new Date(); let a = document.querySelector('#date'); if (a) { a.textContent = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'full', timeZone: 'Asia/Seoul' }).format(d); document.querySelector('#clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(d) } } setInterval(clock, 1000);
 function aightRenderOriginal() { app.innerHTML = page === 'home' ? home() : `<div class="layout">${sidebar()}<main class="content">${page === 'review' ? review() : page === 'insight' ? insightPage() : page === 'rm' ? rmPage() : page === 'holiday' ? holidayPage() : extraPage()}</main></div>`; clock(); bind(); bindExtra(); if (page === 'rm') bindRM(); if (page === 'holiday') bindHoliday() }
 async function refresh() { files = await api('/api/files'); selected = selected.filter(k => files.some(f => f.key === k)); }
 async function updateSummary() { let n = ++seq; if (!keys.length) { summary = {}; let e = document.querySelector('#summary'); if (e) e.innerHTML = summaryHTML(); return; } try { let s = await api('/api/summary', { keys, language: lang, platform: platform || platforms[0] }); if (n === seq) { summary = s; let e = document.querySelector('#summary'); if (e) e.innerHTML = summaryHTML() } } catch (e) { let m = document.querySelector('#uploadMsg'); if (m) m.textContent = e.message } }
-async function go(p) { if (p !== page) { draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false }; characterFilter = ''; characterSelected = ''; platform = ''; lang = langs[0]; insLang = langs[0]; } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if (p === 'review' || p === 'insight' || p === 'delete-file') { try { await refresh(); if (page === p) { render(); if (p === 'review') updateSummary() } } catch (e) { console.error(e) } } }
-function bind() { document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const item = b.parentElement, open = !item.classList.contains('menu-open'); for (const other of document.querySelectorAll('.menu-open')) { if (other !== item && !other.contains(item)) { other.classList.remove('menu-open'); other.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded','false'); } } item.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { b.blur(); go(b.dataset.go) }); let mascot = document.querySelector('.mascot'); document.querySelectorAll('[data-group]').forEach(e => { e.onmouseenter = () => { if (e.dataset.group !== 'home') mascot.src = `assets/${e.dataset.group==='holiday'?'review':e.dataset.group}.webp` }; e.onmouseleave = () => mascot.src = `assets/${group()==='holiday'?'review':group()}.webp` }); let q = id => document.getElementById(id); if (page === 'review') { let pick = f => { pending = Array.from(f).filter(x => x.name.toLowerCase().endsWith('.csv')); keys = []; summary = {}; seq++; render() }; q('upload').onchange = e => pick(e.target.files); q('drop').ondragover = e => { e.preventDefault(); e.currentTarget.classList.add('drag') }; q('drop').ondrop = e => { e.preventDefault(); pick(e.dataTransfer.files) }; q('analyze').onclick = async () => { if (!pending.length) { q('uploadMsg').textContent = 'CSV 파일을 선택하세요.'; return } let b = q('analyze'); b.disabled = true; b.textContent = '분석 중…'; try { let f = new FormData(); pending.forEach(x => f.append('files', x)); let r = await api('/api/upload', f); if (r.keys.length) { keys = r.keys; pending = []; await refresh(); render(); await updateSummary() } q('uploadMsg').textContent = r.errors.join('\n') || '리뷰 분석 완료' } catch (e) { q('uploadMsg').textContent = e.message } finally { if (q('analyze')) { q('analyze').disabled = false; q('analyze').textContent = '리뷰 분석 시작' } } }; q('lang').onchange = e => { lang = e.target.value; updateSummary() }; document.querySelectorAll('[data-platform]').forEach(b => b.onclick = () => { platform = b.dataset.platform; render(); updateSummary() });  } if (page === 'insight') { let bindRows = () => document.querySelectorAll('[data-file]').forEach(b => b.onchange = () => { selected = b.checked ? [...selected, b.dataset.file] : selected.filter(k => k !== b.dataset.file); confirmed = []; insight = null; q('insights').innerHTML = insightHTML(); q('selectedCount').textContent = `${selected.length}개 파일 선택됨` }); bindRows(); q('search').oninput = e => { search = e.target.value; q('fileList').innerHTML = rows(); bindRows() }; async function run() { if (!confirmed.length) { q('insMsg').textContent = '파일을 선택하세요.'; return } let b = q('confirm'); b.disabled = true; q('insMsg').textContent = '리뷰 내용을 분석 중…'; insight = null; q('insights').innerHTML = insightHTML(); try { let r = await api('/api/insights', { keys: confirmed, language: insLang }); insight = r; if (page === 'insight') { q('insights').innerHTML = insightHTML(); q('insMsg').textContent = (r.mode === 'local' ? '키워드 기반 임시 분석 · ' + (r.notice || '') : 'AI 분석 완료') + ' · 작성 언어 기준' } } catch (e) { if (q('insMsg')) q('insMsg').textContent = e.message } finally { if (q('confirm')) q('confirm').disabled = false } } q('confirm').onclick = () => { confirmed = [...selected]; run() }; q('insLang').onchange = e => { insLang = e.target.value; if (confirmed.length) run() } } }
+async function go(p) { if (['settings','delete-prompt','delete-file','reset'].includes(p)) p='home'; if (p !== page) { aightV18Edit=null;aightV18InsightCount=null;aightV18InsightPlatform='전체 플랫폼';insight=null; draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false }; characterFilter = ''; characterSelected = ''; platform = ''; lang = langs[0]; insLang = langs[0]; } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if (p === 'review' || p === 'insight' || p === 'delete-file') { try { await refresh(); if (page === p) { if(p==='review')keys=files.map(f=>f.key);render(); if (p === 'review') updateSummary() } } catch (e) { console.error(e) } } }
+function bind() { document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const item = b.parentElement, open = !item.classList.contains('menu-open'); for (const other of document.querySelectorAll('.menu-open')) { if (other !== item && !other.contains(item)) { other.classList.remove('menu-open'); other.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded','false'); } } item.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { b.blur(); go(b.dataset.go) }); let q = id => document.getElementById(id); if(page==='review')aightV18BindReview();if(page==='insight')aightV18BindInsight(); }
 // New screens, based on the six supplied 1440 x 900 designs.
 // AIGHT_UPDATE_20261207_V2
 // AIGHT prompt storage v2 — keep the existing storage key and format.
@@ -137,9 +137,9 @@ function choices(name, options, value, cls = '') { return `<div class="extra-cho
 function extraTabs(items) { return `<div class="extra-tabs ${page === 'prompt' || page === 'prompt-library' ? 'prompt-tabs-flat' : ''}">${items.map(([k, t]) => `<button class="extra-choice ${page === k ? 'chosen' : ''}" data-go="${k}">${t}</button>`).join('')}</div>` }
 const promptIcons = { '인스타그램': '<rect x="1" y="1" width="22" height="22" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1"/>', '메일': '<rect x="1" y="4" width="22" height="17" rx="3"/><path d="m1 6 11 8 11-8"/>', '뉴스레터': '<rect x="2" y="1" width="20" height="22" rx="2"/><path d="M6 6h12M6 10h12M6 14h5m3 0h4M6 18h5m3 0h4"/>' };
 const promptSvg = body => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${body}</svg>`;
-function promptPage() { return `<div class="prompt-screen"><h1>프롬프트 제작</h1><div class="two prompt-columns"><section class="panel prompt-panel"><h3>프롬프트 설정</h3><div class="prompt-form"><div class="prompt-channel"><label>콘텐츠 유형</label><div class="extra-choices">${channelsExtra.map(x => `<button type="button" class="extra-choice prompt-channel-button ${x === form.channel ? 'chosen' : ''}" data-choice="channel" data-value="${esc(x)}">${promptSvg(promptIcons[x])}<span>${esc(x)}</span></button>`).join('')}</div></div><div class="two compact prompt-target"><div><label>타깃 국가</label>${select('country', countries, form.country)}</div></div><div class="prompt-purpose"><label>홍보 목적</label>${choices('purpose', ['호텔 홍보', '이벤트', '굿즈 출시'], form.purpose)}</div><div class="prompt-keywords"><label>핵심 키워드</label><textarea id="keywords" placeholder="홍보에 포함할 핵심 키워드를 입력하세요.&#10;예: 서면, 부산 여행, 객실, 교통 편의성">${esc(form.keywords)}</textarea></div></div><button class="primary wide" id="makePrompt">프롬프트 생성</button></section><section class="panel prompt-panel"><div class="prompt-head"><h3>생성된 프롬프트</h3><div class="prompt-tools"><button id="regeneratePrompt" aria-label="다시 생성" title="다시 생성" ${draftPrompt ? '' : 'disabled'}>${promptSvg('<path d="M18 4v6h-6M3 16v-6h6M4 7a8 8 0 0 1 14-2M17 14a8 8 0 0 1-14 2"/>')}</button><button id="copyPromptTop" aria-label="복사" title="복사" ${draftPrompt ? '' : 'disabled'}>${promptSvg('<rect x="5" y="5" width="15" height="15" rx="2"/><path d="M16 5V1H1v15h4"/>')}</button></div></div><div class="extra-preview prompt-preview ${draftPrompt ? 'has-content' : ''}">${draftPrompt ? esc(draftPrompt) : `<div>${promptSvg('<rect x="3" y="1" width="18" height="22" rx="2"/><path d="M7 8h10M7 12h10M7 16h7"/>')}<span>생성된 프롬프트가 표시됩니다.</span><small>왼쪽에서 홍보 조건을 설정하세요.</small></div>`}</div><div class="two compact prompt-actions"><button class="extra-choice" id="copyPrompt" ${draftPrompt ? '' : 'disabled'}>프롬프트 복사</button><button class="primary" id="savePrompt" ${draftPrompt ? '' : 'disabled'}>프롬프트 저장</button></div><div id="extraMsg" class="message prompt-message" role="status"></div></section></div></div>` }
+function promptPage() { return `<div class="prompt-screen"><h1>프롬프트 제작</h1><div class="two prompt-columns"><section class="panel prompt-panel"><h3>프롬프트 설정</h3><div class="prompt-form"><div class="prompt-channel"><label>콘텐츠 유형</label><div class="extra-choices">${channelsExtra.map(x => `<button type="button" class="extra-choice prompt-channel-button ${x === form.channel ? 'chosen' : ''}" data-choice="channel" data-value="${esc(x)}">${promptSvg(promptIcons[x])}<span>${esc(x)}</span></button>`).join('')}</div></div><div class="two compact prompt-target"><div><label>타깃 국가</label>${select('country', countries, form.country)}</div></div><div class="prompt-purpose"><label>홍보 목적</label>${choices('purpose', ['호텔 홍보', '이벤트', '굿즈 출시'], form.purpose)}</div><div class="prompt-keywords"><label>핵심 키워드</label><textarea id="keywords" placeholder="홍보에 포함할 핵심 키워드를 입력하세요.&#10;예: 서면, 부산 여행, 객실, 교통 편의성">${esc(form.keywords)}</textarea></div></div><button class="primary wide" id="makePrompt">프롬프트 생성</button></section><section class="panel prompt-panel"><div class="prompt-head"><h3>생성된 프롬프트</h3><div class="prompt-tools"><button id="regeneratePrompt" aria-label="다시 생성" title="다시 생성" ${draftPrompt ? '' : 'disabled'}>${promptSvg('<path d="M18 4v6h-6M3 16v-6h6M4 7a8 8 0 0 1 14-2M17 14a8 8 0 0 1-14 2"/>')}</button><button id="copyPromptTop" aria-label="복사" title="복사" ${draftPrompt ? '' : 'disabled'}>${promptSvg('<rect x="5" y="5" width="15" height="15" rx="2"/><path d="M16 5V1H1v15h4"/>')}</button></div></div><div class="extra-preview prompt-preview ${draftPrompt ? 'has-content' : ''}">${draftPrompt ? esc(draftPrompt) : `<div>${promptSvg('<rect x="3" y="1" width="18" height="22" rx="2"/><path d="M7 8h10M7 12h10M7 16h7"/>')}<span>생성된 프롬프트가 표시됩니다.</span></div>`}</div><div class="two compact prompt-actions"><button class="extra-choice" id="copyPrompt" ${draftPrompt ? '' : 'disabled'}>프롬프트 복사</button><button class="primary" id="savePrompt" ${draftPrompt ? '' : 'disabled'}>프롬프트 저장</button></div><div id="extraMsg" class="message prompt-message" role="status"></div></section></div></div>` }
 function filteredPrompts() { return savedPrompts.filter(p => (!promptFilter || promptFilter === '전체' || p.channel === promptFilter) && `${p.title} ${p.keywords} ${p.text}`.toLowerCase().includes(promptSearch.toLowerCase())) }
-function libraryPage() { let list = filteredPrompts(), p = list.find(x => x.id === promptId); return `<h1>프롬프트 보관함</h1>${aightStoragePanel()}<div class="two extra-columns"><section class="panel extra-panel"><h3>저장된 프롬프트</h3><div class="search-wrap extra-search">${icon('search')}<input id="promptSearch" class="field" placeholder="프롬프트 이름 또는 키워드 검색" value="${esc(promptSearch)}"></div>${choices('promptFilter', ['전체', ...channelsExtra, '캐릭터'], promptFilter)}<div class="file-actions"><span class="small">저장된 프롬프트 ${list.length}개</span><span class="small">최신순</span></div><div class="extra-list">${list.map(x => `<button class="extra-record ${x.id === promptId ? 'chosen' : ''}" data-prompt-id="${esc(x.id)}"><span class="badge-icon">${icon('prompt')}</span><span><b>${esc(x.title)}</b><small>${esc(x.channel)} / ${esc(x.country)} / ${esc(x.language)}</small><small>${esc(x.date)} 저장</small></span></button>`).join('') || '<p class="small">저장된 프롬프트가 없습니다.</p>'}</div></section><section class="panel extra-panel"><h3>프롬프트 상세</h3>${p ? `<h3 class="detail-title">${esc(p.title)}</h3><div class="detail-tags">${[p.channel, p.country, p.language, p.purpose].map(x => `<span>${esc(x)}</span>`).join('')}</div><label>핵심 키워드</label><p>${esc(p.keywords) || '—'}</p><div class="extra-preview has-content"><b>프롬프트 내용</b><p>${esc(p.text)}</p></div>${p.summaryKo?`<section class="aight-v11-summary"><h4>한국어 해석</h4><p>${esc(p.summaryKo)}</p></section>`:''}<button class="extra-choice extra-bottom" id="copySaved">프롬프트 복사</button>` : '<div class="extra-preview">프롬프트를 선택하세요.</div>'}</section></div>` }
+function libraryPage(){return aightV18Library();}
 function characterPage(){return aightV8CharacterPage();}
 function deletionItems() { let p = page === 'delete-prompt'; let all = p ? savedPrompts.map(x => ({ id: x.id, title: x.title, sub: `${x.channel} / ${x.country} / ${x.purpose}`, kind: x.channel, date: x.date })) : files.map(x => ({ id: x.key, title: x.name, sub: `CSV / ${x.platform} / 리뷰 ${x.count}개`, kind: 'CSV 파일', date: '저장 완료' })); return all.filter(x => (!deleteFilter || ['전체', '전체 파일'].includes(deleteFilter) || x.kind === deleteFilter) && `${x.title} ${x.sub}`.toLowerCase().includes(deleteSearch.toLowerCase())) }
 function deletionPage() { let p = page === 'delete-prompt', list = deletionItems(), noun = p ? '프롬프트' : '파일'; return `<h1>${noun} 삭제</h1><section class="panel extra-manage"><h3>저장된 ${noun}</h3><p class="small">삭제할 ${noun}을 선택하세요.</p><div class="search-wrap extra-search">${icon('search')}<input id="deleteSearch" class="field" placeholder="${p ? '프롬프트 이름 또는 키워드' : '파일명'} 검색" value="${esc(deleteSearch)}"></div>${choices('deleteFilter', p ? ['전체', ...channelsExtra, '캐릭터'] : ['전체 파일', 'CSV 파일', '캐릭터 이미지'], deleteFilter)}<div class="file-actions"><label class="extra-check"><input type="checkbox" id="deleteAll" ${list.length && list.every(x => deleteSelection.has(x.id)) ? 'checked' : ''}>전체 선택</label><span class="small">저장된 ${noun} ${list.length}개</span></div><div class="extra-list manage-list">${list.map(x => `<label class="extra-record ${deleteSelection.has(x.id) ? 'chosen' : ''}"><input type="checkbox" data-delete="${esc(x.id)}" ${deleteSelection.has(x.id) ? 'checked' : ''}><span class="badge-icon">${icon(p ? 'prompt' : 'table')}</span><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><span class="record-date">${esc(x.date)}</span></label>`).join('') || `<p class="small">저장된 ${noun}이 없습니다.</p>`}</div><div class="file-actions"><span class="small">${deleteSelection.size}개 ${noun} 선택됨</span><button class="danger" id="deleteNow" ${deleteSelection.size ? '' : 'disabled'}>선택 ${p ? '항목' : '파일'} 삭제</button></div><div class="message" id="extraMsg"></div></section>` }
@@ -199,7 +199,7 @@ function aightOriginalRmTable() {
     let pg = rmPlatformGroups(base).filter(g => !q('rmPlatformFilter').value || g.prices.has(q('rmPlatformFilter').value)); q('rmPlatformCompare').innerHTML = pg.length ? `<div class="rm-scroll"><table class="rm-table rm-platform-table"><thead><tr><th>호텔 / 객실</th><th>예약 조건</th><th>플랫폼별 1박 최저 요금</th><th>최고–최저 차이</th></tr></thead><tbody>${pg.map(g => { let x = g.sample, ps = [...g.prices.entries()].sort((a, b) => a[1] - b[1]); return `<tr><td><small>${esc(x['호텔명'])}</small><br><b>${esc(x['객실명'])}</b></td><td>${esc(rmIncludes(x['포함사항']).join(' · ') || '정보 미제공')}<small class="rm-room-label">${esc(x['세금조건'] || '세금 미확인')}</small></td><td>${ps.map(([n, p]) => `<div class="rm-platform-price"><span>${esc(n)}</span><b>${rmMoney(p)}</b></div>`).join('')}</td><td class="rm-price">${rmMoney(ps.at(-1)[1] - ps[0][1])}</td></tr>` }).join('')}</tbody></table></div>` : '<p class="small">동일 조건으로 비교할 수 있는 복수 플랫폼 데이터가 없습니다.</p>';
     let eligible = all.filter(x => x['객실유형'] && x['객실유형'] !== '미확인'); let groups = new Map(); for (let x of eligible.filter(x => x['호텔명'] === '아르반호텔')) { let k = JSON.stringify([x['객실명'], x['체크인'], x['체크아웃'], x['투숙인원']]); if (!groups.has(k) || groups.get(k)['1박요금'] > x['1박요금']) groups.set(k, x) } let tips = []; for (let x of groups.values()) { let same = eligible.filter(y => y['호텔명'] !== '아르반호텔' && y['객실유형'] === x['객실유형'] && y['체크인'] === x['체크인'] && y['체크아웃'] === x['체크아웃'] && y['투숙인원'] === x['투숙인원'] && !(x['세금조건'] !== '세금 여부 미확인' && y['세금조건'] !== '세금 여부 미확인' && x['세금조건'] !== y['세금조건'])); let grade = rmGrade(x['객실명']); let exact = same.filter(y => grade && rmGrade(y['객실명']) === grade); let m = exact.length ? exact : same; let prices = new Map(); for (let y of m) { let h = y['호텔명']; if (!prices.has(h) || prices.get(h)['1박요금'] > y['1박요금']) prices.set(h, y) } let candidates = [...prices.values()]; if (!candidates.length) { tips.push(`<article class="rm-advice-card"><h3>${esc(x['객실명'])}</h3><p>아르반 ${rmMoney(x['1박요금'])} · 비교 후보 없음</p><small>같은 객실 유형의 추가 요금 확보 필요</small></article>`); continue } let avg = candidates.reduce((a, y) => a + y['1박요금'], 0) / candidates.length; let diff = x['1박요금'] - avg, pct = diff / avg * 100; let sign = n => n > 0 ? '+' : ''; let tax = [x, ...candidates].some(y => y['세금조건'] === '세금 여부 미확인'); tips.push(`<article class="rm-advice-card"><div class="rm-advice-head"><h3>${esc(x['객실명'])}</h3><span class="rm-tag">${exact.length ? '등급·유형 일치' : '유형만 일치'}</span></div><div class="rm-advice-metrics"><div><small>아르반 요금</small><b>${rmMoney(x['1박요금'])}</b></div><div><small>경쟁 ${candidates.length}곳 평균</small><b>${rmMoney(Math.round(avg))}</b></div><div><small>평균 대비</small><b>${sign(diff)}${rmMoney(Math.round(diff))} (${sign(pct)}${pct.toFixed(1)}%)</b></div></div><div class="rm-candidates">${candidates.map(y => `<div><span>${esc(y['호텔명'])} · ${esc(y['객실명'])}</span><b>${rmMoney(y['1박요금'])}</b></div>`).join('')}</div><p><b>조정 검토:</b> ${pct > 10 ? '경쟁 요금보다 높음. 시설 차별점과 예약률을 확인하고 수요가 낮다면 할인 또는 혜택 추가 검토.' : pct < -10 ? '경쟁 요금보다 낮음. 점유율이 높고 수요가 충분할 경우 단계적 인상 검토.' : '경쟁 평균과 유사. 현재 요금을 유지하며 예약률과 경쟁 요금 변동 확인.'}</p><small>참고용 비교 · ${tax ? '세금 조건 미확인 포함 · ' : ''}객실 면적, 조식 및 취소 조건 별도 확인 필요</small></article>`) } q('rmAdvice').innerHTML = '<p class="small">아르반 객실별 최저 수집 요금과 경쟁 호텔별 유사 객실 최저 수집 요금의 평균을 비교합니다. 동일 등급 우선, 없으면 동일 유형을 참고합니다. ±10%는 검토 기준이며 실제 권장 판매가는 아닙니다.</p>' + (tips.join('') || '<p>비교 가능한 아르반 객실 요금이 없습니다.</p>')
 }
-function bindRM(){return aightV13BindRM();}
+function bindRM(){return aightV17BindRM();}
 
 
 let characterLibrary = [];
@@ -266,7 +266,7 @@ function aightIsCalendar() {
 }
 function aightCalColor(c) { return aightNativeCountries().find(x=>x[0]===c); }
 function aightCalDate(y,m,d) { return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
-function aightCalEvent(e,detail=false){return aightV9CalendarEvent(e,detail);}
+function aightCalEvent(e,detail=false){return aightV18CalendarEvent(e,detail);}
 function aightCalPaint() {
     const root=document.querySelector('#aightNativeCalendar'); if(!root || !aightIsCalendar())return;
     const s=aightCalState(), cs=aightNativeCountries(), today=aightCalToday(), first=new Date(s.year,s.month-1,1).getDay(), days=new Date(s.year,s.month,0).getDate();
@@ -274,13 +274,14 @@ function aightCalPaint() {
     const cells=Array.from({length:Math.ceil((first+days)/7)*7},(_,i)=>{
         const d=i-first+1; if(d<1||d>days)return '<div class="aight-holiday-cell outside" aria-hidden="true"></div>';
         const date=aightCalDate(s.year,s.month,d), list=filtered.filter(e=>e.date===date);
-        return `<button type="button" class="aight-holiday-cell ${s.day===date?'selected':''} ${date===today?'today':''} ${i%7===0?'sun':i%7===6?'sat':''}" data-aight-cal-day="${date}" aria-pressed="${s.day===date}"><span class="aight-holiday-number">${d}</span><span class="aight-holiday-items">${list.slice(0,2).map(e=>aightCalEvent(e)).join('')+(list.length>2?`<span class="aight-holiday-more">+${list.length-2}</span>`:'')}</span></button>`;
+        return `<button type="button" class="aight-holiday-cell ${s.day===date?'selected':''} ${date===today?'today':''} ${i%7===0?'sun':i%7===6?'sat':''}" data-aight-cal-day="${date}" aria-pressed="${s.day===date}"><span class="aight-holiday-number">${d}</span><span class="aight-holiday-items">${list.slice(0,list.length>3?2:3).map(e=>aightCalEvent(e)).join('')+(list.length>3?`<span class="aight-holiday-more">+${list.length-2}개</span>`:'')}</span></button>`;
     }).join('');
     const detail=filtered.filter(e=>e.date===s.day);
-    root.innerHTML=`<h1>국가별 공휴일</h1><div class="aight-holiday-filters" aria-label="국가 선택"><button type="button" class="aight-holiday-filter all ${s.country==='ALL'?'active':''}" data-aight-cal-country="ALL" aria-pressed="${s.country==='ALL'}">전체</button>${cs.map(c=>`<button type="button" class="aight-holiday-filter ${s.country===c[0]?'active':''}" data-aight-cal-country="${c[0]}" aria-pressed="${s.country===c[0]}" style="--holiday-bg:${c[3]};--holiday-ink:${c[4]}">${c[2]} ${c[1]}</button>`).join('')}</div><section class="panel aight-holiday-panel"><div class="aight-holiday-toolbar"><button type="button" class="aight-holiday-arrow" data-aight-cal-nav="-1" aria-label="이전 달" ${s.year===1900&&s.month===1?'disabled':''}>‹</button><h2>${s.year}년 ${s.month}월</h2><button type="button" class="aight-holiday-arrow" data-aight-cal-nav="1" aria-label="다음 달" ${s.year===2100&&s.month===12?'disabled':''}>›</button><button type="button" class="aight-holiday-today" data-aight-cal-nav="today">오늘</button></div>${s.error?`<p class="message" role="alert">${esc(s.error)} <button type="button" data-aight-cal-nav="retry">다시 시도</button></p>`:''}<div class="aight-holiday-grid" aria-busy="${s.loading}">${['일','월','화','수','목','금','토'].map((v,i)=>`<div class="aight-holiday-week ${i===0?'sun':i===6?'sat':''}">${v}</div>`).join('')}${cells}</div></section><section class="panel aight-holiday-detail"><div class="aight-holiday-detail-head"><h3>선택한 날짜</h3><b>${esc(s.day)}</b></div>${s.loading?'<p class="small" role="status">불러오는 중…</p>':s.error?'':detail.length?detail.map(e=>aightCalEvent(e,true)).join(''):'<p class="small">공휴일 없음</p>'}</section>`;
+    root.innerHTML=`<h1>국가별 공휴일</h1><div class="aight-holiday-filters" aria-label="국가 선택"><button type="button" class="aight-holiday-filter all ${s.country==='ALL'?'active':''}" data-aight-cal-country="ALL" aria-pressed="${s.country==='ALL'}">전체</button>${cs.map(c=>`<button type="button" class="aight-holiday-filter ${s.country===c[0]?'active':''}" data-aight-cal-country="${c[0]}" aria-pressed="${s.country===c[0]}" style="--holiday-bg:${c[3]};--holiday-ink:${c[4]}">${c[2]} ${c[1]}</button>`).join('')}</div>${aightV16CalendarControls(s)}<section class="panel aight-holiday-panel"><div class="aight-holiday-toolbar"><button type="button" class="aight-holiday-arrow" data-aight-cal-nav="-1" aria-label="이전 달" ${s.year===1900&&s.month===1?'disabled':''}>‹</button><h2>${s.year}년 ${s.month}월</h2><button type="button" class="aight-holiday-arrow" data-aight-cal-nav="1" aria-label="다음 달" ${s.year===2100&&s.month===12?'disabled':''}>›</button><button type="button" class="aight-holiday-today" data-aight-cal-nav="today">오늘</button></div>${s.error?`<p class="message" role="alert">${esc(s.error)} <button type="button" data-aight-cal-nav="retry">다시 시도</button></p>`:''}<div class="aight-v17-calendar-scroll"><div class="aight-holiday-grid" aria-busy="${s.loading}">${['일','월','화','수','목','금','토'].map((v,i)=>`<div class="aight-holiday-week ${i===0?'sun':i===6?'sat':''}">${v}</div>`).join('')}${cells}</div></div></section><section class="panel aight-holiday-detail"><div class="aight-holiday-detail-head"><h3>선택한 날짜</h3><b>${esc(s.day)}</b></div>${s.loading?'<p class="small" role="status">불러오는 중…</p>':s.error?'':detail.length?detail.map(e=>aightCalEvent(e,true)).join(''):'<p class="small">공휴일 또는 대체근무일 없음</p>'}</section>`;
+    root.onchange=event=>{if(event.target.id==="aightUSState"){s.usState=event.target.value;aightCalLoad();}};
     root.onclick=event=>{
         const b=event.target.closest('button');if(!b)return;
-        if(b.dataset.aightCalCountry){s.country=b.dataset.aightCalCountry;aightCalPaint();return;}
+        if(b.dataset.aightCalCountry){s.country=b.dataset.aightCalCountry;if(s.country!=='US'&&s.usState){s.usState='';aightCalLoad();}else aightCalPaint();return;}
         if(b.dataset.aightCalDay){s.day=b.dataset.aightCalDay;aightCalPaint();return;}
         const nav=b.dataset.aightCalNav;if(!nav)return;
         if(nav==='retry'){aightCalLoad(true);return;}
@@ -290,12 +291,12 @@ function aightCalPaint() {
     };
 }
 async function aightCalLoad(force=false) {
-    const s=aightCalState(), key=`${s.year}-${s.month}`, id=++s.request;
+    const s=aightCalState(), key=`${s.year}-${s.month}-${s.usState||''}`, id=++s.request;
     s.error='';
     if(!force&&s.cache.has(key)){s.events=s.cache.get(key);s.loading=false;aightCalPaint();return;}
     s.events=[];s.loading=true;aightCalPaint();
     try {
-        const response=await fetch(`/api/aight/native-holidays?year=${s.year}&month=${s.month}`);
+        const response=await fetch(`/api/aight/native-holidays?year=${s.year}&month=${s.month}&us_state=${encodeURIComponent(s.usState||'')}`);
         if(!response.ok)throw new Error('공휴일을 불러오지 못했습니다.');
         const data=await response.json();if(!Array.isArray(data.events))throw new Error('공휴일 데이터 오류');
         if(id!==s.request)return;s.events=data.events;s.cache.set(key,data.events);
@@ -306,9 +307,6 @@ function aightRenderCalendar() {
     app.innerHTML=`<div class="layout">${sidebar()}<main class="content" id="aightNativeCalendar"></main></div>`;
     // Keep the existing sidebar navigation and hover styling without calling the old holiday renderer.
     document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{b.blur();go(b.dataset.go);});
-    const mascot=document.querySelector('.mascot');
-    document.querySelectorAll('[data-group]').forEach(e=>{e.onmouseenter=()=>{if(mascot&&e.dataset.group!=='home')mascot.src=`assets/${e.dataset.group}.webp`;};e.onmouseleave=()=>{if(mascot)mascot.src=`assets/${group()}.webp`;};});
-    if(mascot){mascot.onerror=()=>{mascot.onerror=null;mascot.src='assets/settings.webp';};}
     aightCalLoad();
 }
 function aightV6OriginalRender() {
@@ -572,6 +570,7 @@ function aightV6BindReset(){
     };
 }
 function bindExtra(){
+    if(page==='prompt-library'){aightV18BindLibrary();return;}
     if(['character','ari','ru','both'].includes(page)){aightV8BindCharacter();return;}
     aightV6OriginalBindExtra();
     aightV6BindPrompt();
@@ -581,6 +580,7 @@ function resetPage(){return aightV6ResetPage();}
 function render(){
     const result=aightV6OriginalRender();
     aightV6Sidebar();
+    aightV18Menu();
     return result;
 }
 
@@ -696,7 +696,7 @@ function aightV9Room(row){
     return name&&!/^(?:객실명\s*미제공|객실명\s*미확인|미제공|미확인|정보 없음|없음|unknown|n\/a|null|nan|-)$/i.test(name)?name:'';
 }
 function aightV9Lowest(rows){
-    const order=['아르반호텔','덴바스타호텔','라이온호텔','레니스호텔','하운드호텔'];
+    const order=['아르반호텔','덴바스타호텔','라이온호텔','레니스호텔','하운드호텔','부산비즈니스호텔'];
     const hotels=new Map(order.map(name=>[name,[]]));
     for(const row of rows){
         const hotel=String(row['호텔명']??'').trim();
@@ -809,16 +809,16 @@ function aightV13StayGroups(rows){
     return [...groups.values()].sort((a,b)=>(a.start||'9999').localeCompare(b.start||'9999')||a.end.localeCompare(b.end)||Number(a.adults||0)-Number(b.adults||0));
 }
 function aightV13RMResults(){
-    if(!rmData)return '<section class="panel white aight-v9-rm-empty"><p class="small">CSV 파일을 선택하세요.</p></section>';
+    if(!rmData)return aightV17RMResults([]);
     const groups=aightV13StayGroups(rmData.rows||[]);
     if(!groups.length)return '<section class="panel white aight-v9-rm-empty"><p class="small">저장된 요금 데이터가 없습니다.</p></section>';
     return groups.map(g=>{
         const people=g.adults?( /^\d+(?:\.\d+)?$/.test(g.adults)?g.adults+'명':g.adults):'미기록';
-        return `<section class="aight-v13-stay-group"><div class="aight-v13-stay"><div><span>체크인</span><strong>${esc(g.start||'미기록')}</strong></div><div><span>체크아웃</span><strong>${esc(g.end||'미기록')}</strong></div><div><span>투숙 인원</span><strong>${esc(people)}</strong></div></div>${aightV10RMResults(g.rows)}</section>`;
+        return `<section class="aight-v13-stay-group"><div class="aight-v13-stay"><div><span>체크인</span><strong>${esc(g.start||'미기록')}</strong></div><div><span>체크아웃</span><strong>${esc(g.end||'미기록')}</strong></div><div><span>투숙 인원</span><strong>${esc(people)}</strong></div></div>${aightV17RMResults(g.rows)}</section>`;
     }).join('');
 }
 function aightV13RMPage(){
-    return `<h1>호텔 요금 비교</h1><section class="panel aight-v13-rm-select"><h3>저장된 요금 데이터</h3><div class="aight-v13-file-controls"><label for="rmFile">CSV 파일<select class="field" id="rmFile"><option value="">파일 선택</option></select></label><button class="primary" id="rmLoad">요금 비교 시작</button></div></section><p class="message rm-gap" id="rmMsg"></p><div class="section-head"><h2>호텔별 최저가</h2><a class="rm-link" id="rmDownload" hidden>CSV 다운로드</a></div><div id="rmResults">${rmResults()}</div>`;
+    return `<h1>호텔 요금 비교</h1>${aightV17RMCollect()}<section class="panel aight-v13-rm-select"><h3>저장된 요금 데이터</h3><div class="aight-v13-file-controls"><label for="rmFile">CSV 파일<select class="field" id="rmFile"><option value="">파일 선택</option></select></label><button class="primary" id="rmLoad">CSV 요금 비교</button></div></section><p class="message rm-gap" id="rmMsg"></p><div class="section-head"><h2>호텔별 최저가</h2><a class="rm-link" id="rmDownload" hidden>CSV 다운로드</a></div><div id="rmResults">${rmResults()}</div>`;
 }
 function aightV13BindRM(){
     const q=id=>document.getElementById(id),select=q('rmFile'),button=q('rmLoad');
@@ -864,3 +864,195 @@ function aightV13BindRM(){
 
 
 // AIGHT_UPDATE_20261218_V15
+
+// AIGHT_UPDATE_20261222_V16
+function aightV16CalendarControls(s){
+ const states=[["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"], ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"], ["DC", "District of Columbia"]];
+
+ const state=s.country==='US'?`<div class="aight-v16-region"><label for="aightUSState">미국 공휴일 범위</label><select class="field" id="aightUSState"><option value="">연방 공휴일</option>${states.map(([code,name])=>`<option value="${code}" ${s.usState===code?'selected':''}>${esc(name)} (${code})</option>`).join('')}</select></div>`:'';
+ const notice=[2026,2027].includes(s.year)?'2026·2027년 중국 및 러시아 발표 일정 반영 · 대체근무일 별도 표시':'연간 특별 휴일 및 대체근무 일정은 공식 발표와 다를 수 있음';
+ return state+([2026,2027].includes(s.year)?'':'<p class="small aight-v16-status">연간 조정 일정 미검증</p>');
+}
+function aightV16CalendarEvent(e,detail=false){
+ const c=aightCalColor(e.country);if(!c)return '';
+ const native=String(e.name||''), english=String(e.english||'').trim();
+ const en=english&&native.toLowerCase()!==english.toLowerCase()?english:'';
+ const label=native+(en?' - '+en:'');
+ const work=e.kind==='workday';
+ const scope=e.country==='US'?(e.scope==='state'?' · 주 공휴일 ('+e.state+')':' · 연방 공휴일'):'';
+ const tag=work?'대체근무일':e.kind==='substitute'?'대체휴일':e.kind==='citizen_holiday'?'국민의 휴일':'';
+ const style=`--holiday-bg:${work?'#fff0df':c[3]};--holiday-ink:${work?'#8a4600':c[4]}`;
+ const cls=work?' aight-v16-workday':'';
+ const shortNative=aightV9HolidayShort(native)||native, shortEnglish=aightV9HolidayShort(en)||en;
+ if(detail)return `<div class="aight-holiday-event aight-holiday-detail-row${cls}" style="${style}" title="${esc(label)}"><b>${c[2]} ${c[1]}${esc(scope)}${tag?' · '+tag:''}</b><span>${esc(label)}</span></div>`;
+ return `<span class="aight-holiday-event aight-v9-holiday-chip${cls}" style="${style}" title="${esc(label+(tag?' · '+tag:''))}"><span class="aight-v9-holiday-flag" aria-hidden="true">${c[2]}</span><span class="aight-v9-holiday-label"><span class="aight-v9-native">${work?'근무 · ':''}${esc(shortNative)}</span>${shortEnglish?`<span class="aight-v9-english">${esc(shortEnglish)}</span>`:''}</span></span>`;
+}
+
+
+// AIGHT_UPDATE_20261222_V17
+function aightV17CollectionMeta(kind){
+    return `<div class="aight-v17-meta"><div><span>Apify 무료 크레딧 잔여량</span><strong>—</strong></div><div><span>수집 진행 상태</span><strong>미연동</strong></div><div><span>${kind==='rm'?'CSV 자동 저장':'자동 분석 및 중복 제거'}</span><strong>미연동</strong></div></div>`;
+}
+function aightV17ReviewCollect(){
+    return `<section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3><button type="button" id="aightCollectReviews" class="primary aight-v17-pending" disabled>전체 리뷰 수집</button></div><div class="aight-v17-platforms" role="table" aria-label="플랫폼별 수집 현황"><div class="aight-v17-platform-head" role="row"><span role="columnheader">플랫폼</span><span role="columnheader">마지막 수집일</span><span role="columnheader">수집 상태</span></div>${['Google Maps','Tripadvisor','Trip.com'].map(name=>`<div class="aight-v17-platform-row" role="row"><strong role="cell">${name}</strong><span role="cell">—</span><span role="cell" class="aight-v17-state">미연동</span></div>`).join('')}</div>${aightV17CollectionMeta('review')}</section>`;
+}
+let aightV17Stay={start:'',end:''};
+function aightV17RMCollect(){
+    return `<section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>객실 요금 조회</h3></div><div class="aight-v17-rm-dates"><label for="aightRMStart">체크인<input class="field" type="date" id="aightRMStart" value="${esc(aightV17Stay.start)}"></label><label for="aightRMEnd">체크아웃<input class="field" type="date" id="aightRMEnd" value="${esc(aightV17Stay.end)}"></label><button type="button" class="primary aight-v17-pending" id="aightRMCompare" disabled>요금 비교</button></div>${aightV17CollectionMeta('rm')}</section>`;
+}
+function aightV17BindRM(){
+    aightV13BindRM();
+    const start=document.getElementById('aightRMStart'),end=document.getElementById('aightRMEnd');
+    if(!start||!end)return;
+    const today=aightCalToday();
+    start.min=today;end.min=today;
+    function sync(){
+        aightV17Stay.start=start.value;
+        if(start.value){
+            const next=new Date(start.value+'T00:00:00Z');next.setUTCDate(next.getUTCDate()+1);
+            end.min=next.toISOString().slice(0,10);
+            if(end.value&&end.value<end.min)end.value='';
+        }else end.min=today;
+        aightV17Stay.end=end.value;
+    }
+    start.addEventListener('change',sync);end.addEventListener('change',sync);sync();
+}
+function aightV17RMResults(groupRows=[]){
+    const rows=aightV9Lowest(groupRows), arban=rows.find(x=>x.hotel==='아르반호텔')?.price;
+    return `<section class="panel white aight-v17-rm-results" aria-label="호텔별 최저가"><div class="aight-v17-rm-table" role="table"><div class="aight-v17-rm-head" role="row"><span role="columnheader">호텔명</span><span role="columnheader">최저가 객실명</span><span role="columnheader">1박 최저가</span><span role="columnheader">아르반호텔 대비</span></div>${rows.map(x=>{
+        const own=x.hotel==='아르반호텔', diff=x.price===null||arban==null?null:x.price-arban;
+        const compare=own?'비교 기준':diff===null?'—':diff===0?'동일':(diff<0?'−':'+')+rmMoney(Math.abs(diff));
+        return `<div class="aight-v17-rm-row ${own?'own':''}" role="row"><strong role="cell">${esc(x.hotel)}</strong><span role="cell">${x.price===null?'—':esc(x.room||'객실명 미제공')}</span><strong role="cell" class="aight-v17-price">${x.price===null?'—':rmMoney(x.price)}</strong><span role="cell" class="aight-v17-diff ${!own&&diff!==null?(diff>0?'higher':diff<0?'lower':''):''}">${esc(compare)}</span></div>`;
+    }).join('')}</div></section>`;
+}
+function aightV17CalendarEvent(e,detail=false){
+    const c=aightCalColor(e.country);if(!c)return '';
+    const native=String(e.name||''), english=String(e.english||'').trim();
+    const en=english&&native.toLowerCase()!==english.toLowerCase()?english:'';
+    const type=e.kind==='workday'?'대체근무':e.kind==='substitute'?'대체휴일':e.kind==='citizen_holiday'?'국민의 휴일':'';
+    const scope=e.country==='US'?(e.scope==='state'?' · 주 공휴일 ('+e.state+')':' · 연방 공휴일'):'';
+    const label=native+(en?' - '+en:'');
+    const style=`--holiday-bg:${c[3]};--holiday-ink:${c[4]}`;
+    const cls=e.kind==='workday'?' aight-v17-workday':'';
+    if(detail)return `<div class="aight-v17-event-detail${cls}" style="${style}"><div class="aight-v17-event-top"><strong>${c[2]} ${c[1]}${esc(scope)}</strong>${type?`<span class="aight-v17-holiday-type">${type}</span>`:''}</div><div class="aight-v17-event-native">${esc(native)}</div>${en?`<div class="aight-v17-event-en">${esc(en)}</div>`:''}</div>`;
+    return `<span class="aight-v17-event${cls}" style="${style}" title="${esc(label)}"><span class="aight-v17-event-top"><span>${c[2]} ${c[1]}</span>${type?`<span class="aight-v17-holiday-type">${type}</span>`:''}</span><span class="aight-v17-event-native">${esc(native)}</span>${en?`<span class="aight-v17-event-en">${esc(en)}</span>`:''}</span>`;
+}
+
+// AIGHT_UPDATE_20261222_V18
+var aightV18InsightPlatform='전체 플랫폼', aightV18InsightCount=null, aightV18InsightRequest=0, aightV18InsightBusy=false;
+var aightV18Edit=null;
+function aightV18InsightPage(){
+    return `<h1>리뷰 분석 인사이트</h1><section class="panel white aight-v18-insight-filter"><div class="aight-v18-insight-controls"><div><label>플랫폼</label><div class="aight-v18-platform-choices">${['전체 플랫폼','Google Maps','Tripadvisor','Trip.com'].map(p=>`<button type="button" class="extra-choice ${aightV18InsightPlatform===p?'chosen':''}" data-v18-ins-platform="${esc(p)}" aria-pressed="${aightV18InsightPlatform===p}" ${aightV18InsightBusy?'disabled':''}>${p==='전체 플랫폼'?'전체':p}</button>`).join('')}</div></div><div class="aight-v18-count"><label>분석 대상 리뷰</label><strong id="v18InsightCount">${aightV18InsightCount==null?'—':aightV18InsightCount.toLocaleString('ko-KR')+'개'}</strong></div><div class="aight-v18-insight-lang"><label for="insLang">언어</label>${select('insLang',langs,insLang)}</div><button class="primary" id="confirm" ${aightV18InsightBusy?'disabled':''}>${aightV18InsightBusy?'분석 중…':'인사이트 분석'}</button></div><p class="message" id="insMsg" role="status"></p></section><div class="section-head"><h2>인사이트 결과</h2></div><div class="aight-v18-insights" id="insights">${insightHTML()}</div>`;
+}
+function aightV18BindInsight(){
+    const q=id=>document.getElementById(id), button=q('confirm'), langPicker=q('insLang');
+    if(!button||!langPicker)return;
+    const active=()=>page==='insight'&&q('confirm')===button;
+    const request=++aightV18InsightRequest;
+    const payload=()=>({keys:files.map(f=>f.key),language:insLang,platform:aightV18InsightPlatform});
+    const countNode=q('v18InsightCount');
+    if(countNode){
+        countNode.textContent='—';
+        const args=payload();
+        if(!args.keys.length){countNode.textContent='0개';aightV18InsightCount=0;}
+        else api('/api/summary',args).then(r=>{if(active()&&request===aightV18InsightRequest){aightV18InsightCount=r.count??0;countNode.textContent=aightV18InsightCount.toLocaleString('ko-KR')+'개';}}).catch(()=>{if(active())countNode.textContent='확인 불가';});
+    }
+    function reset(){
+        aightV18InsightCount=null;insight=null;confirmed=[];render();
+    }
+    document.querySelectorAll('[data-v18-ins-platform]').forEach(b=>b.onclick=()=>{if(aightV18InsightBusy)return;aightV18InsightPlatform=b.dataset.v18InsPlatform;reset();});
+    langPicker.disabled=aightV18InsightBusy;
+    langPicker.onchange=e=>{if(aightV18InsightBusy)return;insLang=e.target.value;reset();};
+    button.onclick=async()=>{
+        if(aightV18InsightBusy)return;
+        const args=payload();
+        if(!args.keys.length){q('insMsg').textContent='분석할 리뷰가 없습니다.';return;}
+        aightV18InsightBusy=true;button.disabled=true;button.textContent='분석 중…';langPicker.disabled=true;
+        document.querySelectorAll('[data-v18-ins-platform]').forEach(b=>b.disabled=true);
+        q('insMsg').textContent='분석 중…';insight=null;q('insights').innerHTML=insightHTML();
+        try{
+            const r=await api('/api/insights',args);
+            if(!active())return;
+            insight=r;q('insights').innerHTML=insightHTML();
+            q('insMsg').textContent=r.mode==='local'?'키워드 기반 분석 완료':'AI 분석 완료';
+        }catch(e){if(active())q('insMsg').textContent=e.message||'분석 실패';}
+        finally{
+            aightV18InsightBusy=false;
+            if(page==='insight'){
+                const btn=q('confirm');if(btn){btn.disabled=false;btn.textContent='인사이트 분석';}
+                if(q('insLang'))q('insLang').disabled=false;
+                document.querySelectorAll('[data-v18-ins-platform]').forEach(b=>b.disabled=false);
+            }
+        }
+    };
+}
+function aightV18BindReview(){
+    const select=document.getElementById('lang');
+    if(select)select.onchange=e=>{lang=e.target.value;updateSummary();};
+    document.querySelectorAll('[data-platform]').forEach(b=>b.onclick=()=>{platform=b.dataset.platform;render();updateSummary();});
+}
+function aightV18Date(value){
+    if(!value)return '—';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
+    const d=new Date(value);
+    return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ko-KR',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Seoul'}).format(d):String(value);
+}
+function aightV18Library(){
+    const list=filteredPrompts().slice().sort((a,b)=>String(b.updatedAt||b.date||'').localeCompare(String(a.updatedAt||a.date||'')));
+    const p=list.find(x=>x.id===promptId), editing=p&&aightV18Edit?.id===p.id;
+    return `<h1>프롬프트 보관함</h1>${aightStoragePanel()}<div class="two extra-columns"><section class="panel extra-panel"><h3>저장된 프롬프트</h3><div class="search-wrap extra-search">${icon('search')}<input id="promptSearch" class="field" placeholder="프롬프트 검색" value="${esc(promptSearch)}"></div>${choices('promptFilter',['전체',...channelsExtra,'캐릭터'],promptFilter)}<div class="file-actions"><span class="small">${list.length}개</span></div><div class="extra-list">${list.map(x=>`<button class="extra-record ${x.id===promptId?'chosen':''}" data-prompt-id="${esc(x.id)}"><span class="badge-icon">${icon('prompt')}</span><span><b>${esc(x.title)}</b><small>${esc([x.channel,x.country,x.language].filter(Boolean).join(' / '))}</small><small>저장일 ${esc(aightV18Date(x.date))}</small><small>최근 편집일 ${esc(aightV18Date(x.updatedAt))}</small></span></button>`).join('')||'<p class="small">저장된 프롬프트 없음</p>'}</div></section><section class="panel extra-panel"><div class="aight-v18-detail-head"><h3>프롬프트 상세</h3>${p&&!editing?'<div class="aight-v18-detail-actions"><button type="button" id="v18Edit" class="extra-choice">수정</button><button type="button" id="v18Delete" class="danger">삭제</button></div>':''}</div>${p?`<div class="aight-v18-dates"><span>저장일 <b>${esc(aightV18Date(p.date))}</b></span><span>최근 편집일 <b>${esc(aightV18Date(p.updatedAt))}</b></span></div>${editing?`<div class="aight-v18-edit-form"><label for="v18Title">프롬프트 이름</label><input id="v18Title" class="field" value="${esc(p.title)}"><label for="v18Keywords">핵심 키워드</label><textarea id="v18Keywords" rows="2">${esc(p.keywords||'')}</textarea><label for="v18Text">프롬프트 내용</label><textarea id="v18Text" rows="12">${esc(p.text||'')}</textarea>${p.summaryKo!==undefined?`<label for="v18Summary">한국어 해석</label><textarea id="v18Summary" rows="5">${esc(p.summaryKo||'')}</textarea>`:''}<div class="aight-v18-detail-actions"><button type="button" class="extra-choice" id="v18Cancel">취소</button><button type="button" class="primary" id="v18Save">저장</button></div></div>`:`<h3 class="detail-title">${esc(p.title)}</h3><div class="detail-tags">${[p.channel,p.country,p.language,p.purpose].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div><label>핵심 키워드</label><p>${esc(p.keywords||'—')}</p><div class="extra-preview has-content"><b>프롬프트 내용</b><p>${esc(p.text)}</p></div>${p.summaryKo?`<section class="aight-v11-summary"><h4>한국어 해석</h4><p>${esc(p.summaryKo)}</p></section>`:''}<button class="extra-choice extra-bottom" id="copySaved">프롬프트 복사</button>`}`:'<div class="extra-preview">프롬프트를 선택하세요.</div>'}<div id="extraMsg" class="message" role="status"></div></section></div>`;
+}
+function aightV18BindLibrary(){
+    const q=id=>document.getElementById(id), msg=t=>{if(q('extraMsg'))q('extraMsg').textContent=t;};
+    const on=(id,fn)=>{if(q(id))q(id).onclick=fn;};
+    function current(){const arr=aightReadPrompts();if(aightPromptReadError)throw Error('저장 데이터를 읽지 못했습니다.');return arr;}
+    document.querySelectorAll('[data-choice="promptFilter"]').forEach(b=>b.onclick=()=>{promptFilter=b.dataset.value;aightV18Edit=null;render();});
+    if(q('promptSearch'))q('promptSearch').oninput=e=>{const pos=e.target.selectionStart;promptSearch=e.target.value;aightV18Edit=null;render();q('promptSearch')?.focus();q('promptSearch')?.setSelectionRange(pos,pos);};
+    document.querySelectorAll('[data-prompt-id]').forEach(b=>b.onclick=()=>{promptId=b.dataset.promptId;aightV18Edit=null;render();});
+    on('aightPromptBackup',aightExportPrompts);
+    on('copySaved',async()=>{try{await navigator.clipboard.writeText(savedPrompts.find(p=>p.id===promptId)?.text||'');msg('복사 완료');}catch{msg('복사 실패');}});
+    on('v18Edit',()=>{const p=savedPrompts.find(x=>x.id===promptId);if(p){aightV18Edit={id:p.id,snapshot:JSON.stringify(p)};render();}});
+    on('v18Cancel',()=>{aightV18Edit=null;render();});
+    on('v18Save',()=>{
+        const title=q('v18Title')?.value.trim(), text=q('v18Text')?.value;
+        if(!title||!text?.trim()){msg('이름과 프롬프트 내용을 입력하세요.');return;}
+        try{
+            const arr=current(), i=arr.findIndex(x=>x.id===promptId);
+            if(i<0||JSON.stringify(arr[i])!==aightV18Edit?.snapshot)throw Error('다른 화면에서 변경된 프롬프트입니다. 다시 선택하세요.');
+            const old=arr[i], next={...old,title,text,keywords:q('v18Keywords')?.value||''};
+            if(q('v18Summary'))next.summaryKo=q('v18Summary').value;
+            if(JSON.stringify(next)===JSON.stringify(old)){aightV18Edit=null;render();return;}
+            next.updatedAt=new Date().toISOString();
+            arr[i]=next;aightPersistPrompts(arr);aightV18Edit=null;render();msg('수정 완료');
+        }catch(e){msg(e.message||'저장 실패');}
+    });
+    on('v18Delete',()=>{
+        const p=savedPrompts.find(x=>x.id===promptId);
+        if(!p||!window.confirm('이 프롬프트를 삭제할까요?'))return;
+        try{
+            const arr=current(), item=arr.find(x=>x.id===p.id);
+            if(!item||JSON.stringify(item)!==JSON.stringify(p))throw Error('다른 화면에서 변경된 프롬프트입니다. 다시 선택하세요.');
+            aightPersistPrompts(arr.filter(x=>x.id!==p.id));promptId=null;aightV18Edit=null;render();msg('삭제 완료');
+        }catch(e){msg(e.message||'삭제 실패');}
+    });
+}
+function aightV18Menu(){
+    if(page!=='home')return;
+    const roots=document.querySelectorAll('.home-nav-item,.home-nav-item .sub-item');
+    roots.forEach(item=>{
+        item.addEventListener('pointerleave',e=>{
+            if(e.pointerType!=='mouse')return;
+            [item,...item.querySelectorAll('.menu-open')].forEach(el=>{el.classList.remove('menu-open');el.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded','false');});
+            if(item.contains(document.activeElement)&&!document.activeElement.matches(':focus-visible'))document.activeElement.blur();
+        });
+    });
+}
+function aightV18CalendarEvent(e,detail=false){
+    if(detail)return aightV17CalendarEvent(e,true);
+    const c=aightCalColor(e.country);if(!c)return '';
+    const native=String(e.name||''),english=String(e.english||'').trim();
+    const title=native+(english?' - '+english:'');
+    const work=e.kind==='workday', sub=e.kind==='substitute',type=work?'근무':sub?'대체':'';
+    const compact=aightV9HolidayShort(native)||native;
+    return `<span class="aight-v18-cal-chip ${work?'work':sub?'substitute':''}" style="--holiday-bg:${c[3]};--holiday-ink:${c[4]}" title="${esc(c[1]+' '+title+(type?' · '+type:''))}"><span class="aight-v18-cal-flag">${c[2]}</span><span class="aight-v18-cal-name">${esc(compact)}</span>${type?`<span class="aight-v18-cal-type">${type}</span>`:''}</span>`;
+}

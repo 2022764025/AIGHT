@@ -376,3 +376,108 @@
 .aight-v13-stay span{color:#596164;font-size:.8rem}
 .aight-v13-stay strong{font-variant-numeric:tabular-nums;font-size:.95rem;overflow-wrap:anywhere;color:#243436}
 @media(max-width:560px){.aight-v13-file-controls{grid-template-columns:1fr}.aight-v13-stay{padding:.65rem .5rem;gap:.35rem}.aight-v13-stay strong{font-size:.8rem}}
+
+/* AIGHT_UPDATE_20261222_V16 */
+.aight-v16-region{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 .75rem}.aight-v16-region select{width:auto;max-width:100%;min-width:12rem}.aight-v16-status{margin:0 0 .8rem}.aight-v16-workday{outline:1px dashed #b86e27;outline-offset:-1px}.aight-v16-workday .aight-v9-native{font-weight:700}
+
+
+/* AIGHT_UPDATE_20261222_V17 */
+.aight-v17-collect{background:#fff;margin-bottom:1rem}
+.aight-v17-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+.aight-v17-heading h3{margin:0;font-size:1.05rem}
+.aight-v17-pending:disabled{opacity:1;background:#dfe6e7;color:#626f71;cursor:not-allowed}
+.aight-v17-platforms{border:1px solid #e0e6e6;border-radius:.5rem;overflow:hidden}
+.aight-v17-platform-head,.aight-v17-platform-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.75fr);gap:.7rem;align-items:center;padding:.75rem .9rem}
+.aight-v17-platform-head{background:#f3f6f6;color:#596164;font-size:.8rem;font-weight:600}
+.aight-v17-platform-row{border-top:1px solid #e5e9e9;font-size:.9rem}
+.aight-v17-platform-row>span{color:#657173}
+.aight-v17-state{font-size:.82rem}
+.aight-v17-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:1rem}
+.aight-v17-meta>div{background:#f4f7f7;border:1px solid #e2e7e7;border-radius:.45rem;padding:.75rem;display:grid;gap:.4rem}
+.aight-v17-meta span{font-size:.79rem;color:#596164;line-height:1.4}
+.aight-v17-meta strong{font-size:1rem;color:#344749}
+.aight-v17-note{font-size:.8rem;color:#657173;margin:.65rem 0 0}
+.aight-v17-review-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:start}
+.aight-v17-review-grid .collection{min-height:0}
+.aight-v17-rm-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:.85rem;align-items:end}
+.aight-v17-rm-dates label{display:grid;gap:.4rem;font-weight:600;font-size:.9rem;min-width:0}
+.aight-v17-rm-dates .field,.aight-v17-rm-dates .primary{width:100%;min-height:2.75rem}
+.aight-v17-rm-scope{color:#596164;font-size:.8rem;margin:.7rem 0 0}
+.aight-v17-rm-results{padding:0;overflow:hidden}
+.aight-v17-rm-head,.aight-v17-rm-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);gap:.7rem;align-items:center;padding:.9rem 1rem}
+.aight-v17-rm-head{background:#f4f7f7;color:#536366;font-size:.82rem;font-weight:600}
+.aight-v17-rm-row{border-top:1px solid #e3e8e8;font-size:.9rem;min-height:3.4rem}
+.aight-v17-rm-row>span,.aight-v17-rm-row>strong{min-width:0;overflow-wrap:anywhere}
+.aight-v17-rm-row.own{background:#edf7f7}
+.aight-v17-price{font-size:1rem;color:#126b7d;font-variant-numeric:tabular-nums}
+.aight-v17-diff{font-variant-numeric:tabular-nums;color:#657173}
+.aight-v17-diff.higher{color:#a44545;font-weight:600}
+.aight-v17-diff.lower{color:#25735b;font-weight:600}
+#aightNativeCalendar .aight-holiday-panel{overflow:visible;padding:1rem;background:#fff}
+#aightNativeCalendar .aight-v17-calendar-scroll{overflow-x:auto;width:100%;padding:1px}
+#aightNativeCalendar .aight-holiday-grid{width:100%;min-width:850px;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(112px,auto);align-items:stretch}
+#aightNativeCalendar .aight-holiday-week{min-height:2.65rem;display:grid;place-items:center}
+#aightNativeCalendar .aight-holiday-cell{height:auto;max-height:none;min-height:112px;padding:6px;gap:6px;overflow:visible}
+#aightNativeCalendar .aight-holiday-number{font-size:15px;line-height:23px;min-height:23px}
+#aightNativeCalendar .aight-holiday-items{overflow:visible;gap:6px;min-height:0}
+#aightNativeCalendar .aight-v17-event,#aightNativeCalendar .aight-v17-event-detail{display:grid;gap:4px;min-width:0;background:var(--holiday-bg);color:var(--holiday-ink);padding:7px;border-radius:5px;line-height:1.4;overflow-wrap:anywhere;word-break:normal;text-align:left}
+#aightNativeCalendar .aight-v17-event-top{display:flex;gap:3px 6px;align-items:center;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--holiday-ink)}
+#aightNativeCalendar .aight-v17-holiday-type{padding:0 4px;border:1px solid currentColor;border-radius:3px;font-size:10px;white-space:nowrap}
+#aightNativeCalendar .aight-v17-event-native{font-size:13px;line-height:1.45;font-weight:650;white-space:normal}
+#aightNativeCalendar .aight-v17-event-en{font-size:11px;line-height:1.4;white-space:normal;opacity:.9}
+#aightNativeCalendar .aight-v17-workday{outline:1px dashed #9a5a14;outline-offset:-1px}
+#aightNativeCalendar .aight-v17-workday .aight-v17-holiday-type{color:#8a4600;background:#fff7e8}
+#aightNativeCalendar .aight-v17-event-detail{padding:12px 14px;gap:5px}
+#aightNativeCalendar .aight-v17-event-detail .aight-v17-event-top{font-size:13px}
+#aightNativeCalendar .aight-v17-event-detail .aight-v17-event-native{font-size:15px}
+#aightNativeCalendar .aight-v17-event-detail .aight-v17-event-en{font-size:13px}
+#aightNativeCalendar .aight-holiday-toolbar{min-width:0}
+@media(max-width:1100px){.aight-v17-review-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.aight-v17-meta{grid-template-columns:1fr}.aight-v17-rm-dates{grid-template-columns:1fr 1fr}.aight-v17-rm-dates button{grid-column:1/-1}.aight-v17-rm-head,.aight-v17-rm-row{gap:.4rem;padding:.65rem .55rem;font-size:.76rem}.aight-v17-price{font-size:.85rem}.aight-v17-platform-row,.aight-v17-platform-head{padding:.6rem .5rem;gap:.35rem;font-size:.75rem}}
+
+/* AIGHT_UPDATE_20261222_V18 */
+.aight-v17-review-grid{display:block}
+.aight-v18-insight-filter{padding:1.25rem}
+.aight-v18-insight-controls{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,.8fr) minmax(0,1fr) auto;align-items:end;gap:1rem}
+.aight-v18-insight-controls label{display:block;font-size:.84rem;color:#596164;font-weight:600;margin-bottom:.5rem}
+.aight-v18-platform-choices{display:flex;gap:.4rem;flex-wrap:wrap}
+.aight-v18-platform-choices button{white-space:nowrap}
+.aight-v18-count strong{display:block;min-height:2.5rem;display:flex;align-items:center;font-size:1.2rem;color:var(--teal)}
+.aight-v18-insight-lang .field{width:100%}
+.aight-v18-insights .three{grid-template-columns:1fr;gap:.8rem}
+.aight-v18-insights .insight-card{min-height:0;background:#fff}
+.aight-v18-insights .insight-card h3{margin-bottom:.7rem}
+.aight-v18-insights .insight-card article{border-top:1px solid #e4e9e9;padding:.7rem 0}
+.aight-v18-detail-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.65rem}
+.aight-v18-detail-head h3{margin:0}
+.aight-v18-detail-actions{display:flex;gap:.5rem;align-items:center;justify-content:flex-end}
+.aight-v18-detail-actions .danger{min-height:2.35rem;padding:.4rem .9rem;border-radius:.35rem}
+.aight-v18-dates{display:grid;gap:.35rem;margin:.85rem 0;font-size:.81rem;color:#667274}
+.aight-v18-dates b{color:#34494c;margin-left:.35rem;font-weight:600}
+.aight-v18-edit-form{display:grid;gap:.55rem}
+.aight-v18-edit-form label{font-weight:600;font-size:.86rem;margin-top:.3rem}
+.aight-v18-edit-form textarea{width:100%;resize:vertical;border:1px solid var(--line);background:#fff;border-radius:.4rem;padding:.7rem;color:var(--ink);font:inherit;line-height:1.6}
+.aight-v18-edit-form .aight-v18-detail-actions{margin-top:.5rem}
+#aightNativeCalendar .aight-holiday-panel{padding:.75rem}
+#aightNativeCalendar .aight-v17-calendar-scroll{overflow-x:auto;width:100%}
+#aightNativeCalendar .aight-holiday-grid{min-width:760px;grid-template-rows:2.4rem;grid-auto-rows:100px;gap:1px}
+#aightNativeCalendar .aight-holiday-week{min-height:0}
+#aightNativeCalendar .aight-holiday-cell{height:100px;min-height:100px;max-height:100px;overflow:hidden;padding:5px;gap:3px}
+#aightNativeCalendar .aight-holiday-number{font-size:14px;line-height:18px;min-height:18px;flex:0 0 18px}
+#aightNativeCalendar .aight-holiday-items{display:grid;grid-auto-rows:19px;overflow:hidden;gap:3px;min-height:0}
+#aightNativeCalendar .aight-v18-cal-chip{display:flex;align-items:center;gap:4px;min-width:0;height:19px;max-height:19px;padding:0 4px;border-radius:3px;background:var(--holiday-bg);color:var(--holiday-ink);font-size:11px;line-height:19px;font-weight:600;overflow:hidden}
+#aightNativeCalendar .aight-v18-cal-flag,#aightNativeCalendar .aight-v18-cal-type{flex:none}
+#aightNativeCalendar .aight-v18-cal-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+#aightNativeCalendar .aight-v18-cal-type{font-size:9px;line-height:14px}
+#aightNativeCalendar .aight-v18-cal-chip.work{outline:1px dashed #a46b32;outline-offset:-1px}
+#aightNativeCalendar .aight-v18-cal-chip.work .aight-v18-cal-type{color:#8a4600}
+#aightNativeCalendar .aight-holiday-more{font-size:10px;line-height:15px;padding:0 4px}
+@media(hover:hover) and (pointer:fine){
+ .home-nav-item:not(:hover):not(:has(:focus-visible))>.fly{display:none}
+ .home-nav-item .sub-item:not(:hover):not(:has(:focus-visible))>.fly{display:none}
+ .home-nav-item .sub-item>button .chev-sub,.home-nav-item>.home-card .arrow{visibility:hidden}
+ .home-nav-item .sub-item:hover>button .chev-sub,.home-nav-item .sub-item>button:focus-visible .chev-sub,.home-nav-item:hover>.home-card .arrow,.home-nav-item>.home-card:focus-visible .arrow{visibility:visible}
+ .home-nav-item:not(:hover):not(:has(:focus-visible))>.home-card{background:var(--panel);border-color:var(--line)}
+}
+@media(max-width:1100px){.aight-v18-insight-controls{grid-template-columns:1fr 1fr}.aight-v18-insight-controls>div:first-child{grid-column:1/-1}}
+@media(max-width:650px){.aight-v18-insight-controls{grid-template-columns:1fr}.aight-v18-insight-controls>div:first-child{grid-column:auto}}
