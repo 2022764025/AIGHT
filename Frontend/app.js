@@ -1142,9 +1142,10 @@ function aightV18Date(value) {
 function aightV18Library() {
     const list = aightV20Filtered().slice().sort((a, b) => String(b.updatedAt || b.date || '').localeCompare(String(a.updatedAt || a.date || '')));
     const p = list.find(x => x.id === promptId), editing = p && aightV18Edit?.id === p.id;
-    return `<h1>${aightV20ImageLibrary() ? '이미지 프롬프트 보관함' : '프롬프트 보관함'}</h1>${aightStoragePanel(aightV20LibraryItems(), aightV20ImageLibrary() ? aightV20ImageReadError : aightPromptReadError)}<div class="two extra-columns"><section class="panel extra-panel"><h3>저장된 프롬프트</h3><div class="search-wrap extra-search">${icon('search')}<input id="promptSearch" class="field" placeholder="프롬프트 검색" value="${esc(promptSearch)}"></div>${choices('promptFilter', (aightV20ImageLibrary() ? ['전체', '아리', '루', '아리 & 루'] : ['전체', ...channelsExtra]), promptFilter)}<div class="file-actions"><span class="small">${list.length}개</span></div><div class="extra-list">${list.map(x => `<button class="extra-record ${x.id === promptId ? 'chosen' : ''}" data-prompt-id="${esc(x.id)}"><span class="badge-icon">${icon('prompt')}</span><span><b>${esc(x.title)}</b><small>${esc([x.channel, x.country, x.language].filter(Boolean).join(' / '))}</small><small>저장일 ${esc(aightV18Date(x.date))}</small><small>최근 편집일 ${esc(aightV18Date(x.updatedAt))}</small></span></button>`).join('') || '<p class="small">저장된 프롬프트 없음</p>'}</div></section><section class="panel extra-panel"><div class="aight-v18-detail-head"><h3>프롬프트 상세</h3>${p && !editing ? '<div class="aight-v18-detail-actions"><button type="button" id="v18Edit" class="extra-choice">수정</button><button type="button" id="v18Delete" class="danger">삭제</button></div>' : ''}</div>${p ? `<div class="aight-v18-dates"><span>저장일 <b>${esc(aightV18Date(p.date))}</b></span><span>최근 편집일 <b>${esc(aightV18Date(p.updatedAt))}</b></span></div>${editing ? `<div class="aight-v18-edit-form"><label for="v18Title">프롬프트 이름</label><input id="v18Title" class="field" value="${esc(p.title)}"><label for="v18Keywords">핵심 키워드</label><textarea id="v18Keywords" rows="2">${esc(p.keywords || '')}</textarea><label for="v18Text">프롬프트 내용</label><textarea id="v18Text" rows="12">${esc(p.text || '')}</textarea>${p.summaryKo !== undefined ? `<label for="v18Summary">한국어 해석</label><textarea id="v18Summary" rows="5">${esc(p.summaryKo || '')}</textarea>` : ''}<div class="aight-v18-detail-actions"><button type="button" class="extra-choice" id="v18Cancel">취소</button><button type="button" class="primary" id="v18Save">저장</button></div></div>` : `<h3 class="detail-title">${esc(p.title)}</h3><div class="detail-tags">${[p.channel, p.country, p.language, p.purpose].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div><label>핵심 키워드</label><p>${esc(p.keywords || '—')}</p><div class="extra-preview has-content"><b>프롬프트 내용</b><p>${esc(p.text)}</p></div>${p.summaryKo ? `<section class="aight-v11-summary"><h4>한국어 해석</h4><p>${esc(p.summaryKo)}</p></section>` : ''}<button class="extra-choice extra-bottom" id="copySaved">프롬프트 복사</button>`}` : '<div class="extra-preview">프롬프트를 선택하세요.</div>'}<div id="extraMsg" class="message" role="status"></div></section></div>`;
+    return `<h1>${aightV20ImageLibrary() ? '이미지 프롬프트 보관함' : '프롬프트 보관함'}</h1>${aightStoragePanel(aightV20LibraryItems(), aightV20ImageLibrary() ? aightV20ImageReadError : aightPromptReadError)}<div class="two extra-columns"><section class="panel extra-panel"><h3>저장된 프롬프트</h3><div class="search-wrap extra-search">${icon('search')}<input id="promptSearch" class="field" placeholder="프롬프트 검색" value="${esc(promptSearch)}"></div>${choices('promptFilter', (aightV20ImageLibrary() ? ['전체', '아리', '루', '아리 & 루'] : ['전체', ...channelsExtra]), promptFilter)}<div class="file-actions"><span class="small">${list.length}개</span></div><div class="extra-list">${list.map(x => `<button class="extra-record ${x.id === promptId ? 'chosen' : ''}" data-prompt-id="${esc(x.id)}"><span class="badge-icon">${icon('prompt')}</span><span><b>${esc(x.title)}</b><small>${esc([x.channel, x.country, x.language].filter(Boolean).join(' / '))}</small><small>저장일 ${esc(aightV18Date(x.date))}</small><small>최근 편집일 ${esc(aightV18Date(x.updatedAt))}</small></span></button>`).join('') || '<p class="small">저장된 프롬프트 없음</p>'}</div></section><section class="panel extra-panel"><div class="aight-v18-detail-head"><h3>프롬프트 상세</h3>${p && !editing ? '<div class="aight-v18-detail-actions"><button type="button" id="v18Edit" class="extra-choice">수정</button><button type="button" id="v18Delete" class="danger">삭제</button></div>' : ''}</div>${p ? `<div class="aight-v18-dates"><span>저장일 <b>${esc(aightV18Date(p.date))}</b></span><span>최근 편집일 <b>${esc(aightV18Date(p.updatedAt))}</b></span></div>${editing ? `<div class="aight-v18-edit-form"><label for="v18Title">프롬프트 이름</label><input id="v18Title" class="field" value="${esc(p.title)}"><label for="v18Keywords">핵심 키워드</label><textarea id="v18Keywords" rows="2">${esc(p.keywords || '')}</textarea><label for="v18Text">프롬프트 내용</label><textarea id="v18Text" rows="12">${esc(p.text || '')}</textarea>${p.summaryKo !== undefined ? `<label for="v18Summary">한국어 해석</label><textarea id="v18Summary" rows="5">${esc(p.summaryKo || '')}</textarea>` : ''}<div class="aight-v18-detail-actions"><button type="button" class="extra-choice" id="v18Cancel">취소</button><button type="button" class="primary" id="v18Save">저장</button></div></div>` : `<h3 class="detail-title">${esc(p.title)}</h3><div class="detail-tags">${[p.channel, p.country, p.language, p.purpose].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div><label>핵심 키워드</label><p>${esc(p.keywords || '—')}</p>${aightV20ImageLibrary() ? `<details class="v30-fold"><summary>프롬프트 내용</summary><div class="extra-preview has-content"><p>${esc(p.text)}</p></div></details>` : `<div class="extra-preview has-content"><b>프롬프트 내용</b><p>${esc(p.text)}</p></div>`}${p.summaryKo ? (aightV20ImageLibrary() ? `<details class="v30-fold"><summary>한국어 해석</summary><div class="extra-preview has-content"><p>${esc(p.summaryKo)}</p></div></details>` : `<section class="aight-v11-summary"><h4>한국어 해석</h4><p>${esc(p.summaryKo)}</p></section>`) : ''}<button class="extra-choice extra-bottom" id="copySaved">프롬프트 복사</button>${aightV20ImageLibrary() ? `<section id="v30Images" class="v30-images"></section>` : ''}`}` : '<div class="extra-preview">프롬프트를 선택하세요.</div>'}<div id="extraMsg" class="message" role="status"></div></section></div>`;
 }
 function aightV18BindLibrary() {
+    if (aightV20ImageLibrary()) aightV30Images();
     const q = id => document.getElementById(id), msg = t => { if (q('extraMsg')) q('extraMsg').textContent = t; };
     const on = (id, fn) => { if (q(id)) q(id).onclick = fn; };
     function current() { return aightV20LibraryRead(); }
@@ -1593,3 +1594,45 @@ function aightV11Ask() {
     });
 }
 
+
+// AIGHT_IMAGE_ATTACH_V30
+function aightV30DB() {
+    return new Promise((resolve,reject)=>{
+        const r=indexedDB.open('aight-image-attachments',1);
+        r.onupgradeneeded=()=>r.result.createObjectStore('images',{keyPath:'id'});
+        r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error);
+    });
+}
+async function aightV30Store(mode, action) {
+    const db=await aightV30DB();
+    try { return await new Promise((resolve,reject)=>{
+        const tx=db.transaction('images',mode), req=action(tx.objectStore('images'));
+        tx.oncomplete=()=>resolve(req?.result); tx.onerror=()=>reject(tx.error); tx.onabort=()=>reject(tx.error);
+    }); } finally {db.close();}
+}
+async function aightV30Images() {
+    const host=document.getElementById('v30Images'), owner=promptId;
+    if(!host||!owner)return;
+    host.innerHTML=`<div class="v31-image-head"><h4>등록 이미지</h4><label class="v30-upload extra-choice">${icon('plus')} 이미지 등록<input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></label></div><div class="v30-thumbs"></div><p class="small" role="status"></p>`;
+    const status=host.querySelector('[role=status]'), grid=host.querySelector('.v30-thumbs'), input=host.querySelector('input');
+    const urls=[]; const observer=new MutationObserver(()=>{if(!host.isConnected){urls.forEach(URL.revokeObjectURL);observer.disconnect();}}); observer.observe(document.body,{childList:true,subtree:true});
+    async function refresh(){
+        const rows=(await aightV30Store('readonly',s=>s.getAll())).filter(x=>x.owner===owner);
+        if(!host.isConnected)return;
+        urls.splice(0).forEach(URL.revokeObjectURL);grid.replaceChildren();
+        for(const row of rows){
+            const url=URL.createObjectURL(row.blob);urls.push(url);
+            const card=document.createElement('div');card.className='v30-thumb';
+            const img=document.createElement('img');img.src=url;img.alt=row.name;img.title=row.name;
+            img.onclick=()=>{const d=document.createElement('dialog');d.className='v30-dialog';const pic=document.createElement('img');pic.src=url;const close=document.createElement('button');close.textContent='닫기';close.className='extra-choice';close.onclick=()=>d.close();d.append(pic,close);d.onclose=()=>d.remove();document.body.append(d);d.showModal();};
+            const actions=document.createElement('div');actions.className='v30-actions';
+            const a=document.createElement('a');a.href=url;a.download=row.name;a.textContent='다운로드';a.className='extra-choice';
+            const b=document.createElement('button');b.textContent='삭제';b.className='danger';b.onclick=async()=>{if(!confirm('이미지를 삭제할까요?'))return;try{await aightV30Store('readwrite',s=>s.delete(row.id));await refresh();}catch(e){status.textContent=e.message;}};
+            actions.append(a,b);card.append(img,actions);grid.append(card);
+        }
+    }
+    input.onchange=async()=>{try{for(const f of input.files){if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>20*1024*1024)throw Error('PNG, JPG, WEBP / 파일당 20MB 이하');await aightV30Store('readwrite',s=>s.put({id:crypto.randomUUID(),owner,name:f.name,blob:f}));}status.textContent='등록 완료';}catch(e){status.textContent=e.message||'등록 실패';}finally{input.value='';try{await refresh();}catch(e){status.textContent=e.message;}}};
+    try{await refresh();}catch(e){status.textContent='이미지 저장소를 열 수 없습니다.';}
+}
+
+// AIGHT_IMAGE_UI_V31
