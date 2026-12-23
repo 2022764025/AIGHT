@@ -961,7 +961,7 @@ function aightV16CalendarEvent(e,detail=false){
 
 // AIGHT_UPDATE_20261222_V17
 function aightV17CollectionMeta(kind){
-    return `<div class="aight-v17-meta"><div><span>Apify 무료 크레딧 잔여량</span><strong>—</strong></div><div><span>수집 진행 상태</span><strong>미연동</strong></div><div><span>${kind==='rm'?'CSV 자동 저장':'자동 분석 및 중복 제거'}</span><strong>미연동</strong></div></div>`;
+    return `<div class="aight-v17-meta"><div><span>SerpApi 무료 크레딧 잔여량</span><strong>—</strong></div><div><span>수집 진행 상태</span><strong>미연동</strong></div><div><span>${kind==='rm'?'CSV 자동 저장':'자동 분석 및 중복 제거'}</span><strong>미연동</strong></div></div>`;
 }
 function aightV17ReviewCollect(){
     return `<section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3><button type="button" id="aightCollectReviews" class="primary aight-v17-pending" disabled>전체 리뷰 수집</button></div><div class="aight-v17-platforms" role="table" aria-label="플랫폼별 수집 현황"><div class="aight-v17-platform-head" role="row"><span role="columnheader">플랫폼</span><span role="columnheader">마지막 수집일</span><span role="columnheader">수집 상태</span></div>${['Google Maps','Tripadvisor','Trip.com'].map(name=>`<div class="aight-v17-platform-row" role="row"><strong role="cell">${name}</strong><span role="cell">—</span><span role="cell" class="aight-v17-state">미연동</span></div>`).join('')}</div>${aightV17CollectionMeta('review')}</section>`;
@@ -1141,7 +1141,7 @@ function aightV19Status(kind){
 }
 function aightV19Meta(kind){
     const job=aightV19Jobs[kind], busy=aightV19Busy;
-    return `<div class="aight-v17-meta aight-v19-meta"><div><span>Apify 잔여 크레딧</span><strong>${aightV19Credit===null?'—':'$'+aightV19Credit.toFixed(2)}</strong></div><div><span>수집 진행 상태</span><strong>${busy&&busy!==kind?'다른 수집 진행 중':aightV19Status(kind)}</strong></div></div><div class="aight-v19-message ${job.state}" role="status" aria-live="polite" ${job.message?'':'hidden'}>${esc(job.message)}</div>`;
+    return `<div class="aight-v17-meta aight-v19-meta"><div><span>SerpApi 잔여 횟수</span><strong>${aightV19Credit===null?'—':'$'+aightV19Credit.toFixed(2)}</strong></div><div><span>수집 진행 상태</span><strong>${busy&&busy!==kind?'다른 수집 진행 중':aightV19Status(kind)}</strong></div></div><div class="aight-v19-message ${job.state}" role="status" aria-live="polite" ${job.message?'':'hidden'}>${esc(job.message)}</div>`;
 }
 function aightV19ReviewCollect(){
     const j=aightV19Jobs.review;
@@ -1197,7 +1197,7 @@ function aightV19BindRM(){
 }
 
 // AIGHT_APIFY_V21
-(async function aightApifyInitialStatus(){
+(async function aightSerpApiInitialStatus(){
     try{
         const r=await api('/api/apify/status');
         if(aightV19Busy)return;
@@ -1217,7 +1217,7 @@ function aightV19BindRM(){
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, location.href);
     if (url.origin === location.origin && url.pathname.startsWith('/api/apify/')) {
       const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
-      if(token) headers.set('X-Aight-Apify-Token', token);
+      if(token) headers.set('X-Aight-SerpApi-Token', token);
       return originalFetch(input, {...init, headers});
     }
     return originalFetch(input, init);
@@ -1227,7 +1227,7 @@ function aightV19BindRM(){
   button.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9999;padding:10px 16px;border:1px solid #087e91;border-radius:8px;background:#fff;color:#087e91;font:inherit;cursor:pointer';
   const dialog=document.createElement('dialog');
   dialog.style.cssText='width:min(420px,90vw);border:1px solid #ddd;border-radius:12px;padding:24px;color:#263536';
-  dialog.innerHTML='<h3>Apify API 연결</h3><p>본인의 API 토큰을 입력하세요.</p><input type="password" autocomplete="off" aria-label="Apify API 토큰" placeholder="Apify API 토큰" style="width:100%;box-sizing:border-box;padding:10px;margin:8px 0"><p role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-connect>연결</button><button type="button" data-delete>연결 해제</button><button type="button" data-close>닫기</button></div>';
+  dialog.innerHTML='<h3>SerpApi API 연결</h3><p>본인의 API 토큰을 입력하세요.</p><input type="password" autocomplete="off" aria-label="SerpApi API 토큰" placeholder="SerpApi API 토큰" style="width:100%;box-sizing:border-box;padding:10px;margin:8px 0"><p role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-connect>연결</button><button type="button" data-delete>연결 해제</button><button type="button" data-close>닫기</button></div>';
   const field=dialog.querySelector('input'), msg=dialog.querySelector('[role=status]'), connect=dialog.querySelector('[data-connect]');
   function update(r){
     aightV19Credit=Number.isFinite(r?.credit)?r.credit:null;
@@ -1239,9 +1239,9 @@ function aightV19BindRM(){
     if(aightV19Busy){msg.textContent='수집 완료 후 변경하세요.';return;}
     connect.disabled=true;msg.textContent='연결 확인 중…';
     try{
-      const response=await originalFetch('/api/apify/status',{headers:{'X-Aight-Apify-Token':candidate},cache:'no-store'});
+      const response=await originalFetch('/api/apify/status',{headers:{'X-Aight-SerpApi-Token':candidate},cache:'no-store'});
       const r=await response.json();
-      if(!response.ok||!Number.isFinite(r.credit))throw Error('토큰 또는 Apify 연결을 확인하세요.');
+      if(!response.ok||!Number.isFinite(r.credit))throw Error('토큰 또는 SerpApi 연결을 확인하세요.');
       token=candidate;field.value='';button.textContent='API 연결됨';msg.textContent='연결 완료 / 잔여 크레딧 $'+r.credit;update(r);
     }catch(e){msg.textContent=e.message;}finally{connect.disabled=false;}
   };

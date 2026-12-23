@@ -271,7 +271,7 @@ def status(x_aight_apify_token: str | None = Header(default=None)):
     return {'credit': credit(token), 'platforms': {n: state.get(n, {}) for n in NAMES}, 'keys': list(rs.records())}
 
 def serp_key(header_token):
-    return (header_token or '').strip() or (os.getenv('SERPAPI_API_KEY') or os.getenv('SERPAPI_KEY') or '').strip() or (FALLBACK_TOKEN or '').strip()
+    return (header_token or '').strip()
 
 def serp_request(**params):
     req = Request('https://serpapi.com/search.json?' + urlencode(params))
@@ -287,7 +287,7 @@ def serp_request(**params):
 def reviews(x_aight_apify_token: str | None = Header(default=None)):
     key = serp_key(x_aight_apify_token)
     if not key:
-        fail('SERPAPI_API_KEY를 입력하거나 환경변수에 설정하세요.')
+        fail('본인 SerpApi API 키를 먼저 입력하고 연결하세요.')
     if not LOCK.acquire(False):
         fail('다른 수집 진행 중입니다.')
     try:
@@ -410,7 +410,7 @@ def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None)):
         fail('체크인/체크아웃 날짜를 확인하세요. 최대 90박입니다.')
     key = serp_key(x_aight_apify_token)
     if not key:
-        fail('SERPAPI_API_KEY를 입력하거나 환경변수에 설정하세요.')
+        fail('본인 SerpApi API 키를 먼저 입력하고 연결하세요.')
     if not LOCK.acquire(False):
         fail('다른 수집 진행 중입니다.')
     hotels = {
