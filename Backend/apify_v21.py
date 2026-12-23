@@ -274,7 +274,8 @@ def save_reviews(name, rows):
     return key
 
 @router.get('/status')
-def status(x_aight_apify_token: str | None = Header(default=None)):
+def status(x_aight_apify_token: str | None = Header(default=None), x_aight_serpapi_token: str | None = Header(default=None)):
+    x_aight_apify_token = x_aight_serpapi_token or x_aight_apify_token
     state = read_state()
     token = resolve_token(x_aight_apify_token)
     return {'credit': credit(token), 'platforms': {n: state.get(n, {}) for n in NAMES}, 'keys': list(rs.records())}
