@@ -1242,7 +1242,7 @@ function aightV19BindRM(){
       const response=await originalFetch('/api/apify/status',{headers:{'X-Aight-SerpApi-Token':candidate},cache:'no-store'});
       const r=await response.json();
       if(!response.ok||!Number.isFinite(r.credit))throw Error('토큰 또는 SerpApi 연결을 확인하세요.');
-      token=candidate;field.value='';button.textContent='API 연결됨';msg.textContent='연결 완료 / 잔여 크레딧 $'+r.credit;update(r);
+      token=candidate;field.value='';button.textContent='API 연결됨';msg.textContent='연결 완료 / 잔여 횟수 '+r.credit+'회';update(r);
     }catch(e){msg.textContent=e.message;}finally{connect.disabled=false;}
   };
   dialog.querySelector('[data-delete]').onclick=()=>{if(aightV19Busy||connect.disabled)return;token='';field.value='';button.textContent='API 연결';msg.textContent='연결 해제';update(null);};

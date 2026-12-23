@@ -83,9 +83,18 @@ def budget(token, require_idle=False):
 def credit(token):
     if not token and not MOCK_MODE:
         return None
+    if MOCK_MODE:
+        return 250
     try:
-        return round(budget(token), 4)
-    except HTTPException:
+        import json, urllib.request
+        url = f"https://serpapi.com/account.json?api_key={token.strip()}"
+        with urllib.request.urlopen(url, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        left = data.get("total_searches_left")
+        if left is None:
+            left = data.get("plan_searches_left")
+        return int(left) if left is not None else None
+    except Exception:
         return None
 
 def mock_reviews(actor, cutoff):
