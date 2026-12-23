@@ -341,32 +341,36 @@ class Stay(BaseModel):
 
 def slug_of(url):
     path = urlparse(str(url or '')).path.lower()
-    match = re.search(r'/hotel/kr/([^/.]+)(?:\.[^/]*)?$', path)
+    match = re.search(r'/hotel/kr/([^/.]+)', path)
     return match.group(1) if match else None
 
 def parse_rates(data, start, end):
-    nights = (end - start).days
+    nights = max(1, (end - start).days)
     slug_map = {s: n for n, s in HOTEL_SLUGS.items()}
     rows = []
     for x in data:
         if not isinstance(x, dict):
             continue
-        name = slug_map.get(slug_of(x.get('hotelUrl')))
-        room = x.get('roomName')
-        if not name or not room or x.get('currency') != 'KRW':
+        name = slug_map.get(slug_of(x.get('hotelUrl') or x.get('url')))
+        if not name:
             continue
-        if day(x.get('checkIn')) != start or day(x.get('checkOut')) != end:
+        room = str(x.get('roomName') or x.get('room') or '').strip()
+        if not room:
             continue
+        cur = str(x.get('currency') or 'KRW').upper()
+        if cur != 'KRW':
+            continue
+        guests = x.get('guestsInRate') or x.get('maxGuests') or 2
         try:
-            if int(x.get('guestsInRate') or 0) != 2:
+            if int(guests) > 2:
                 continue
-            total = float(x['priceWithTaxes'])
+            total = float(x.get('priceWithTaxes') or x.get('price') or 0)
             if not math.isfinite(total) or total <= 0:
                 continue
-        except (TypeError, ValueError, KeyError):
+        except (TypeError, ValueError):
             continue
         rows.append({
-            '호텔명': name, '객실명': str(room), '1박요금': round(total / nights),
+            '호텔명': name, '객실명': room, '1박요금': round(total / nights),
             '체크인': str(start), '체크아웃': str(end), '인원': 2, '출처': 'Booking.com',
             '데이터구분': '객실별 요금', '총요금': total, '통화': 'KRW', '조회일시': timestamp(),
         })
@@ -387,19 +391,26 @@ def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None)):
             'sleepmodesystems~booking-rooms-scraper',
             {'properties': urls, 'checkIn': str(q.start), 'checkOut': str(q.end),
              'days': 1, 'adults': 2, 'rooms': 1, 'currency': 'KRW', 'visitorCountry': 'KR'},
-            .35, token, limit=100
+            .35, token, limit=200
         )
         rows = parse_rates(data, q.start, q.end)
+        best = {}
+        for r in rows:
+            h = r['호텔명']
+            if h not in best or r['1박요금'] < best[h]['1박요금']:
+                best[h] = r
+        rows = list(best.values())
         found = {x['호텔명'] for x in rows}
         missing = [n for n in HOTEL_SLUGS if n not in found]
         if rows:
             filename = 'RM_' + str(q.start) + '_' + str(q.end) + '_apify.csv'
             atomic(RM_ROOT / filename, csv_bytes(rows, RM_COLUMNS))
-        message = '조회 완료: ' + str(len(found)) + '/6개 호텔'
+        status_label = '수집 실패' if not found else '조회 완료'
+        message = f'{status_label}: {len(found)}/6개 호텔'
         if missing:
-            message += ' / 요금 확인 불가: ' + ', '.join(missing)
+            message += ' / 누락: ' + ', '.join(missing)
         if capped:
             message += ' / 수집 비용 한도 도달'
-        return {'ok': True, 'rows': rows, 'credit': credit(token), 'message': message}
+        return {'ok': bool(found), 'rows': rows, 'credit': credit(token), 'message': message}
     finally:
         LOCK.release()
