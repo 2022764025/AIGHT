@@ -1,9 +1,4 @@
-.DS_Store
+.venv/
 __pycache__/
 *.pyc
-.env
-.venv/
-venv/
-data/rm/*.csv
-data/rm/*_raw.json
-data/rm/analysis/
+.DS_Store

@@ -294,7 +294,8 @@ def serp_request(**params):
         fail('SerpApi 연결 오류.')
 
 @router.post('/review')
-def reviews(x_aight_apify_token: str | None = Header(default=None)):
+def reviews(x_aight_apify_token: str | None = Header(default=None), x_aight_serpapi_token: str | None = Header(default=None)):
+    x_aight_apify_token = x_aight_serpapi_token or x_aight_apify_token
     key = serp_key(x_aight_apify_token)
     if not key:
         fail('본인 SerpApi API 키를 먼저 입력하고 연결하세요.')
@@ -415,7 +416,8 @@ def parse_rates(data, start, end):
     return rows
 
 @router.post('/rm')
-def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None)):
+def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None), x_aight_serpapi_token: str | None = Header(default=None)):
+    x_aight_apify_token = x_aight_serpapi_token or x_aight_apify_token
     if q.start < datetime.now(KST).date() or not 1 <= (q.end - q.start).days <= 90:
         fail('체크인/체크아웃 날짜를 확인하세요. 최대 90박입니다.')
     key = serp_key(x_aight_apify_token)
@@ -426,14 +428,14 @@ def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None)):
     hotels = {
         '아르반호텔': ('Arban Hotel Busan', r'arban|아르반'),
         '덴바스타호텔': ('Denbasta Central Hotel Seomyeon', r'denbasta|덴바스타'),
-        '라이온호텔': ('Lion Hotel Seomyeon Busan', r'lion|라이온'),
-        '레니스호텔': ('Lenith Hotel Seomyeon Busan', r'lenith|레니스'),
-        '하운드호텔': ('Hound Hotel Seomyeon Busan', r'hound|하운드'),
-        '부산비즈니스호텔': ('Busan Business Hotel Seomyeon', r'business|비즈니스'),
+        '라이온호텔': ('라이온호텔 부산', r'lion|라이온|라이언'),
+        '레니스호텔': ('Lenith Hotel Seomyeon', r'lenith|레니스'),
+        '하운드호텔': ('Hound Hotel Seomyeon', r'hound|하운드'),
+        '부산비즈니스호텔': ('Busan Business Hotel', r'business|비즈니스'),
     }
     def pick_price(obj):
         rate = obj.get('rate_per_night') or {}
-        for k in ('extracted_after_taxes_fees', 'extracted_before_taxes_fees', 'extracted_display_price', 'extracted_lowest'):
+        for k in ('extracted_before_taxes_fees', 'extracted_lowest', 'extracted_display_price', 'extracted_after_taxes_fees'):
             v = rate.get(k)
             if v is not None:
                 try:

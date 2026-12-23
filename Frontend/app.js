@@ -26,30 +26,98 @@ let holidayPendingYear=null;
 
 const app = document.querySelector('#app');
 const icons = { rm: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l4-5 3 3 3-5M14 8h3v3M7 18h10"/>', search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>', table: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18 M9 3v18"/>', home: '<path d="m3 10 9-7 9 7v11H3z M9 21v-8h6v8"/>', review: '<path d="M3 3v18h18 M7 17V9h3v8 M13 17V4h3v13 M19 17v-6"/>', prompt: '<path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h8"/>', character: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 18 7-7 4 4 3-3 4 4"/>', settings: '<path d="M12 2h2l.7 2.5 2 .9 2.3-1.2 1.8 1.8-1.2 2.3.9 2L23 11v2l-2.5.7-.9 2 1.2 2.3-1.8 1.8-2.3-1.2-2 .9L14 22h-4l-.7-2.5-2-.9L5 19.8 3.2 18l1.2-2.3-.9-2L1 13v-2l2.5-.7.9-2L3.2 6 5 4.2l2.3 1.2 2-.9L10 2z"/><circle cx="12" cy="12" r="3.5"/>', upload: '<path d="M12 16V3 M7 8l5-5 5 5 M3 16v5h18v-5"/>', check: '<path d="m5 12 4 4 10-10"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 6v7 M12 16v1"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>' };
+icons['api-admin']='<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l-2 2 2 2M17 10l2 2-2 2M13 8l-2 8"/>';
 icons.holiday = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>';
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k] || icons.prompt}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review', '리뷰 분석'], ['insight', '리뷰 인사이트']]], ['rm', '호텔 요금 비교', []], ['prompt', '프롬프트 제작', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 프롬프트', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '프롬프트 보관함']]], ['holiday', '국가별 공휴일', []]];
+const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review-collect', '리뷰 수집'], ['review', '리뷰 분석'], ['insight', '리뷰 분석 인사이트']]], ['rm', '호텔 요금 비교', []], ['prompt', '프롬프트 제작', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 프롬프트', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '프롬프트 보관함']]], ['holiday', '국가별 공휴일', []], ['api-admin', 'API 관리', [['api-vault','API 키 보관함'],['api-history','접속 기록 보관함']]]];
+// AIGHT_RESTART_V2
+let v2Period='직접 선택',v2Start='',v2End='',v2Epoch=0,v2Busy=false,v2Message='';
+function v2Payload(){
+ const args={keys:keys.slice(),language:lang,platform:platform||platforms[0]};
+ if(v2Period==='전체')return args;
+ if(v2Period==='직접 선택'){if(!v2Start||!v2End||v2Start>v2End)throw Error('시작일과 종료일을 확인하세요.');return {...args,start_date:v2Start,end_date:v2End};}
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const part=k=>today.find(x=>x.type===k).value;const end=part('year')+'-'+part('month')+'-'+part('day');
+ const d=new Date(end+'T00:00:00Z');if(v2Period==='최근 1년'){const m=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()-1);if(d.getUTCMonth()!==m)d.setUTCDate(0);}else d.setUTCDate(d.getUTCDate()-(v2Period==='최근 30일'?29:89));
+ return {...args,start_date:d.toISOString().slice(0,10),end_date:end};
+}
+function v2Representatives(){return `<div class="two">${reviewCard('가장 호의적인 리뷰',summary.positive,false)}${reviewCard('가장 비판적인 리뷰',summary.negative,true)}</div>`;}
+// AIGHT_RESTART_V4
+function v4ReviewTabs(){return aightV5Tabs([['review-collect','리뷰 수집'],['review','리뷰 분석'],['insight','리뷰 분석 인사이트']],page).replace('aight-v2-prompt-tabs','aight-v6-review-tabs');}
+// AIGHT_RESTART_V5
+function aightV5TrimLogo(){
+    const img=document.querySelector('.aight-main-logo'), box=img?.parentElement;
+    if(!img||!box)return;
+    const trim=()=>{
+        try{
+            if(!img.naturalWidth||!img.naturalHeight)return;
+            const c=document.createElement('canvas'), scale=Math.min(1,400/img.naturalWidth,400/img.naturalHeight);
+            c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+            const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);
+            const d=ctx.getImageData(0,0,c.width,c.height).data;
+            let l=c.width,r=-1,t=c.height,b=-1;
+            for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+                const i=4*(y*c.width+x);
+                if(d[i+3]>80&&Math.min(d[i],d[i+1],d[i+2])<210){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+            }
+            if(r<l||b<t)return;
+            l=Math.max(0,l-3);r=Math.min(c.width-1,r+3);t=Math.max(0,t-3);b=Math.min(c.height-1,b+3);
+            const w=r-l+1,h=b-t+1;
+            box.style.aspectRatio=w+'/'+h;box.classList.add('aight-v5-trimmed');
+            img.style.width=(100*c.width/w)+'%';img.style.left=(-100*l/w)+'%';img.style.top=(-100*t/h)+'%';
+        }catch(_){/* 크롭할 수 없는 파일이면 원본 이미지 표시 */}
+    };
+    if(img.complete)trim();else img.addEventListener('load',trim,{once:true});
+}
+function aightV5Tabs(items,current){
+    return `<div class="aight-v2-prompt-tabs">${items.map(([k,t])=>`<button type="button" class="extra-choice ${current===k?'chosen':''}" data-go="${k}" aria-current="${current===k?'page':'false'}">${t}</button>`).join('')}</div>`;
+}
+function aightV5ImageTabs(){
+    return aightV5Tabs([['character','프롬프트 제작'],['character-library','프롬프트 보관함']],page==='character-library'?'character-library':'character');
+}
+function aightV5CharacterTabs(){
+    return aightV5Tabs([['ari','아리'],['ru','루'],['both','아리와 루']],page==='character'?'ari':page).replace('aight-v2-prompt-tabs','aight-v5-character-tabs');
+}
+function aightV5Reference(){
+    const name=page==='ru'?'Lu':page==='both'?'Ari_and_Lu':'Ari';
+    const style=characterForm.imageStyle==='3D'?'3D':'2D';
+    return 'assets/'+name+'_'+style+'.png';
+}
 const langs = ['전체 언어', '중국어 간체', '중국어 번체', '영어', '러시아어', '일본어', '한국어', '기타']; const platforms = ['전체 플랫폼', 'Google Maps', 'Trip.com', 'Tripadvisor'];
 let page = 'home', files = [], keys = [], selected = [], confirmed = [], lang = langs[0], insLang = langs[0], platform = '', pending = [], summary = {}, insight = null, search = '', seq = 0;
 async function api(url, body) { let r = await fetch(url, body === undefined ? {} : body instanceof FormData ? { method: 'POST', body } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); let j = await r.json(); if (!r.ok) throw Error(typeof j.detail === 'string' ? j.detail : '요청 실패'); return j }
 function group() { return menus.find(([k, t, sub]) => k === page || sub.some(([a, b, children]) => a === page || children?.some(([x]) => x === page)))?.[0] || 'home' }
 function fly(items) { return `<div class="fly">${items.map(([k, t, children]) => `<div class="sub-item"><button ${children ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${t}${children ? ' <span class="chev-sub">›</span>' : ''}</button>${children ? fly(children) : ''}</div>`).join('')}</div>` }
-function sidebar() { return `<aside class="sidebar"><div class="brand">AIGHT</div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div><nav class="nav">${menus.map(([k, t, sub]) => `<div class="nav-item" data-group="${k}"><button class="nav-button ${group() === k ? 'active' : ''}" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${icon(k)}<span class="nav-text">${t}</span>${sub.length ? '<span class="chev">›</span>' : ''}</button>${sub.length ? fly(sub) : ''}</div>`).join('')}</nav></aside>` }
-function home() { let desc = ['고객 리뷰 수집 및 분석', '경쟁 호텔 객실 요금 비교', '맞춤형 홍보 프롬프트 생성 및 관리', '아리 & 루 이미지 생성 프롬프트 제작', '국가별 공휴일 및 연휴 확인']; return `<main class="home"><div class="hero"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo"><img class="aight-main-logo" src="assets/aight_logo.png" alt="AIGHT"></div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k, t, sub], i) => `<div class="home-nav-item"><button class="home-card" ${sub.length ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}><span class="badge-icon">${icon(k)}</span><span class="arrow">↗</span><h3>${t}</h3></button>${sub.length ? fly(sub) : ''}</div>`).join('')}</div></main>` }
+function sidebar() {
+    return `<aside class="sidebar"><div class="brand">AIGHT</div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div>${aightV7Profile()}<nav class="nav" aria-label="메인 메뉴">${[menus[0],menus.find(m=>m[0]==='api-admin'),...menus.filter(m=>!['home','api-admin'].includes(m[0]))].map(([k,t])=>`<div class="nav-item" data-group="${k}"><button type="button" class="nav-button ${group()===k?'active':''}" data-go="${k==='review'?'review-collect':k}" aria-current="${group()===k?'page':'false'}">${icon(k)}<span class="nav-text">${t}</span></button></div>`).join('')}</nav></aside>`;
+}
+function home() {
+    return `<main class="home"><div class="hero"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo"><img class="aight-main-logo" src="assets/aight_logo.png" alt="AIGHT"></div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k,t])=>`<div class="home-nav-item"><button type="button" class="home-card" data-go="${k==='review'?'review-collect':k}"><span class="badge-icon">${icon(k)}</span><h3>${t}</h3></button></div>`).join('')}</div></main>`;
+}
 function select(id, opts, val) { return `<select class="field" id="${id}">${val === '' ? '<option value="" disabled selected>선택하세요</option>' : ''}${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` }
 function reviewCard(title, r, bad) { return `<div class="review-card"><h3><span class="dot ${bad ? 'bad' : ''}"></span>${title}</h3>${r ? `<div class="small">${esc(r['작성일'])} / ${esc(r['출처'])} / ${esc(r['평점'])}점</div><div class="review-text">${esc(r['리뷰 원문'])}</div>${r['리뷰 번역문'] ? `<div class="review-text">번역: ${esc(r['리뷰 번역문'])}</div>` : ''}` : `<div class="small">${bad ? '부정적인' : '긍정적인'} 대표 리뷰 원문 및 번역<br>작성일 / 플랫폼 / 평점</div>`}</div>` }
-function review(){return `<h1>리뷰 분석</h1><div class="aight-v17-review-grid">${aightV19ReviewCollect()}</div><div class="section-head"><h2>리뷰 분석 결과</h2></div><div class="filters"><div class="tabs">${platforms.map(p=>`<button class="tab ${p===(platform||platforms[0])?'active':''}" data-platform="${p}">${p}</button>`).join('')}</div>${select('lang',langs,lang)}</div><div id="summary">${summaryHTML()}</div>`;}
-function summaryHTML() { return `<div class="two"><div class="metric"><p class="small">평균 평점</p><strong>${summary.average == null ? '—' : summary.average.toFixed(2)} / 5.0</strong></div><div class="metric"><p class="small">분석 리뷰 수</p><strong>${summary.count ?? '—'}</strong></div></div><div class="two">${reviewCard('가장 호의적인 리뷰', summary.positive, false)}${reviewCard('가장 비판적인 리뷰', summary.negative, true)}</div>` }
+function review(){
+ const isInsight=page==='insight';
+ const controls=`<section class="panel white aight-v2-review-filter"><div class="aight-v5-filter-row ${isInsight?'with-action':''}">
+   <div class="aight-v5-platform-field"><label>플랫폼</label><div class="aight-v2-platforms">${['전체 플랫폼','Google Maps','Tripadvisor','Trip.com'].map(p=>`<button type="button" class="extra-choice ${(platform||platforms[0])===p?'chosen':''}" data-v2-platform="${p}" aria-pressed="${(platform||platforms[0])===p}">${p==='전체 플랫폼'?'전체':p}</button>`).join('')}</div></div>
+   <div class="aight-v5-date-field"><label for="v2Start">시작일</label><input class="field" type="date" id="v2Start" value="${esc(v2Start)}"></div>
+   <div class="aight-v5-date-field"><label for="v2End">종료일</label><input class="field" type="date" id="v2End" value="${esc(v2End)}"></div>
+   <div class="aight-v5-lang-field"><label for="lang">언어</label>${select('lang',langs,lang)}</div>
+   ${isInsight?`<button class="primary" id="v2Analyze" ${v2Busy?'disabled':''}>${v2Busy?'분석 중…':'인사이트 분석'}</button>`:''}
+ </div><p class="message" id="v2Message" role="status">${esc(v2Message)}</p></section>`;
+ return `<h1>${isInsight?'리뷰 분석 인사이트':'리뷰 분석'}</h1>${v4ReviewTabs()}${controls}<div id="summary">${summaryHTML()}</div>${isInsight?`<div class="section-head"><h2>인사이트 결과</h2></div><div class="aight-v18-insights" id="insights">${insightHTML()}</div>`:''}<div class="section-head"><h2>대표 리뷰</h2></div><div id="v2Representatives">${v2Representatives()}</div>`;
+}
+function summaryHTML(){return `<div class="two"><div class="metric"><p class="small">평균 평점</p><strong>${summary.average==null?'—':summary.average.toFixed(2)} / 5.0</strong></div><div class="metric"><p class="small">분석 리뷰 수</p><strong>${summary.count==null?'—':summary.count.toLocaleString('ko-KR')}</strong></div></div>`;}
 function rows() { return files.filter(f => (f.name + ' ' + f.platform).toLowerCase().includes(search.toLowerCase())).map(f => `<label class="file-row"><input type="checkbox" data-file="${esc(f.key)}" ${selected.includes(f.key) ? 'checked' : ''}><span class="file-icon">${icon('table')}</span><span class="file-name">${esc(f.name)}<br><span class="small">${esc(f.platform)} / 리뷰 ${f.count}개</span></span><span class="status">분석 완료</span></label>`).join('') || '<p class="small">분석된 파일이 없습니다.</p>' }
-function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${esc(insight.evidence[id]?.translation || insight.evidence[id]?.original)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과 없음</p>'}</section>`).join('')}</div>` }
-function insightPage(){return aightV18InsightPage();}
+function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${esc(insight.evidence[id]?.original || insight.evidence[id]?.translation)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과 없음</p>'}</section>`).join('')}</div>` }
+function insightPage(){return review();}
 function clock() { let d = new Date(); let a = document.querySelector('#date'); if (a) { a.textContent = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'full', timeZone: 'Asia/Seoul' }).format(d); document.querySelector('#clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(d) } } setInterval(clock, 1000);
-function aightRenderOriginal() { app.innerHTML = page === 'home' ? home() : `<div class="layout">${sidebar()}<main class="content">${page === 'review' ? review() : page === 'insight' ? insightPage() : page === 'rm' ? rmPage() : page === 'holiday' ? holidayPage() : extraPage()}</main></div>`; clock(); bind(); bindExtra(); if (page === 'rm') bindRM(); if (page === 'holiday') bindHoliday() }
+function aightRenderOriginal() { app.innerHTML = page === 'home' ? home() : `<div class="layout">${sidebar()}<main class="content">${page === 'review-collect' ? aightV6ReviewCollectPage() : page === 'review' ? review() : page === 'insight' ? insightPage() : page === 'rm' ? rmPage() : page === 'holiday' ? holidayPage() : extraPage()}</main></div>`; clock(); bind(); bindExtra(); if (page === 'rm') bindRM(); if (page === 'holiday') bindHoliday() }
 async function refresh() { files = await api('/api/files'); selected = selected.filter(k => files.some(f => f.key === k)); }
-async function updateSummary() { let n = ++seq; if (!keys.length) { summary = {}; let e = document.querySelector('#summary'); if (e) e.innerHTML = summaryHTML(); return; } try { let s = await api('/api/summary', { keys, language: lang, platform: platform || platforms[0] }); if (n === seq) { summary = s; let e = document.querySelector('#summary'); if (e) e.innerHTML = summaryHTML() } } catch (e) { let m = document.querySelector('#uploadMsg'); if (m) m.textContent = e.message } }
-async function go(p) { if (['settings','delete-prompt','delete-file','reset'].includes(p)) p='home'; if (p !== page) { aightV18Edit=null;aightV18InsightCount=null;aightV18InsightPlatform='전체 플랫폼';insight=null; if(!(['prompt','prompt-library'].includes(page)&&['prompt','prompt-library'].includes(p))){ draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; } promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false }; characterFilter = ''; characterSelected = ''; platform = ''; lang = langs[0]; insLang = langs[0]; } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if(p==='review')updateSummary(); }
-function bind() { document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const item = b.parentElement, open = !item.classList.contains('menu-open'); for (const other of document.querySelectorAll('.menu-open')) { if (other !== item && !other.contains(item)) { other.classList.remove('menu-open'); other.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded','false'); } } item.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { b.blur(); go(b.dataset.go) }); let q = id => document.getElementById(id); if(page==='review')aightV19BindReview();if(page==='insight')aightV18BindInsight(); }
+async function updateSummary(){const n=++seq;if(!v2Start||!v2End){summary={};const e=document.getElementById("summary"),r=document.getElementById("v2Representatives");if(e)e.innerHTML=summaryHTML();if(r)r.innerHTML=v2Representatives();return;}try{const args=v2Payload();const s=args.keys.length?await api('/api/summary',args):{count:0};if(n!==seq||!['review','insight'].includes(page))return;summary=s;const e=document.getElementById('summary'),r=document.getElementById('v2Representatives');if(e)e.innerHTML=summaryHTML();if(r)r.innerHTML=v2Representatives();}catch(e){if(n===seq&&['review','insight'].includes(page)){summary={};const m=document.getElementById('v2Message');if(m)m.textContent=e.message;}}}
+async function go(p) { if(p!==page){v2Epoch++;v2Busy=false;v2Message='';summary={};} if (['settings','delete-prompt','delete-file','reset'].includes(p)) p='home'; if (p !== page) { aightV18Edit=null;aightV18InsightCount=null;aightV18InsightPlatform='전체 플랫폼';insight=null; if(!(['prompt','prompt-library'].includes(page)&&['prompt','prompt-library'].includes(p))){ draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; } promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false, imageStyle: ['character','ari','ru','both'].includes(page)&&['ari','ru','both'].includes(p)?(characterForm.imageStyle||'2D'):'2D' }; characterFilter = ''; characterSelected = ''; if(!(['review-collect','review','insight'].includes(page)&&['review-collect','review','insight'].includes(p))){platform = ''; lang = langs[0]; insLang = langs[0]; v2Period='직접 선택';v2Start='';v2End='';} } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if(['review','insight'].includes(p))updateSummary(); aightV6OnNavigation(p); }
+function bind() { document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const item = b.parentElement, open = !item.classList.contains('menu-open'); for (const other of document.querySelectorAll('.menu-open')) { if (other !== item && !other.contains(item)) { other.classList.remove('menu-open'); other.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded','false'); } } item.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { b.blur(); go(b.dataset.go) }); let q = id => document.getElementById(id); if(page==='review-collect')aightV19BindReview();if(page==='review'||page==='insight')aightV18BindReview();if(['api-admin','api-vault','api-history'].includes(page))aightV6Bind(); }
 // New screens, based on the six supplied 1440 x 900 designs.
 // AIGHT_UPDATE_20261207_V2
 // AIGHT prompt storage v2 — keep the existing storage key and format.
@@ -211,7 +279,7 @@ function aightV6OriginalResetPage() { let items = [['review', '리뷰 데이터'
 function settingsPage() { return `<h1>설정</h1><section class="panel white settings-overview"><h3>서비스 환경 및 데이터 관리</h3><p class="small">관리할 항목을 선택하세요.</p>${[['delete-prompt', '프롬프트 삭제', '저장한 프롬프트를 선택하여 삭제'], ['delete-file', '파일 삭제', '저장된 리뷰 분석 파일 관리'], ['reset', '데이터 초기화', '선택한 데이터 초기화']].map(([id, title, desc]) => `<button class="extra-record" data-go="${id}"><span class="badge-icon">${icon(id === 'delete-prompt' ? 'prompt' : id === 'delete-file' ? 'table' : 'settings')}</span><span><b>${title}</b><small>${desc}</small></span><span class="record-date">›</span></button>`).join('')}</section>` }
 
 // AIGHT_PROMPT_RESTART_V1
-function aightPromptV1Tabs(){return `<div style="display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap">${[['prompt','프롬프트 제작'],['prompt-library','프롬프트 보관함']].map(([k,t])=>`<button type="button" class="${page===k?'primary':'extra-choice'}" data-go="${k}" aria-current="${page===k?'page':'false'}">${t}</button>`).join('')}</div>`;}
+function aightPromptV1Tabs(){return aightV5Tabs([['prompt','프롬프트 제작'],['prompt-library','프롬프트 보관함']],page);}
 function aightPromptV1Guide(f){const markets={"중국": "20~30대 여성 친구 2~3인, 쇼핑 여행. 슈페리어·디럭스 트윈, 3인 프리미어 트윈을 후보로 고려. 침대 분리, 짐 공간, 서면 쇼핑 동선. 闺蜜三人房, 双床房 등 간체 표현. 춘절 얼리버드, 치킨 쿠폰 또는 레이트 체크아웃은 제안 단계. 중국 본토 리뷰 근거 부족에 유의.", "대만": "20~40대 친구·연인 및 부산 재방문객. 프리미어 트윈(보고서 38㎡)·디럭스 트윈, 캐리어 3개 공간, 서면 생활 동선. 飯店, CP值, 姊妹淘 등 대만식 번체 사용. 3인 패키지·재방문 쿠폰은 제안 단계.", "일본": "20~30대 여성 친구(女子旅), 모녀, 推し活 및 졸업여행. 슈페리어·모던 디럭스 트윈, 프리미어 트윈, 욕조 있는 트윈 및 시네마룸 후보. 분리 침대, 욕실 문·욕조·콘센트, 2박 3일 동선. 졸업여행 특가는 제안 단계.", "러시아": "의료관광·장기 체류객과 동반자, 중앙아시아 가족. 창문 있는 디럭스 더블·모던 디럭스, 가족용 프리미어 트윈, 주니어 스위트 후보. 결제 방법, 클리닉 거리, 세탁·전자레인지 안내. 7박 요금·현금 보증금·세탁 쿠폰은 제안 단계. 창문 전망 확인. VK·Yandex 직접 광고는 법무 검토 전 보류.", "영어권": "커플, 친구 2인, K콘텐츠 팬. 디럭스 더블·모던 디럭스 더블, 시네마룸 후보. 킹베드, 밝은 객실, 서면 접근성, 야간 문화. 개방형 욕실·창문 없음·소음 등 실제 조건을 투명하게 안내. 조용한 방 보장 및 3박 할인은 제안 단계."};const channels={"인스타그램": "첫 문장 후킹, 짧은 캡션, CTA, 해시태그 3~5개, 사진 또는 릴스 구성 제안.", "메일": "제목, 미리보기 문구, 인사말, 개인화 가능한 본문, 단일 예약·문의 CTA, 마무리 인사.", "뉴스레터": "제목, 도입부, 핵심 소식, 객실 또는 여행 정보, 확인된 프로모션, 예약 안내를 구획별 작성."};return '\n\n# 채널별 세부 지침\n'+(channels[f.channel]||'')+'\n\n# 마케팅 전략\n'+(markets[f.country]||'해당 국가의 PDF 별도 전략 없음. 입력 정보와 기존 일반 규칙을 활용.')+'\n'+"마케팅방안 PDF 기반 참고 전략이다. 고급화보다 친근한 MZ 톤. 입력 키워드와 목적에 관련된 내용만 선택한다. 객실명·면적·침대·창문·욕조·욕실 문·최대 인원·운영 정책은 확인 전 확정 사실로 쓰지 않는다. 할인·쿠폰·패키지는 제안이며 실제 혜택으로 홍보하지 않는다. 미확인 정보는 [확인 필요]로 표시하고 가격·예약 링크·행사 날짜를 창작하지 않는다. 국가별 선호는 보고서의 추론이며 개인에게 일반화하지 않는다.";}
 
 function detailedPrompt(f) {
@@ -236,7 +304,7 @@ ${goals[f.purpose]}
 1. ${f.language}로 작성한 게시용 완성 문안
 2. 한국어 검토용 번역
 3. 핵심 홍보 포인트 및 추가 확인이 필요한 정보`}
-function extraPage() { switch (page) { case 'prompt': return promptPage(); case 'prompt-library': return libraryPage(); case 'character-library': return aightV18Library(); case 'character': case 'ari': case 'ru': case 'both': return characterPage(); case 'delete-prompt': case 'delete-file': return deletionPage(); case 'reset': return resetPage();  default: return '<div class="empty"></div>' } }
+function extraPage() { switch (page) { case 'api-admin': case 'api-vault': case 'api-history': return aightV6ApiPage(); case 'prompt': return promptPage(); case 'prompt-library': return libraryPage(); case 'character-library': return aightV18Library().replace('</h1>','</h1>'+aightV5ImageTabs()); case 'character': case 'ari': case 'ru': case 'both': return characterPage(); case 'delete-prompt': case 'delete-file': return deletionPage(); case 'reset': return resetPage();  default: return '<div class="empty"></div>' } }
 function aightV6OriginalBindExtra() { if (page === 'character-library') bindCharacterLibrary(); let q = id => document.getElementById(id); let on = (id, event, fn) => { if (q(id)) q(id)[event] = fn }; let msg = t => { if (q('extraMsg')) q('extraMsg').textContent = t }; document.querySelectorAll('[data-choice]').forEach(b => b.onclick = () => { let k = b.dataset.choice, v = b.dataset.value; if (k === 'promptFilter') promptFilter = v; else if (k === 'deleteFilter') { deleteFilter = v; deleteSelection.clear() } else if (k in form) { form[k] = v; draftPrompt = ''; promptEpoch++ } else characterForm[k] = v; render() }); on('country', 'onchange', e => { form.country = e.target.value; form.language = ''; draftPrompt = ''; promptEpoch++; render() });  on('keywords', 'oninput', e => { form.keywords = e.target.value; draftPrompt = ''; promptEpoch++; let preview = document.querySelector('.extra-preview'); if (preview) { preview.classList.remove('has-content'); preview.textContent = '생성된 프롬프트가 표시됩니다.'; } if (q('savePrompt')) q('savePrompt').disabled = true; if (q('copyPrompt')) q('copyPrompt').disabled = true; if (q('copyPromptTop')) q('copyPromptTop').disabled = true; if (q('regeneratePrompt')) q('regeneratePrompt').disabled = true }); on('makePrompt', 'onclick', async () => { if (!form.channel || !form.country || !form.language || !form.purpose) return msg('콘텐츠 유형, 타깃 국가 및 언어, 홍보 목적을 선택하세요.'); if (!form.keywords.trim()) return msg('핵심 키워드를 입력하세요.'); let epoch = ++promptEpoch, f = { ...form }; let btn = q('makePrompt'); btn.disabled = true; btn.textContent = '프롬프트 생성 중…'; try { let result = await api('/api/prompt/generate', f); if (epoch !== promptEpoch || page !== 'prompt') return; draftPrompt = result.text; render(); msg('AI 프롬프트 생성 완료') } catch (e) { if (epoch !== promptEpoch || page !== 'prompt') return; draftPrompt = detailedPrompt(f); render(); msg('AI 미연결 또는 호출 실패 · 상세 규칙 기반 프롬프트') } finally { if (epoch === promptEpoch && q('makePrompt')) { q('makePrompt').disabled = false; q('makePrompt').textContent = '프롬프트 생성' } } }); on('regeneratePrompt', 'onclick', () => q('makePrompt').click()); on('copyPromptTop', 'onclick', () => q('copyPrompt').click()); on('copyPrompt', 'onclick', async () => { try { await navigator.clipboard.writeText(draftPrompt); msg('복사 완료') } catch { msg('복사할 수 없습니다.') } }); on('savePrompt', 'onclick', () => { let title = window.prompt('프롬프트 이름', `${form.country} 고객 대상 ${form.purpose}`); if (!title?.trim()) return; try { const current = aightReadPrompts(); if (aightPromptReadError) throw new Error('기존 저장 데이터를 읽지 못했습니다.'); const next = [{ ...form, title: title.trim(), text: draftPrompt, id: crypto.randomUUID(), date: new Date().toLocaleDateString('sv-SE') }, ...current]; persist(next); msg('저장 완료 · 총 ' + savedPrompts.length + '개') } catch(e) { msg(e.message || '저장하지 못했습니다.') } }); on('promptSearch', 'oninput', e => { promptSearch = e.target.value; let pos = e.target.selectionStart; render(); q('promptSearch').focus(); q('promptSearch').setSelectionRange(pos, pos) }); document.querySelectorAll('[data-prompt-id]').forEach(b => b.onclick = () => { promptId = b.dataset.promptId; render() }); on('aightPromptBackup', 'onclick', aightExportPrompts); on('copySaved', 'onclick', () => navigator.clipboard.writeText(savedPrompts.find(p => p.id === promptId)?.text || '')); on('charText', 'oninput', e => { characterForm.text = e.target.value; q('charCount').textContent = `${characterForm.text.length} / 1000` }); on('charSaved', 'onchange', e => { characterForm.text = (savedPrompts.find(p => p.id === e.target.value)?.text || '').slice(0, 1000); render() }); on('transparent', 'onchange', e => characterForm.transparent = e.target.checked);  on('deleteSearch', 'oninput', e => { deleteSearch = e.target.value; let pos = e.target.selectionStart; render(); q('deleteSearch').focus(); q('deleteSearch').setSelectionRange(pos, pos) }); document.querySelectorAll('[data-delete],[data-reset]').forEach(b => b.onchange = () => { let id = b.dataset.delete || b.dataset.reset; b.checked ? deleteSelection.add(id) : deleteSelection.delete(id); render() }); on('deleteAll', 'onchange', e => { deletionItems().forEach(x => e.target.checked ? deleteSelection.add(x.id) : deleteSelection.delete(x.id)); render() }); on('resetAll', 'onchange', e => { deleteSelection = new Set(e.target.checked ? ['review', 'prompt', 'character'] : []); render() }); on('deleteNow', 'onclick', async () => { if (!confirm('선택한 항목을 삭제할까요? 복구할 수 없습니다.')) return; try { if (page === 'delete-prompt') { savedPrompts = savedPrompts.filter(x => !deleteSelection.has(x.id)); persist() } else { await api('/api/manage/delete-reviews', { keys: [...deleteSelection] }); await refresh(); keys = keys.filter(k => files.some(f => f.key === k)); confirmed = []; summary = {}; insight = null } deleteSelection.clear(); render(); msg('삭제 완료') } catch (e) { msg(e.message) } }); on('resetNow', 'onclick', async () => { if (!confirm('선택한 데이터를 초기화할까요? 복구할 수 없습니다.')) return; try { if (deleteSelection.has('review')) { await refresh(); await api('/api/manage/delete-reviews', { keys: files.map(f => f.key) }); await refresh(); keys = []; selected = []; confirmed = []; summary = {}; insight = null; pending = [] } if (deleteSelection.has('prompt')) { savedPrompts = []; persist(); draftPrompt = ''; promptId = null } if (deleteSelection.has('character')) characterForm = { source: '', type: '', text: '', ratio: '', transparent: false }; deleteSelection.clear(); render(); msg('초기화 완료') } catch (e) { msg(e.message) } }) }
 
 
@@ -649,8 +717,7 @@ function bindExtra(){
 function resetPage(){return aightV6ResetPage();}
 function render(){
     const result=aightV6OriginalRender();
-    aightV6Sidebar();
-    aightV18Menu();
+    if(page==='home')aightV5TrimLogo();
     return result;
 }
 
@@ -680,9 +747,9 @@ function aightV8Kind(){return page==='ru'?'루':page==='both'?'아리 & 루':'�
 function aightV8CharacterPage(){
     const f=characterForm, kind=aightV8Kind(), draft=f.imageDraft||'';
     const fields=[['outfit','의상','예: 한복, 크리스마스 의상'],['pose','포즈','예: 손을 흔드는 모습'],['background','배경','예: 아르반호텔 로비'],['mood','분위기','예: 따뜻하고 밝은 분위기']];
-    return `<div class="aight-v8-image"><h1>이미지 생성 프롬프트 제작</h1>${extraTabs([['ari','아리'],['ru','루'],['both','아리 & 루']])}
+    return `<div class="aight-v8-image"><h1>이미지 생성 프롬프트 제작</h1>${aightV5ImageTabs()}
     <div class="two extra-columns"><section class="panel extra-panel"><h3>제작 설정</h3>
-    <div class="aight-v8-reference"><img class="aight-v13-reference" src="assets/${kind==='아리 & 루'?'ari_and_lu_reference_v13.png':kind==='루'?'lu_reference_v13.png':'ari_reference_v13.png'}" alt="${esc(kind)} 원본"></div>
+    <div class="aight-v8-reference"><img class="aight-v13-reference" src="${aightV5Reference()}" alt="${esc(kind)} ${f.imageStyle==='3D'?'3D':'2D'} 원본"></div>${aightV5CharacterTabs()}
     <div class="extra-form"><label>이미지 스타일</label>${choices('imageStyle',['2D','3D'],f.imageStyle||'2D')}<label>제작 유형</label>${choices('type',['엽서 제작','포스터 제작','홍보물 제작','굿즈 제작'],f.type||'홍보물 제작')}
     <div class="aight-v8-fields">${fields.map(([k,l,h])=>`<label>${l}<input class="field" data-v8-field="${k}" maxlength="300" value="${esc(f[k]||'')}" placeholder="${h}"></label>`).join('')}</div>
     <label for="v8Details">추가 요청</label><textarea id="v8Details" maxlength="1500" rows="4" placeholder="추가할 세부 조건을 입력하세요.">${esc(f.text||'')}</textarea>
@@ -694,7 +761,7 @@ function aightV8CharacterPage(){
     <textarea id="v8Result" class="aight-v8-result" readonly placeholder="제작된 프롬프트가 표시됩니다.">${esc(draft)}</textarea>
     <section class="aight-v11-summary" id="v11Summary" ${draft&&f.imageSummary?'':'hidden'}><h4>한국어 해석</h4><p id="v11SummaryText">${esc(f.imageSummary||'')}</p></section>
     <div class="two compact"><button class="extra-choice" id="v8Copy" ${draft?'':'disabled'}>프롬프트 복사</button><button class="primary" id="v8Save" ${draft?'':'disabled'}>프롬프트 저장</button></div>
-    <button class="extra-choice extra-bottom" data-go="prompt-library">프롬프트 보관함</button><div id="extraMsg" class="message" role="status">${esc(f.imageMessage||'')}</div></section></div></div>`;
+    <div id="extraMsg" class="message" role="status">${esc(f.imageMessage||'')}</div></section></div></div>`;
 }
 function aightV8Compose(kind,f,scene){
     const types={'엽서 제작':'postcard','포스터 제작':'poster','홍보물 제작':'hotel promotional artwork','굿즈 제작':'merchandise artwork'};
@@ -1057,9 +1124,21 @@ function aightV18BindInsight(){
     };
 }
 function aightV18BindReview(){
-    const select=document.getElementById('lang');
-    if(select)select.onchange=e=>{lang=e.target.value;updateSummary();};
-    document.querySelectorAll('[data-platform]').forEach(b=>b.onclick=()=>{platform=b.dataset.platform;render();updateSummary();});
+ const q=id=>document.getElementById(id);
+ const change=()=>{v2Epoch++;v2Busy=false;v2Message='';summary={};insight=null;render();updateSummary();};
+ document.querySelectorAll('[data-v2-platform]').forEach(b=>b.onclick=()=>{platform=b.dataset.v2Platform;change();});
+ if(q('lang'))q('lang').onchange=e=>{lang=e.target.value;change();};
+ if(q('v2Period'))q('v2Period').onchange=e=>{v2Period=e.target.value;change();};
+ if(q('v2Start'))q('v2Start').onchange=e=>{v2Start=e.target.value;change();};
+ if(q('v2End'))q('v2End').onchange=e=>{v2End=e.target.value;change();};
+ if(q('v2Analyze'))q('v2Analyze').onclick=async()=>{
+  let args;try{args=v2Payload();}catch(e){v2Message=e.message;render();return;}
+  if(!args.keys.length){v2Message='분석할 리뷰가 없습니다.';render();return;}
+  const n=++v2Epoch;v2Busy=true;insight=null;v2Message='분석 중…';render();
+  try{const r=await api('/api/insights',args);if(n===v2Epoch&&page==='insight'){insight=r;v2Message=r.mode==='local'?'키워드 기반 분석 완료':'AI 분석 완료';}}
+  catch(e){if(n===v2Epoch&&page==='insight')v2Message=e.message;}
+  finally{if(n===v2Epoch&&page==='insight'){v2Busy=false;render();}}
+ };
 }
 function aightV18Date(value){
     if(!value)return '—';
@@ -1133,6 +1212,9 @@ var aightV19Jobs={review:{state:'idle',message:'',platforms:{}},rm:{state:'idle'
 var aightV19Busy='',aightV19Credit=null;
 // UI-only hook. A future server-side integration must supply real results.
 async function aightV19Transport(kind,params){
+    if(!aightV6Token)throw Error('API 관리에서 개인 API 키를 먼저 연결하세요.');
+    const identity=await aightV6Request('users');
+    if(aightV6TokenOwner!==aightV8OwnerId(identity)){aightV6ClearConnection();throw Error('사용자가 변경되었습니다. API를 다시 연결하세요.');}
     return api('/api/apify/'+kind,params);
 }
 function aightV19Status(kind){
@@ -1141,19 +1223,13 @@ function aightV19Status(kind){
 }
 function aightV19Meta(kind){
     const job=aightV19Jobs[kind], busy=aightV19Busy;
-    return `<div class="aight-v17-meta aight-v19-meta"><div><span>SerpApi 잔여 횟수</span><strong>${aightV19Credit===null?'—':'$'+aightV19Credit.toFixed(2)}</strong></div><div><span>수집 진행 상태</span><strong>${busy&&busy!==kind?'다른 수집 진행 중':aightV19Status(kind)}</strong></div></div><div class="aight-v19-message ${job.state}" role="status" aria-live="polite" ${job.message?'':'hidden'}>${esc(job.message)}</div>`;
+    return `<div class="aight-v17-meta aight-v19-meta"><div><span>SerpApi 잔여 횟수</span><strong>${aightV6CreditLabel()}</strong></div><div><span>수집 진행 상태</span><strong>${busy&&busy!==kind?'다른 수집 진행 중':aightV19Status(kind)}</strong></div></div><div class="aight-v19-message ${job.state}" role="status" aria-live="polite" ${job.message?'':'hidden'}>${esc(job.message)}</div>`;
 }
-function aightV19ReviewCollect(){
-    const j=aightV19Jobs.review;
-    return `<section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3><button type="button" class="primary aight-v17-pending" id="aightCollectReviews" ${aightV19Busy?'disabled':''}>${aightV19Busy==='review'?'수집 중…':'전체 리뷰 수집'}</button></div><div class="aight-v17-platforms aight-v19-platforms" role="table" aria-label="플랫폼별 수집 현황"><div class="aight-v17-platform-head" role="row"><span role="columnheader">플랫폼</span><span role="columnheader">마지막 수집일</span><span role="columnheader">신규 리뷰</span><span role="columnheader">수집 상태</span></div>${aightV19Names.map(name=>{
-        const p=j.platforms[name]||{};
-        return `<div class="aight-v17-platform-row" role="row"><strong role="cell">${esc(name)}</strong><span role="cell">${esc(aightV18Date(p.lastCollectedAt))}</span><span role="cell">${Number.isInteger(p.newCount)&&p.newCount>=0?p.newCount.toLocaleString('ko-KR')+'개':'—'}</span><span role="cell" class="aight-v19-platform-status ${j.state}">${j.state==='running'?'수집 중':j.state==='error'?'오류':esc(p.status||'대기')}</span></div>`;
-    }).join('')}</div>${aightV19Meta('review')}</section>`;
-}
+function aightV19ReviewCollect(){return aightV6ReviewCards();}
 function aightV19RMPage(){
     return `<h1>호텔 요금 비교</h1><section class="panel aight-v17-collect"><div class="aight-v17-heading"><h3>객실 요금 조회</h3></div><div class="aight-v17-rm-dates"><label for="aightRMStart">체크인<input class="field" type="date" id="aightRMStart" value="${esc(aightV17Stay.start)}" ${aightV19Busy?'disabled':''}></label><label for="aightRMEnd">체크아웃<input class="field" type="date" id="aightRMEnd" value="${esc(aightV17Stay.end)}" ${aightV19Busy?'disabled':''}></label><button type="button" class="primary aight-v17-pending" id="aightRMCompare" ${aightV19Busy?'disabled':''}>${aightV19Busy==='rm'?'수집 중…':'요금 비교'}</button></div>${aightV19Meta('rm')}</section><div class="section-head"><h2>호텔별 최저가</h2></div><div id="rmResults">${aightV17RMResults(aightV19Jobs.rm.rows)}</div>`;
 }
-function aightV19Refresh(){if(page==='review'||page==='rm')render();}
+function aightV19Refresh(){if(['review-collect','rm','api-admin'].includes(page))render();}
 async function aightV19Run(kind,params={}){
     if(aightV19Busy)return;
     const j=aightV19Jobs[kind];
@@ -1166,10 +1242,10 @@ async function aightV19Run(kind,params={}){
         const r=await aightV19Transport(kind,params);
         if(!r||r.ok!==true||(kind==='rm'&&!Array.isArray(r.rows))||(kind==='review'&&(!r.platforms||typeof r.platforms!=='object')))throw Error('수집 결과 확인 불가');
         if(Number.isFinite(r.credit)&&r.credit>=0)aightV19Credit=r.credit;
-        if(kind==='review'){await refresh();j.platforms=r.platforms;keys=Array.isArray(r.keys)?r.keys.filter(k=>typeof k==='string'&&k):[];summary={};insight=null;++seq;if(page==='review')updateSummary();}else j.rows=r.rows;
-        j.state='complete';j.message=r.message||'수집 완료';
-    }catch(e){j.state='error';j.message=e.message||'수집 오류';}
-    finally{aightV19Busy='';aightV19Refresh();}
+        if(kind==='review'){await refresh();j.platforms=r.platforms;keys=Array.isArray(r.keys)?r.keys.filter(k=>typeof k==='string'&&k):[];summary={};insight=null;++seq;if(['review','insight'].includes(page))updateSummary();}else j.rows=r.rows;
+        j.state='complete';j.message=aightV6SafeMessage(r.message||'수집 완료');
+    }catch(e){j.state='error';j.message=aightV6SafeMessage(e);}
+    finally{aightV19Busy='';aightV19Refresh();if(kind==='review')aightV6LoadStats();aightV6RefreshCredit().then(aightV19Refresh);}
 }
 function aightV19BindReview(){
     aightV18BindReview();
@@ -1197,56 +1273,297 @@ function aightV19BindRM(){
 }
 
 // AIGHT_APIFY_V21
-(async function aightSerpApiInitialStatus(){
-    try{
-        const r=await api('/api/apify/status');
-        if(aightV19Busy)return;
-        if(Number.isFinite(r.credit))aightV19Credit=r.credit;
-        aightV19Jobs.review.platforms=Object.fromEntries(['Google Maps','Tripadvisor','Trip.com'].map(n=>[n,{lastCollectedAt:null,newCount:0,status:'대기'}]));
-        if(!keys.length&&Array.isArray(r.keys))keys=r.keys;
-        aightV19Refresh();
-        if(page==='review')updateSummary();
-    }catch(e){}
-})();
 
-// AIGHT_USER_TOKEN_V24
-(() => {
-  let token = '';
-  const originalFetch = window.fetch.bind(window);
-  window.fetch = function(input, init) {
-    const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, location.href);
-    if (url.origin === location.origin && url.pathname.startsWith('/api/apify/')) {
-      const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
-      if(token) headers.set('X-Aight-SerpApi-Token', token);
-      return originalFetch(input, {...init, headers});
-    }
-    return originalFetch(input, init);
-  };
-  const button = document.createElement('button');
-  button.type='button'; button.textContent='API 연결';
-  button.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9999;padding:10px 16px;border:1px solid #087e91;border-radius:8px;background:#fff;color:#087e91;font:inherit;cursor:pointer';
-  const dialog=document.createElement('dialog');
-  dialog.style.cssText='width:min(420px,90vw);border:1px solid #ddd;border-radius:12px;padding:24px;color:#263536';
-  dialog.innerHTML='<h3>SerpApi API 연결</h3><p>본인의 API 토큰을 입력하세요.</p><input type="password" autocomplete="off" aria-label="SerpApi API 토큰" placeholder="SerpApi API 토큰" style="width:100%;box-sizing:border-box;padding:10px;margin:8px 0"><p role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-connect>연결</button><button type="button" data-delete>연결 해제</button><button type="button" data-close>닫기</button></div>';
-  const field=dialog.querySelector('input'), msg=dialog.querySelector('[role=status]'), connect=dialog.querySelector('[data-connect]');
-  function update(r){
-    aightV19Credit=Number.isFinite(r?.credit)?r.credit:null;
-    aightV19Refresh();
-  }
-  button.onclick=()=>{field.value='';msg.textContent=token?'연결됨':'미연결';dialog.showModal();};
-  connect.onclick=async()=>{
-    const candidate=field.value.trim(); if(!candidate){msg.textContent='토큰을 입력하세요.';return;}
-    if(aightV19Busy){msg.textContent='수집 완료 후 변경하세요.';return;}
-    connect.disabled=true;msg.textContent='연결 확인 중…';
+
+
+
+// AIGHT_RESTART_V3
+
+// AIGHT_RESTART_V8
+// AIGHT_RESTART_V6 — local metadata, personal vault and separate API management.
+let aightV6Token='', aightV6TokenOwner=null, aightV6TokenOwnerName='', aightV6Connecting=false;
+let aightV8Direct=null,aightV8DraftName='',aightV8IdentityEpoch=0,aightV8UserRequest=0;
+let aightV6Meta={total:null,platforms:{}}, aightV6StatsSeq=0, aightV6StatsError='';
+let aightV6Users=[], aightV6Me=null, aightV6History=[], aightV6ApiMessage='', aightV6HistoryError='', aightV6UserSearch='';
+let aightV6Dialog=null, aightV6RevealTimer=null, aightV6PrivateRequest=false;
+const aightV6ManagementPages=['api-admin','api-vault','api-history'];
+const aightV6Base='/api/aight/v6/';
+const aightV6Q=id=>document.getElementById(id);
+
+function aightV6SafeMessage(error){
+    let msg=String(error?.message||error||'오류가 발생했습니다.');
+    if(aightV6Token)msg=msg.split(aightV6Token).join('[API 키 숨김]');
+    return msg.replace(/([?&](?:api_key|token)=)[^\s&"']+/gi,'$1[숨김]').slice(0,400);
+}
+async function aightV6Request(path,data){
+    const response=await fetch(aightV6Base+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',
+        cache:'no-store',...(data===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})});
+    let j;try{j=await response.json();}catch{throw Error('API 관리 서버 연결을 확인하세요.');}
+    if(!response.ok)throw Error(typeof j.detail==='string'?j.detail:'요청을 완료하지 못했습니다.');
+    return j;
+}
+function aightV6CreditLabel(){return Number.isFinite(aightV19Credit)&&aightV19Credit>=0?aightV19Credit.toLocaleString('ko-KR')+'회':'—';}
+function aightV6Date(v){return v?aightV18Date(v):'—';}
+function aightV6Num(v){return Number.isInteger(v)&&v>=0?v.toLocaleString('ko-KR')+'개':'—';}
+function aightV6ReviewCollectPage(){return `<h1>리뷰 수집</h1>${v4ReviewTabs()}${aightV19ReviewCollect()}`;}
+function aightV6ReviewCards(){
+    const job=aightV19Jobs.review;
+    return `<section class="panel white aight-v6-collection"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3>
+      <button class="primary" type="button" id="aightCollectReviews" ${aightV19Busy||aightV6Connecting?'disabled':''}>${aightV19Busy==='review'?'수집 중…':'전체 리뷰 수집'}</button></div>
+      <div class="aight-v6-grid">${['Google Maps','Tripadvisor','Trip.com'].map(name=>{
+        const stored=aightV6Meta.platforms[name]||{}, run=job.platforms[name]||{};
+        const p={...stored,...run};
+        const status=job.state==='running'?'수집 중':p.status||'대기';
+        return `<article class="aight-v6-review-card"><div class="aight-v6-card-head"><h3>${esc(name)}</h3><span class="aight-v6-status">${esc(status)}</span></div>
+          <div class="aight-v6-review-period"><span>수집 리뷰 기간</span><b>${esc(aightV6Date(stored.firstDate))} ~ ${esc(aightV6Date(stored.lastDate))}</b></div>
+          <div class="aight-v6-review-metrics"><div><span>누적 리뷰</span><strong>${aightV6Num(stored.count)}</strong></div><div><span>신규 리뷰</span><strong>${aightV6Num(p.newCount)}</strong></div></div>
+          <div class="aight-v6-last">마지막 수집일 <b>${esc(aightV6Date(p.lastCollectedAt))}</b></div>
+        </article>`;
+      }).join('')}</div>
+      <div class="aight-v17-meta aight-v6-meta"><div><span>전체 저장 리뷰</span><strong>${aightV6Num(aightV6Meta.total)}</strong></div><div><span>SerpApi 잔여 횟수</span><strong>${aightV6CreditLabel()}</strong></div><div><span>수집 진행 상태</span><strong>${aightV19Busy&&aightV19Busy!=='review'?'다른 수집 진행 중':aightV19Status('review')}</strong></div></div>
+      <p class="message" role="status">${esc(job.message||aightV6StatsError)}</p></section>`;
+}
+async function aightV6LoadStats(){
+    const n=++aightV6StatsSeq;
     try{
-      const response=await originalFetch('/api/apify/status',{headers:{'X-Aight-SerpApi-Token':candidate},cache:'no-store'});
-      const r=await response.json();
-      if(!response.ok||!Number.isFinite(r.credit))throw Error('토큰 또는 SerpApi 연결을 확인하세요.');
-      token=candidate;field.value='';button.textContent='API 연결됨';msg.textContent='연결 완료 / 잔여 횟수 '+r.credit+'회';update(r);
-    }catch(e){msg.textContent=e.message;}finally{connect.disabled=false;}
-  };
-  dialog.querySelector('[data-delete]').onclick=()=>{if(aightV19Busy||connect.disabled)return;token='';field.value='';button.textContent='API 연결';msg.textContent='연결 해제';update(null);};
-  dialog.querySelector('[data-close]').onclick=()=>{field.value='';dialog.close();};
-  dialog.addEventListener('close',()=>{field.value='';});
-  document.body.append(button,dialog);
-})();
+        const result=await aightV6Request('reviews');
+        if(n!==aightV6StatsSeq)return;
+        aightV6Meta=result;aightV6StatsError='';
+        if(Array.isArray(result.keys))keys=result.keys;
+        if(page==='review-collect')render();
+        if(['review','insight'].includes(page)&&v2Start&&v2End)updateSummary();
+    }catch(e){
+        if(n!==aightV6StatsSeq)return;
+        aightV6StatsError=aightV6SafeMessage(e);
+        if(page==='review-collect')render();
+    }
+}
+
+function aightV7UserIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/><circle cx="12" cy="12" r="10"/></svg>';}
+function aightV8EyeIcon(shown){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shown?'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>':'<path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3 3.9M6 6.7A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5-1.3M10 10a3 3 0 0 0 4 4"/>')+'</svg>';
+}
+function aightV8EyeToggle(input,button){
+    const shown=input.type==='password';input.type=shown?'text':'password';
+    button.innerHTML=aightV8EyeIcon(shown);
+    button.setAttribute('aria-label',shown?'API 키 숨기기':'API 키 표시');
+    button.setAttribute('aria-pressed',String(shown));
+    button.title=shown?'API 키 숨기기':'API 키 표시';
+}
+function aightV8OwnerId(response){return response.me?.id||response.user?.id||response.direct?.id||null;}
+function aightV8AcceptConnection(result,value){
+    if(!Number.isFinite(result.credit)||result.credit<0||!aightV8OwnerId(result)||typeof value!=='string'||!value)throw Error('API 연결 응답을 확인하세요.');
+    aightV8IdentityEpoch++;aightV6Me=result.user||null;aightV8Direct=result.direct||null;
+    aightV6Token=value;aightV6TokenOwner=aightV8OwnerId(result);
+    aightV6TokenOwnerName=aightV6Me?.name||aightV8Direct?.name||'';
+    aightV8DraftName=aightV6TokenOwnerName;
+    aightV19Credit=result.credit;aightV6ApiMessage='';aightV7UpdateProfile();
+}
+function aightV7ProfileContent(){
+    const connected=Boolean(aightV6Token),name=connected?(aightV6TokenOwnerName?aightV6TokenOwnerName+'님':'직접 연결'):'API 미연결';
+    return `<span class="aight-v7-profile-icon">${aightV7UserIcon()}</span><div class="aight-v7-profile-text"><b>${esc(name)}</b><small><i class="aight-v7-dot ${connected?'on':''}"></i>${connected?(aightV8Direct?'SerpApi 직접 연결':'SerpApi 사용 중'):'미연결'}</small></div><span class="aight-v7-profile-state">${connected?'연결':'대기'}</span>`;
+}
+function aightV7Profile(){return `<div id="aightV7Profile" class="aight-v7-profile" aria-live="polite">${aightV7ProfileContent()}</div>`;}
+function aightV7UpdateProfile(){const el=aightV6Q('aightV7Profile');if(el)el.innerHTML=aightV7ProfileContent();}
+function aightV6ApiTabs(){
+    return `<div class="aight-v6-api-tabs aight-v7-tabs">${[['api-admin','API 연결'],['api-vault','API 키 보관함'],['api-history','접속 기록 보관함']].map(([k,t])=>`<button class="extra-choice ${page===k?'chosen':''}" type="button" data-go="${k}" aria-current="${page===k?'page':'false'}">${t}</button>`).join('')}</div>`;
+}
+function aightV6SessionHead(){return '';}
+function aightV6ApiPage(){
+    const body=page==='api-vault'?aightV6VaultPage():page==='api-history'?aightV6HistoryPage():aightV6ConnectionPage();
+    return `<h1>API 관리</h1>${aightV6ApiTabs()}${body}<p class="message aight-v6-api-message" id="aightV6ApiMessage" role="status">${esc(aightV6ApiMessage)}</p>`;
+}
+function aightV6ConnectionPage(){
+    const busy=Boolean(aightV19Busy||aightV6Connecting||aightV6PrivateRequest);
+    return `<section class="panel white aight-v6-connection aight-v7-connect"><div class="aight-v6-card-head"><h3>SerpApi</h3><span class="aight-v7-plain-status"><i class="aight-v7-dot ${aightV6Token?'on':''}"></i>${aightV6Token?'연결됨':'미연결'}</span></div>
+    <form id="aightV6ConnectForm" autocomplete="off"><label for="aightV8Name">사용자 이름</label><input id="aightV8Name" class="field aight-v8-name" value="${esc(aightV8DraftName||aightV6Me?.name||aightV8Direct?.name||'')}" placeholder="이름 입력" autocomplete="off" maxlength="40" required ${busy?'disabled':''}><label for="aightV6Key">API 키</label>
+    <div class="aight-v6-secret-row aight-v7-connect-row"><input id="aightV6Key" type="password" class="field" placeholder="API 키 입력" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" required ${busy?'disabled':''}><button type="button" class="extra-choice aight-v8-eye" id="aightV6ToggleInput" aria-label="API 키 표시" aria-pressed="false" title="API 키 표시" ${busy?'disabled':''}>${aightV8EyeIcon(false)}</button><button type="submit" class="primary" ${busy?'disabled':''}>${aightV6Connecting?'연결 중…':'연결'}</button><button type="button" data-v6-action="disconnect" class="extra-choice" ${!aightV6Token||busy?'disabled':''}>연결 해제</button></div></form>
+    <div class="two aight-v6-meta aight-v7-connect-meta"><div class="metric"><p class="small">잔여 검색 횟수</p><strong>${aightV6CreditLabel()}</strong></div><div class="metric"><p class="small">연결 상태</p><strong>${aightV6Token?'연결됨':'미연결'}</strong></div></div></section>`;
+}
+function aightV6VaultPage(){
+    const current=aightV6Me;
+    return `<div class="aight-v6-vault-head"><h3>사용자별 API 키</h3><div class="aight-v7-inline-actions">${current?`<span class="small">${esc(current.name)}님</span><button class="extra-choice" data-v6-action="logout" type="button">로그아웃</button>`:''}<button class="primary" data-v6-action="register" type="button">사용자 추가</button></div></div>
+      <div class="aight-v7-vault-row">${aightV6Users.map(u=>{
+      const own=current?.id===u.id,connected=Boolean(aightV6Token&&aightV6TokenOwner===u.id),busy=Boolean(aightV19Busy||aightV6Connecting||aightV6PrivateRequest);
+      return `<article class="aight-v6-vault-card aight-v7-vault-card">
+       <button class="aight-v6-user-name" data-v6-action="unlock" data-v6-user="${esc(u.id)}" type="button"><span class="aight-v6-user-icon">${aightV7UserIcon()}</span><b>${esc(u.name)}</b><span class="aight-v6-user-lock">${connected?'연결됨':own?'본인':u.hasKey?'미연결':'미등록'}</span></button>
+       <div class="aight-v6-mask">${u.hasKey?'••••••••••••':'저장된 API 키 없음'}</div>
+       <div class="aight-v7-vault-actions"><button class="extra-choice aight-v6-unlock aight-v8-card-connect" type="button" data-v6-action="connect-saved" data-v6-user="${esc(u.id)}" ${!u.hasKey||connected||busy?'disabled':''}>${connected?'연결됨':u.hasKey?'연결':'키 미등록'}</button>${own?`<button class="extra-choice" type="button" data-v6-action="edit" data-v6-user="${esc(u.id)}">수정</button><button class="extra-choice aight-v6-danger" type="button" data-v6-action="delete" data-v6-user="${esc(u.id)}">삭제</button>`:''}</div>
+      </article>`;}).join('')||'<div class="panel white aight-v6-empty">등록된 사용자가 없습니다.</div>'}</div>`;
+}
+function aightV6HistoryPage(){
+    const search=aightV6UserSearch.toLowerCase();
+    return `<section class="panel white aight-v7-history"><div class="aight-v6-vault-head"><h3>접속 기록</h3></div><div class="aight-v7-history-filter"><input class="field" id="aightV6UserSearch" type="search" placeholder="사용자 이름 검색" value="${esc(aightV6UserSearch)}"></div>
+    <div class="aight-v6-history-scroll"><table class="aight-v6-history"><thead><tr><th>접속 일시</th><th>사용자</th><th>활동</th><th>상태</th><th>수집 건수</th></tr></thead><tbody id="aightV6HistoryBody">${aightV6HistoryRows(search)}</tbody></table></div>
+    ${aightV6HistoryError?`<p class="small">${esc(aightV6HistoryError)}</p>`:''}</section>`;
+}
+function aightV7Time(date){const d=new Date(date);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);}
+function aightV6HistoryRows(search=''){
+    return aightV6History.filter(r=>!search||String(r.name).toLowerCase().includes(search)).map(r=>`<tr><td>${esc(aightV7Time(r.at))}</td><td>${esc(r.name)}</td><td>${esc(r.action)}</td><td>${esc(r.outcome)}</td><td>${aightV6Num(r.count)}</td></tr>`).join('')||'<tr><td colspan="5">접속 기록 없음</td></tr>';
+}
+async function aightV6LoadUsers(){
+    const epoch=aightV8IdentityEpoch,request=++aightV8UserRequest;
+    try{
+        const r=await aightV6Request('users');
+        if(epoch!==aightV8IdentityEpoch||request!==aightV8UserRequest)return;
+        aightV6Users=Array.isArray(r.users)?r.users:[];
+        if(aightV6Token&&aightV6TokenOwner!==aightV8OwnerId(r))aightV6ClearConnection();
+        aightV6Me=r.me||null;aightV8Direct=r.direct||null;aightV7UpdateProfile();
+        if(page==='api-history'){
+            try{const h=await aightV6Request('history');aightV6History=h.rows||[];aightV6HistoryError='';}
+            catch(e){aightV6History=[];aightV6HistoryError=aightV6SafeMessage(e);}
+        }
+    }catch(e){aightV6ApiMessage=aightV6SafeMessage(e);}
+    if(aightV6ManagementPages.includes(page)&&!aightV6Dialog&&!aightV6Connecting&&!(page==='api-admin'&&(aightV6Q('aightV6Key')?.value||document.activeElement===aightV6Q('aightV8Name'))))render();
+}
+function aightV6ClearConnection(){aightV8IdentityEpoch++;aightV6Token='';aightV6TokenOwner=null;aightV6TokenOwnerName='';aightV19Credit=null;aightV7UpdateProfile();}
+function aightV6ApplyIdentity(user){
+    if(aightV6Token&&aightV6TokenOwner!==(user?.id||null))aightV6ClearConnection();
+    aightV8IdentityEpoch++;aightV6Me=user||null;aightV8DraftName=user?.name||'';aightV8Direct=null;aightV7UpdateProfile();
+}
+function aightV6CloseDialog(){
+    clearTimeout(aightV6RevealTimer);
+    if(!aightV6Dialog)return;
+    const dlg=aightV6Dialog;aightV6Dialog=null;
+    dlg.querySelectorAll('input').forEach(i=>i.value='');
+    if(dlg.open)dlg.close();dlg.remove();
+}
+function aightV6CanChange(){
+    if(aightV19Busy||aightV6Connecting||aightV6PrivateRequest){aightV6ApiMessage='수집 또는 인증이 끝난 후 실행하세요.';render();return false;}
+    return true;
+}
+function aightV6DialogOpen(action,id){
+    if(!aightV6CanChange())return;
+    aightV6CloseDialog();
+    const user=aightV6Users.find(u=>u.id===id);
+    if(action!=='register'&&!user)return;
+    if(['edit','delete'].includes(action)&&aightV6Me?.id!==user.id)return;
+    const dlg=document.createElement('dialog');dlg.className='aight-v6-dialog';
+    aightV6Dialog=dlg;
+    const isNew=action==='register', isEdit=action==='edit', isDelete=action==='delete',isConnect=action==='connect-saved';
+    if(isConnect&&!user.hasKey){aightV6CloseDialog();return;}
+    const label=isConnect?'API 연결':isNew?'사용자 추가':isEdit?'API 키 수정':isDelete?'사용자 삭제':user.hasKey?'잠금 해제':'로그인';
+    dlg.innerHTML=`<div class="aight-v6-card-head"><h3>${esc(label)}</h3><button type="button" class="extra-choice" data-cancel>닫기</button></div>
+      <form autocomplete="off">
+      ${isNew?'<label>사용자 이름<input class="field" name="userName" maxlength="40" required autocomplete="off"></label>':`<p class="aight-v6-dialog-name">${esc(user.name)}</p>`}
+      <label>비밀번호<input class="field" type="password" name="password" autocomplete="${isNew?'new-password':'current-password'}" ${isNew?'inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="숫자 4자리"':'maxlength="128"'} required></label>
+      ${isNew?'<label>비밀번호 확인<input class="field" type="password" name="confirmPassword" inputmode="numeric" pattern="[0-9]{4}" autocomplete="new-password" required maxlength="4"></label>':''}
+      ${isNew||isEdit?`<label>${isNew?'저장할 API 키 (선택)':'새 API 키 (변경할 경우)'}<input class="field" type="password" name="key" maxlength="1024" autocomplete="off" spellcheck="false"></label><p class="small">입력한 키는 비밀번호로 암호화하여 보관합니다.</p>`:''}
+      ${isEdit?'<label>새 비밀번호 (숫자 4자리)<input class="field" type="password" name="newPassword" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label><label>새 비밀번호 확인<input class="field" type="password" name="confirmPassword" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>':''}
+      ${isDelete?'<p class="small">사용자 카드와 저장된 API 키를 삭제합니다. 접속 기록은 유지됩니다.</p>':''}
+      <p class="message" data-msg role="status"></p><button class="primary ${isDelete?'aight-v6-delete-confirm':''}" type="submit">${esc(label)}</button></form>`;
+    document.body.append(dlg);dlg.showModal();
+    const form=dlg.querySelector('form'), msg=()=>dlg.querySelector('[data-msg]');
+    dlg.querySelector('[data-cancel]').onclick=()=>{if(!aightV6PrivateRequest)aightV6CloseDialog();};
+    dlg.addEventListener('cancel',e=>{e.preventDefault();if(!aightV6PrivateRequest)aightV6CloseDialog();});
+    dlg.addEventListener('close',()=>{if(aightV6Dialog===dlg)aightV6CloseDialog();});
+    form.onsubmit=async e=>{
+        e.preventDefault();if(aightV6PrivateRequest||aightV19Busy)return;
+        const input=new FormData(form);const pw=String(input.get('password')||'');
+        const key=String(input.get('key')||'');
+        const newPassword=String(input.get('newPassword')||'');
+        if((isNew&&pw!==input.get('confirmPassword'))||((isEdit)&&newPassword!==String(input.get('confirmPassword')||''))){msg().textContent='비밀번호 확인이 일치하지 않습니다.';return;}
+        if((isNew&&!/^[0-9]{4}$/.test(pw))||((isEdit)&&newPassword&&!/^[0-9]{4}$/.test(newPassword))){msg().textContent='새 비밀번호는 숫자 4자리로 입력하세요.';return;}
+        if(isEdit&&!key&&!newPassword){msg().textContent='새 API 키 또는 새 비밀번호를 입력하세요.';return;}
+        aightV6PrivateRequest=true;form.querySelector('button[type=submit]').disabled=true;
+        try{
+            const data=isNew?{name:String(input.get('userName')||''),password:pw,key}:{id:user.id,password:pw,...(isEdit?{key,newPassword}:action==='unlock'?{reveal:Boolean(user.hasKey)}:{})};
+            const r=await aightV6Request(action,data);
+            if(isConnect){try{aightV8AcceptConnection(r,r.key);}finally{r.key='';}}else aightV6ApplyIdentity(r.user);
+            if((isDelete||isEdit)&&aightV6TokenOwner===user?.id)aightV6ClearConnection();
+            dlg.querySelectorAll('input').forEach(i=>i.value='');
+            if(action==='unlock'&&user.hasKey){
+                dlg.innerHTML=`<div class="aight-v6-card-head"><h3>${esc(r.user.name)}님의 API 키</h3><button class="extra-choice" data-lock type="button">다시 잠금</button></div>
+                 <label>저장된 API 키</label><div class="aight-v6-secret-row"><input class="field" type="password" readonly autocomplete="off" data-reveal placeholder="등록된 API 키 없음"><button class="extra-choice aight-v8-eye" type="button" data-visibility aria-label="API 키 표시" aria-pressed="false" title="API 키 표시">${aightV8EyeIcon(false)}</button></div>
+                 <div class="aight-v6-actions"><button class="primary" type="button" data-copy>복사</button><button class="extra-choice" type="button" data-lock2>닫기</button></div><p class="message" role="status" data-msg></p>`;
+                const revealed=dlg.querySelector('[data-reveal]');revealed.value=r.key||'';r.key='';
+                dlg.querySelector('[data-copy]').disabled=!revealed.value;
+                dlg.querySelector('[data-visibility]').disabled=!revealed.value;
+                dlg.querySelector('[data-visibility]').onclick=()=>aightV8EyeToggle(revealed,dlg.querySelector('[data-visibility]'));
+                dlg.querySelector('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(revealed.value);msg().textContent='복사 완료';}catch{msg().textContent='클립보드 복사가 지원되지 않습니다. 눈 아이콘을 눌러 확인 후 복사하세요.';}};
+                const lock=()=>{aightV6CloseDialog();aightV6LoadUsers();};
+                dlg.querySelector('[data-lock]').onclick=lock;dlg.querySelector('[data-lock2]').onclick=lock;
+                clearTimeout(aightV6RevealTimer);aightV6RevealTimer=setTimeout(lock,60000);
+            }else{
+                aightV6ApiMessage='';
+                aightV6CloseDialog();await aightV6LoadUsers();
+            }
+        }catch(error){
+            const m=msg();if(m)m.textContent=aightV6SafeMessage(error);
+            form.querySelectorAll('input[type=password]').forEach(i=>i.value='');
+        }finally{
+            aightV6PrivateRequest=false;
+            const b=form.querySelector('button[type=submit]');if(b)b.disabled=false;
+            if(!aightV6Dialog&&aightV6ManagementPages.includes(page))render();
+        }
+    };
+}
+async function aightV6Connect(value,name){
+    if(aightV6Connecting||aightV19Busy||aightV6PrivateRequest)return;
+    aightV8DraftName=name;
+    aightV6Connecting=true;aightV6ApiMessage='연결 확인 중…';render();
+    try{
+        const r=await aightV6Request('connect',{key:value,name});
+        aightV8AcceptConnection(r,value);
+    }catch(e){aightV6ApiMessage=String(e.message||'API 연결 실패').split(value).join('[숨김]');}
+    finally{aightV6Connecting=false;if(aightV6ManagementPages.includes(page))render();}
+}
+async function aightV6Disconnect(){
+    if(!aightV6CanChange())return;
+    aightV6ClearConnection();aightV8Direct=null;
+    try{await aightV6Request('disconnect',{});}catch{}
+    aightV6ApiMessage='';render();await aightV6LoadUsers();
+}
+async function aightV6Logout(){
+    if(!aightV6CanChange())return;
+    aightV6ClearConnection();aightV6CloseDialog();
+    try{await aightV6Request('logout',{});aightV6Me=null;aightV8Direct=null;aightV6History=[];aightV6ApiMessage='';}
+    catch(e){aightV6ApiMessage=aightV6SafeMessage(e);}
+    await aightV6LoadUsers();
+}
+async function aightV6RefreshCredit(){
+    if(!aightV6Token)return;
+    const current=aightV6Token;
+    try{
+        const r=await aightV6Request('credit',{key:current});
+        if(aightV6Token===current&&Number.isFinite(r.credit))aightV19Credit=r.credit;
+    }catch{if(aightV6Token===current)aightV19Credit=null;}
+}
+function aightV6Bind(){
+    const form=aightV6Q('aightV6ConnectForm');
+    const nameInput=aightV6Q('aightV8Name');
+    if(nameInput)nameInput.oninput=()=>{aightV8DraftName=nameInput.value;};
+    if(form)form.onsubmit=e=>{e.preventDefault();const el=aightV6Q('aightV6Key'),candidate=el.value.trim(),name=nameInput.value.trim();if(candidate&&name){el.value='';aightV6Connect(candidate,name);}};
+    const toggle=aightV6Q('aightV6ToggleInput');
+    if(toggle)toggle.onclick=()=>aightV8EyeToggle(aightV6Q('aightV6Key'),toggle);
+    document.querySelectorAll('[data-v6-action]').forEach(b=>b.onclick=()=>{
+        const action=b.dataset.v6Action;
+        if(action==='logout')aightV6Logout();
+        else if(action==='disconnect')aightV6Disconnect();
+        else aightV6DialogOpen(action,b.dataset.v6User);
+    });
+    const search=aightV6Q('aightV6UserSearch');
+    if(search)search.oninput=()=>{aightV6UserSearch=search.value;aightV6Q('aightV6HistoryBody').innerHTML=aightV6HistoryRows(search.value.toLowerCase());};
+}
+function aightV6OnNavigation(p){
+    aightV6ApiMessage='';aightV7UpdateProfile();
+    if(aightV6Dialog&&!aightV6PrivateRequest)aightV6CloseDialog();
+    if(p==='review-collect')aightV6LoadStats();
+    if(aightV6ManagementPages.includes(p))aightV6LoadUsers();
+}
+// Memory-only credential transport. Old and new server header spellings are supported.
+const aightV6OriginalFetch=window.fetch.bind(window);
+window.fetch=function(input,init){
+    const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href);
+    if(url.origin===location.origin&&url.pathname.startsWith('/api/apify/')&&aightV6Token){
+        const headers=new Headers(init?.headers||(input instanceof Request?input.headers:undefined));
+        headers.set('X-Aight-SerpApi-Token',aightV6Token);
+        headers.set('X-Aight-Apify-Token',aightV6Token);
+        return aightV6OriginalFetch(input,{...init,headers,cache:'no-store'});
+    }
+    return aightV6OriginalFetch(input,init);
+};
+window.addEventListener('pagehide',()=>{aightV6ClearConnection();aightV6CloseDialog();});
+aightV6LoadStats();
+aightV6LoadUsers();
+

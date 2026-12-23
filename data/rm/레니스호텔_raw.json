@@ -1,0 +1,1869 @@
+{
+  "search_metadata": {
+    "id": "6b0ebfed1389b1a6ee037e60",
+    "status": "Success",
+    "json_endpoint": "https://serpapi.com/searches/7HYgH11TRNfuy_Lqdf4mk4nuZ3m-Yp6HN_DS07objDw/6b0ebfed1389b1a6ee037e60.json",
+    "markdown_endpoint": "https://serpapi.com/searches/7HYgH11TRNfuy_Lqdf4mk4nuZ3m-Yp6HN_DS07objDw/6b0ebfed1389b1a6ee037e60.md",
+    "created_at": "2026-12-01T12:39:09.459Z",
+    "processed_at": "2026-12-01T12:39:09.460Z",
+    "google_hotels_url": "https://www.google.com/travel/hotels/entity/ChkIz4L9_Lap1eJ3Gg0vZy8xMXkyMnM1dzMxEAE?hl=ko&gl=kr",
+    "raw_html_file": "https://serpapi.com/searches/7HYgH11TRNfuy_Lqdf4mk4nuZ3m-Yp6HN_DS07objDw/6b0ebfed1389b1a6ee037e60.html",
+    "prettify_html_file": "https://serpapi.com/searches/7HYgH11TRNfuy_Lqdf4mk4nuZ3m-Yp6HN_DS07objDw/6b0ebfed1389b1a6ee037e60.prettify",
+    "total_time_taken": {
+      "float": 0.9229722023010254
+    }
+  },
+  "search_parameters": {
+    "engine": "google_hotels",
+    "gl": "kr",
+    "hl": "ko",
+    "currency": "KRW",
+    "check_in_date": "2026-12-02",
+    "check_out_date": "2026-12-03",
+    "adults": 2,
+    "children": 0,
+    "property_token": "ChkIz4L9_Lap1eJ3Gg0vZy8xMXkyMnM1dzMxEAE"
+  },
+  "type": "hotel",
+  "name": "서면 레니스호텔",
+  "property_token": "ChkIz4L9_Lap1eJ3Gg0vZy8xMXkyMnM1dzMxEAE",
+  "address": "대한민국 부산광역시 부산진구 중앙대로691번가길 24-9",
+  "directions": "https://maps.google.com/maps?hl=ko&gl=ZZ&um=1&ie=UTF-8&fb=1&sa=X&geocode=KRk1NgB762g1MU9Bn29LVcV3&daddr=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD+%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC+%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C691%EB%B2%88%EA%B0%80%EA%B8%B8+24-9+%EC%84%9C%EB%A9%B4+%EB%A0%88%EB%8B%88%EC%8A%A4%ED%98%B8%ED%85%94",
+  "phone": "+82 10-9551-5770",
+  "phone_link": "tel:+821095515770",
+  "gps_coordinates": {
+    "latitude": 35.1555289,
+    "longitude": 129.0560695
+  },
+  "check_in_time": "오후 3:00",
+  "check_out_time": "오전 11:00",
+  "rate_per_night": {
+    "display_price": "₩45,076",
+    "extracted_display_price": 45076,
+    "lowest": "₩45,076",
+    "extracted_lowest": 45076
+  },
+  "total_rate": {
+    "display_price": "₩45,076",
+    "extracted_display_price": 45076,
+    "lowest": "₩45,076",
+    "extracted_lowest": 45076
+  },
+  "featured_prices": [
+    {
+      "source": "Booking.com",
+      "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQFRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASABEgIHU_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1fTeZ6_PkgZot6Q9GZK3uoMAo6Pw&adurl",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/icon_184.png",
+      "rooms": [
+        {
+          "name": "프리미어 더블룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_ztjat4kstlB03Dn4SXW7sF5ez6atz19PgeC65V0w5GMDjXwOnEZOturd1b0VULe-9RnRAfOPUAkOmw052d5JQB_BvkwEcNdIHyIuecNpnGh6__g4s1ewtykEnr6MlJ2asulhf2ySZW98MkoGm4zdyf76ogvEKp2fr84Z-akao1pMaGSYacLy9HrXmOLta421KhGBSE-ETLpdPMpZ1KAwCDTrxzK62XtEci",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_we720mq5Ps9wI1nJWNjUXGakAKkjDF77bGLW5Tswt9CnnnBwVkjs-U8RJTy7WGaW94nIv0Do2M2wcqQL7z5ZsW5XaM04G6hcGv1HTRuanyUj2ntKlgC6TKmafH8BsnmmOVoCDbcmunvVvlN6ofA3uKEAb8TDO8Ipi67ZNtWH2FySUGxOKOuoVLPEgWK-5BMQRmzDxQ78H60q5kVqmmVP3bUhSj2XVuAlrF",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_ztCCPHq94X26huH0uX0t2IXCSl9URUocg9G8xbaKlpaackUx4PakbY80FFM30-aay-RFxWKGzx7mEhGy019QFL-1UQ7bII2fGDiMmyXnM4aGF1tBbVgbYRFMptIbYdGdXD73kFiSfHXDtKP5OYAjNon_kFN5GOBbPkpD8hOaUFUKaowdAXmE29aS2Pw9U0w5T-7jGj7sOtpdJMXFGij-ZTzVkNYqX0BEE",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wJyFSkLNI0fdyUaGlf6TVPvWS59thorIBoY8ASiaWyjIKwJ28bkTlhVC8-dh-K0cVG-W4HpTMS2s8n2Ku4smjz09wDFrjnLw5bXozsZSAnM60sE5HHddto5h41O52s1y_wC6fXYAaMTlKfeE2VwCK7stsWaUXW7WrA8cd0GH9XeY4dIIvxbNMYU7jAo17wJdQj429xfWq4z53N24xTi7Azz3uW2G6q_Gk6",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xLglIO8Ye7l8HbZiz67fgg1poUrvAeEzG5tDCQYCVm8Db1m7iVdL8iwoFh8ex5U7_shGG0w1ZbDKZZJwciuP_tcdwCQ9TxFEqh7eFzwv6D5s_qfn9JPzAsO8khTyIJx1JFjiUKUdE2yeSpOBmaOseIKm-Qlt3MAXdMEwT4XXGzRquyFjxBlm2vuQg6VzLQGpxpD1AAQkyDAlUZ-DtPE74QgEWpmfoqhhNY",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wu4CM6T4oLJ8lAvcrFNhuVaKpFrLfyvxVSAZk0SFFHkaheOVBz5wCn02zwbu_DnIN1BdZkUq3oiDdmF_CK-E-vrOVdqkAI6n96uIbl6cO0Gv68NtcSHkdWdlNLb-oaUfmsNwSMjEWWx57dj0yW803ebs4nyUCY31KGUJvMUgFoi2wVkA0Bh3CilxuLnKLoI3dU8DPlYHwyihvUh0oFkpT241uAtVNK4_ZU",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xaeI5ZBdDq6bimXfu28XIdaBCI7RXRqX1o9Dl876uQjPtbsdNT9Lf-b7eT1f7KBcI1Me6UF2089V3vBH_ZHUQOW1lyAZ9fK-7XPKEARJ-3EQ4H0aSsjj7tolxTIQJ_knDElj66McY5Oq61eWZbja1aD1EOOmsAgj7ZtmFSIre0AHzxF8CVq1XNXaqImngKcuQRLsOVQv6IWt-oEX0V2izJWtc8r9mfzlE"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQGRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAFEgIIFvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0lP_NYwIWLk8a5m3Rh-7N7x61tiQ&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩45,076",
+            "extracted_display_price": 45076,
+            "lowest": "₩45,076",
+            "extracted_lowest": 45076
+          },
+          "total_rate": {
+            "display_price": "₩45,076",
+            "extracted_display_price": 45076,
+            "lowest": "₩45,076",
+            "extracted_lowest": 45076
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQGRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAFEgIIFvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0lP_NYwIWLk8a5m3Rh-7N7x61tiQ&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩45,076",
+                "extracted_display_price": 45076,
+                "lowest": "₩45,076",
+                "extracted_lowest": 45076
+              },
+              "total_rate": {
+                "display_price": "₩45,076",
+                "extracted_display_price": 45076,
+                "lowest": "₩45,076",
+                "extracted_lowest": 45076
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "디럭스 트윈룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zL7rDL0SqFPDJ2w-LDV_6WWO_BE_dPOd9dHqlVTPhZRIAjumYxHJCQ9U_VOKiijmnD0LJyZl4zfu5LqcBM8QxnIf-KK--9lktM-hxgIkJP8BIN9I9hPLw6-RItKeICMtEeraT3zfg4WawESBsTEC0FJVXHX5XjycaagnXMlh8OAk-SI65vgXZ5Y2n-kRc4fx51Im5xBbFtmfzZAnv77D1p8P_8kN99BdO5",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_znCa-Qemjbj5mShTHeJX3w4Cw35Zfvpf3nZdU0ojC8k6HUfbLNz_z1Zo_d0vv0OIkNEUvDe-CYewI6Z2xe92kcJ4UHi5sseTCGj6wZyrBXDZVUI4lC4Mrnuw9UwAikYsQ2nmUpyoOM-LD2NSd_sCB2xlqXai7eMj2mWFybVDHq7NtQBcNiR6hZvkXE8gEyi2P5vzjimBCNqw2cGNFNfRinGPqyeBsX5gmJ",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_ymsmQmG_NP9h3Af335UNB4PiFnL7HEFU7IQASIDkCEFOBIw25jmODLiMh7CmGnfCrNGWnlfQ4xOYhyc6-YQ-nv3lE3eT5yRvW2Z7rlhNz47XeqMUbR1MYMpM648KV_yGnQq5wpFbsHUqUl7fMNpByWDNV9NiqsV6SIEwDC7ylLpByl_utCSGA8LnEvNcCIiY_W4WHiaAWFXApfsTnEMngU2zzIk63Sjao7",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xEhNpQw4t8mQOiH29O2q9JJ8nihtZMk405NcygNlxlSbE9_N9vFchg39WJYXUrXDgEN2j6qYLt6AEuyHggwqAp3ySLwr0ntuydD9Udu6rNPNDdgFCuf1sLTglx_x88eh5fH1YPqOPaxs2Py01kkw_FJ8IWfmb8PC-cUgAPLKtgmgVfvG5s73ep77RnfR12K1lcuESAhOQgXYwhC8MJCBU9DGIUyQhOL8LW",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_yNZrUmNjHg9u4TWOxtpVEmbTsCzIaGxSG09tjD8APxiD1Qjt2v5MvJQU-g3pQ9hZIOBt1sD0Pwzsov2QypO8z8wrVxvJrg1wyxLYfKvzlE64Q7CMDViOT8SN1_id6HSwp2L93kRd2E4xntaBTvzYzpORROtR1Zje6_JkiJ3an6Y-xYNL6o2eP4WJEomh_xtuVCy8kl3EmD2EE4t4uUvjo3MSCh61JH3C8B"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQGhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAGEgJ3__D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_3IIHOpZHf5WDuRHXhACNmDFdFrPw&adurl",
+          "num_guests": 3,
+          "rate_per_night": {
+            "display_price": "₩65,011",
+            "extracted_display_price": 65011,
+            "lowest": "₩65,011",
+            "extracted_lowest": 65011
+          },
+          "total_rate": {
+            "display_price": "₩65,011",
+            "extracted_display_price": 65011,
+            "lowest": "₩65,011",
+            "extracted_lowest": 65011
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQGhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAGEgJ3__D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_3IIHOpZHf5WDuRHXhACNmDFdFrPw&adurl",
+              "num_guests": 3,
+              "beds": [
+                {
+                  "type": "Single",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩65,011",
+                "extracted_display_price": 65011,
+                "lowest": "₩65,011",
+                "extracted_lowest": 65011
+              },
+              "total_rate": {
+                "display_price": "₩65,011",
+                "extracted_display_price": 65011,
+                "lowest": "₩65,011",
+                "extracted_lowest": 65011
+              },
+              "inclusions": [
+                "싱글 사이즈 침대 1개",
+                "투숙객 3명"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "패밀리 스위트룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xE7hkcH_qGLO_hMrOt8Us3tt2AqnT7pJUF8mhwgoAeRJivJ7SM2iIPOA2K3WOHcm0_8iXCrXoz_C_wV0tocT9yVJoBMZM6phar5qbO3JJblBY2z-_v84cLvJmdduvF1oNylQr8r90jsBgnPHf4u0W9_iKWm_eHTsga8QZ6bgZYHI4hSNOS5n8ZYVf0KAE4o0rVvkVDKQAKr9bOPQMivste8tqlJNv8cLA",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_woHHYjlyK2xYjhnDUy-K8wPFxsXkniDFOgNgGkC62705nH8lfbAdmvD7lri8nvVo-P8V2JlbTqdz7kW7t80pq7Z71KJGDXYLTiXRO-siDOCNhC0GRPKn8Vl2OPX-ltsmcBvFLs-Jp8PMvvppul7hKa2s88GW1g-4fv5MftZ939vdhQUKRam9z7q24a0GMwuNBujUZS40EwEVNCTmxnjT6wcAPOkXRyJxi4",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wW3gprDUjyY62GncEVIzlt09XDmR4rQproaM0y4khQAgbZYYbp6ouQB1oeLFcyu7K714hHU9b5wGrhUkZkWAL4RuJf9be5VfORNb5VWSfcxWt1yPJyf3aO_oJlShQctw5Vyn3DpFTmlpvZ1ibbPUfzKvvzdijrsHEjEDXrvmwyQygioCzuLOx0L3WatyO2hR-7vLl31HNUC-j14LPoVJr5mankU8XAFgQ",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_weV4w7JxDU1dX8xPY2rWy8vUW8ymPqGFeEO9VdPOol35gLbtkC1TrvIE80UsYLmn8YYJm0oa-Q3AkOG0BfM6oNu5Hi80pslUJOX7dcUnXH-Y4rcVvi1hctZG61CWqMV9YIT9Mmxr0m9XsoAdp7ApFmtuaNs0AM0A6yTWln7T6RX2asRvb3eRYxiZNIK7v1TFNis5hTdXwnAavSm4NCXNsEt6cS1Ak-OLtB",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xf75fFgEFWwCH9LA02zjmToa9ShATGueLBV-_a5inl-A4A2_WOyrPU482bhUwASgdrD4C7F43X92gQnD3MUBDslWhW2GVczISn96D2prMUICfyv8Tzcn0WFVpN8E1vk8bk5dHi61aTqwS1nNKw7GCHbx8D2xCJqZ4sXPTbLQFt-Fh0xKanvF3Gp00mwSa9ScEj_IcrNLwKZb_hjZfm3Hr_RuV1Nfmm7j8",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zKI7IzU4rdHtainj_cCx3RUDn-ECs_OoEmaK4No82ffjT0PiS36TNAZJXtcAAQfrHsiuWjInRYan3Ks3Z6mHi9Sq7qiLi8l7nvxT7CdoFPSVcjoTA6qmsCqXHjzA0Ur-luQH6g8fer_DtuvPPT7qU5sayaoMtd30Wwrp0XaNysQ_znSk1_y2Apz7RYzTu7ktLPSm57n4FO7AO1CWzzsq3yvsMbN9Mjhkhl",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wGoCaEFnY1bvoRZIK_1nTXZtuc5tZp_d4ErhIBGncemE_LBCK5dzTOTA9clnWJ-Nj30SPqzTBK1WUff0I7TKuoNzNpKXfmO9VCjpd3o4ZLJZKeZAAVOe1mqvRTn-eM8e8Snz2YgqyWl0-4Bx0zb4QZXjILjKW-L2WZPkdRSuAUNLd_Yy2D8yrtzgWe-aH_6pvQBVTp8Zh6gM606zoc83u_snNmW9lhOBk",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zyb67kwaHaJiRHH44nOYpUaE59L0jGvturYgKggLmUMokCaNbLlZ37xbKiugqmEiARCtsCKKiS5QuC6CsIqNFs5OM9BNiZDRB2zkY1TM6zSEAW0XMFhD3rltsgw8xOOB3mEYAoyE9-AYKjhjABTuo2PG4Bp6o4_3FfOFu1Od16n4_T1wYmkfKkeLc3III_9K4sRgyoN72Wyc3jTmZFdhRvLdNzr8TIZihR",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xzT9Cf1bpDk8rNnMYQ8fmQG73npkE6fC6agfNlJ7qNpsMChGjsr_nFyqaNtSGpkODXIDgCRgqJZXCmvlLktlRDj_-4RqFgJxFEmDUIkjutPnnhGKku3w3L3pkVKyoYn3V6YpsYlaG62rfLokZB-nydKr0XnIKmlPtjYJeebysXJR14lkqsE7Ue-13rSP9wgMcY6kTyUb2gpln41x3pgK1hY5qZoolHtJO4",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zeHdq5I-FIFOQLYCMfkwCYNOlVNBrRG7tGILn95H8EdduUNKAaPXRRK68QVnxvK5zZ7-imerC166yzKTan9PVealZFUmubg5dKKxbl8nJCDpOu9sI9frR96ZJtOx7EXVQKqy7al3mry6Ma1WFUBgd3ruTqvTtgTsodnEG-8fBQH2gllEITdhmMx7KgE6IBUn4iiPzoMpE6fDPEqZoW8CpVzmsTSLd95Jk",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wgCjJpdsSq4TRtA3V9qPszZ2y2RfzjK2Pp_o8wrXc3hPfwd-l2uz7-_DBYPN8LW_PbVZVc5dMauKcQZlMSoLQO6YArD_UukWYiE9zO_hO6Rqz6EBHcUWphYR1ohwgwqOst6zyhZCpjujgU-WepfpJzAHzPJbifN_ubTIELTSaqodEhivyBSsVFjUUOEI1cLVJgCc2XlfBbgcLizyBIa1utiArUTgbUN45I",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zX0_zCZLQHgyGG3CQhs7Bj02kC10gZZYOfAxqYF4ZnuCnATmn63D7X6NtQI3pWwj86vg-Xi-MPwMLCydqO-3X9kOaTgG9bMyR9izG5_voC1iJY6H1TDVuMNY7ZLOBAuiak4r1-DrJuRTJEDtw3UPl6Gos6EScdKdzKKWPsIOOXxyeTUUdB5R8bnNaXx0meT3tT13Yj2p6tEOns1Jf1M5GNSQpGiVVaUjz3",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_yR_su3yPqTEhGtMzcSE4W7B8RBrdJ00ly8-xzMROGjDCW7R3VnZ-i1Y30gBt4ykmW6S5aUBzO-NDN6tmcXKoAZHA9m9cZJAxAxylptEq9HO39c0zlYIFGdu8aFAS8JfDQ_fWwkQxt7BMwP8DQqqPgEpjnOorF3Y6f1pALISq5-GhDOoAsNacjcKi08D6sKxQ7mMrkcwf6DxKYckK6wbilxxWAAqbsuierN",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_x9LgiKIHjEcqQrEtCnor-IAJmBhNkjdA0nhruOKLZvUcjB5Trh9XKLHw98-wGzchV5Uz7b2oLuDFqaOH7B4gJLRkjYes9ZCaKd-h2hIkBKkz3-7tI0WgLm6nS8qBzc8DhrsM-RNZFivH98Cl3lKTMjQOK2HfKAPZ2vl4XCbiIo_-mtacZX2jyxWZeev0oabV3UapqOb7FSBQEB7aMAIZ4fMd9OdNEiYx0w",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_w9_cVUT2p_5-qJtt8fkKlFZ7Dh_ptqsWZXuwir8gGIyN1qILLyr6v8xzcB3odDM-u1qIzAKMtYaYHar2R6ISSMcgJjW562CinJyo1wJw_oIaWWusAGQlKaLhQRwU9ShsvhWHwUVaRLbWvgOK_qOTW1lvPahZ5TQe5PEfV2Rr27exW6HqwPBwm1v_Z-oI4K7y1RF9KVBglAhsPkF8ociRMp-9BsRwgE781v",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xPQRU4ybSqiVd00sdb3i__9fyovM4-Jx4FzwYILLMMbbN7jycUIOvA70dDogaY77RvUyuq_-VRzsDX6qnLBDUXaB3F777-y35Uiteu514Z_RM6hSrQykO_HoGC3qU_8avK1q97cEnybemvUI32KnXWsClAF1SGSaFPI2g-VFqB_OvSZ8-YJ20vkaJEGI9C7kE2T3y52pQ18l0K0D_ii2gW1yBPVbb-DK6C"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQGxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAHEgKPAvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0I2zPkVR4waR4xnd4ifGHVca69rg&adurl",
+          "num_guests": 5,
+          "rate_per_night": {
+            "display_price": "₩167,234",
+            "extracted_display_price": 167234,
+            "lowest": "₩167,234",
+            "extracted_lowest": 167234
+          },
+          "total_rate": {
+            "display_price": "₩167,234",
+            "extracted_display_price": 167234,
+            "lowest": "₩167,234",
+            "extracted_lowest": 167234
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQGxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAHEgKPAvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0I2zPkVR4waR4xnd4ifGHVca69rg&adurl",
+              "num_guests": 5,
+              "rate_per_night": {
+                "display_price": "₩167,234",
+                "extracted_display_price": 167234,
+                "lowest": "₩167,234",
+                "extracted_lowest": 167234
+              },
+              "total_rate": {
+                "display_price": "₩167,234",
+                "extracted_display_price": 167234,
+                "lowest": "₩167,234",
+                "extracted_lowest": 167234
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 5명",
+                "스위트룸"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQHBoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAIEgKNsPD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_3G3WhGAbrUkZiXCDaEkGq-bzPXkQ&adurl",
+              "num_guests": 6,
+              "rate_per_night": {
+                "display_price": "₩179,386",
+                "extracted_display_price": 179386,
+                "lowest": "₩179,386",
+                "extracted_lowest": 179386
+              },
+              "total_rate": {
+                "display_price": "₩179,386",
+                "extracted_display_price": 179386,
+                "lowest": "₩179,386",
+                "extracted_lowest": 179386
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 6명",
+                "스위트룸"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQHRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAJEgJxhvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1L7Wb7IKzpfU0wNoI0qcNw5QFXpw&adurl",
+              "num_guests": 7,
+              "rate_per_night": {
+                "display_price": "₩191,538",
+                "extracted_display_price": 191538,
+                "lowest": "₩191,538",
+                "extracted_lowest": 191538
+              },
+              "total_rate": {
+                "display_price": "₩191,538",
+                "extracted_display_price": 191538,
+                "lowest": "₩191,538",
+                "extracted_lowest": 191538
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 7명",
+                "스위트룸"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQHhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAKEgKKrfD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0Tfh0xrkVxSoE1iCLL9hjkLvQkwA&adurl",
+              "num_guests": 8,
+              "rate_per_night": {
+                "display_price": "₩203,690",
+                "extracted_display_price": 203690,
+                "lowest": "₩203,690",
+                "extracted_lowest": 203690
+              },
+              "total_rate": {
+                "display_price": "₩203,690",
+                "extracted_display_price": 203690,
+                "lowest": "₩203,690",
+                "extracted_lowest": 203690
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 8명",
+                "스위트룸"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQHxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASALEgKVt_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1BitH1U2iksxukrQCnSjbd9dx3Ag&adurl",
+              "num_guests": 9,
+              "rate_per_night": {
+                "display_price": "₩215,842",
+                "extracted_display_price": 215842,
+                "lowest": "₩215,842",
+                "extracted_lowest": 215842
+              },
+              "total_rate": {
+                "display_price": "₩215,842",
+                "extracted_display_price": 215842,
+                "lowest": "₩215,842",
+                "extracted_lowest": 215842
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 9명",
+                "스위트룸"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQIBoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAMEgJJTfD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0LcPlYOtdAK-r3SMkfjd0iuQrOEQ&adurl",
+              "num_guests": 10,
+              "rate_per_night": {
+                "display_price": "₩227,994",
+                "extracted_display_price": 227994,
+                "lowest": "₩227,994",
+                "extracted_lowest": 227994
+              },
+              "total_rate": {
+                "display_price": "₩227,994",
+                "extracted_display_price": 227994,
+                "lowest": "₩227,994",
+                "extracted_lowest": 227994
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 10명",
+                "스위트룸"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQIRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASANEgIcovD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_3N-oFh8HNIRu6xUkyugEh83NsWMA&adurl",
+              "num_guests": 11,
+              "rate_per_night": {
+                "display_price": "₩240,146",
+                "extracted_display_price": 240146,
+                "lowest": "₩240,146",
+                "extracted_lowest": 240146
+              },
+              "total_rate": {
+                "display_price": "₩240,146",
+                "extracted_display_price": 240146,
+                "lowest": "₩240,146",
+                "extracted_lowest": 240146
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 11명",
+                "스위트룸"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQIhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYASAOEgIsIvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_36an8WHI23VaFVBZ43DQsSdE7iCw&adurl",
+              "num_guests": 12,
+              "rate_per_night": {
+                "display_price": "₩252,298",
+                "extracted_display_price": 252298,
+                "lowest": "₩252,298",
+                "extracted_lowest": 252298
+              },
+              "total_rate": {
+                "display_price": "₩252,298",
+                "extracted_display_price": 252298,
+                "lowest": "₩252,298",
+                "extracted_lowest": 252298
+              },
+              "inclusions": [
+                "스위트룸",
+                "투숙객 12명",
+                "스위트룸"
+              ]
+            }
+          ]
+        }
+      ],
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩45,076",
+        "extracted_display_price": 45076,
+        "lowest": "₩45,076",
+        "extracted_lowest": 45076
+      },
+      "total_rate": {
+        "display_price": "₩45,076",
+        "extracted_display_price": 45076,
+        "lowest": "₩45,076",
+        "extracted_lowest": 45076
+      }
+    },
+    {
+      "source": "Expedia.co.kr",
+      "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQCRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiABEgLFE_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0wRzdE2h0-DNMFy_NT9FtB8RPjiQ&adurl",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/ac238c97-1652-4830-8da8-bb8d8883af88.png",
+      "rooms": [
+        {
+          "name": "디럭스 더블룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_ydJ0RuA2acBddbvZkdI32z9HukSMa9YpvJyTHFn3a11ht_hViL8k7OHb3UdMKP0lpOlJ9bbQdWPHRs0oeGnBoEl_HYKX4MWGc2d9ysedbIi8FDgjMfTCu-WP9mmaqqNXzBqKQtD8eS9SOGNMWho5mXdBWJr4bAxkA2",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wpLpDDgyYpKK3XIVP54mQsFW6UdMHmKKrurk0v55sT2JlC5ZjGWQb_F7kZwYyn9pJr0IXd8UDt7qKvnUu0YgjqzACsevbcUoybC68PCpSD_BYtVu7zjgo6xsYbAbnlY5Whb_Oa-0UlCeaKe_qLkmX1OOsj4wTygump",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xF_R18g-v9JcpsIPYdspQAXll8P0ot-Dgr46doQsrOVYrXkJr8CpfFJG4I2rJupBYZYTpN2P1rMXVLgtJd255adctgYUTT1TguKrpnMIDkmBGQeGsFZ5ynboj1AZ5JF06X2qJBOA9A32TINQjWjlGy4OEw7NM5EeM",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_x7KiTSXuUm0nLVbrve1i3zWtGJC9htcpcnIhsUHTq6Y8HW96wmoBtnLkZl5Nte3ZTTGg4DveRwHp6pLWFiEvhF9LERQzNSSenQV2eAkkaCTI8kteaFq8GpYscnwRerZtcrUK21sSg2eLbmmmMd8Z7GeGCOpcgKmfBz"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQChoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiACEgIVH_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1fbzJrxH-MhjL3qTSrv6V4qeAVsw&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩63,035",
+            "extracted_display_price": 63035,
+            "lowest": "₩63,035",
+            "extracted_lowest": 63035
+          },
+          "total_rate": {
+            "display_price": "₩63,035",
+            "extracted_display_price": 63035,
+            "lowest": "₩63,035",
+            "extracted_lowest": 63035
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQChoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiACEgIVH_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1fbzJrxH-MhjL3qTSrv6V4qeAVsw&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩63,035",
+                "extracted_display_price": 63035,
+                "lowest": "₩63,035",
+                "extracted_lowest": 63035
+              },
+              "total_rate": {
+                "display_price": "₩63,035",
+                "extracted_display_price": 63035,
+                "lowest": "₩63,035",
+                "extracted_lowest": 63035
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "프리미어 더블룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wI1tFaw5UH6SE7qWKjRljjlWhFO7nOwf4MXxD1ypZCheKD6b4t_vh9RmjFLjcT0UJheyUmw0y6u0bmOchoiuq612otCpGplz_R7oCMEjfhZvf0vMzXW0SOiZBxwQUfVIX7E536__I6oGPiEcrgzq2BGX5VZxHqGA0u",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wjoJND4NSBRpW6AfUQDWXoL7oAEtD0c6UVtwFQQ0o7gy6WcENGDedRpPjnHbizHeqqA9N4tcQtgGnWDrwp2j0bM7T1BuctBq93do2euT47DfB9UDcmULN_NFYtSUaJocE-Bn6Te6Lqcal_Hztlw0MI1MXApu6vC9o",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xPg2EZaZS06dOgWm9hr9etFAAcA2orL4Bk95UBtwT1AWAVCbXe5B1oo3tGbmljS4V11za4Ap3XNfQ5-NerzTPJeKCyZczrbaD_TnWtd2kxqCeb03KdmyrjFxY4oRlksHQzaq1ibyj5tT37vF3UCvPtgkWD3c9ZVIZJ",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xNzKAiX4AyO80-gLBG5b4yd-55hzZezzFwcy-tgnerDkPLa3khVHPdNjOe4f65lJ4hfcY17EU14L539wTxtEqIuxaJOF7pGFx94Res_i6F5TsrdsKdN5oKaSVR4dBvVQoilDdQ7KR1yBkOFoS3A5oRTQFVNO0mZ6uU"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQCxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiADEgInuvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_2Xu2IwieSAjPDU68-yAdKMkCeGRg&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩68,118",
+            "extracted_display_price": 68118,
+            "lowest": "₩68,118",
+            "extracted_lowest": 68118
+          },
+          "total_rate": {
+            "display_price": "₩68,118",
+            "extracted_display_price": 68118,
+            "lowest": "₩68,118",
+            "extracted_lowest": 68118
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQCxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiADEgInuvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_2Xu2IwieSAjPDU68-yAdKMkCeGRg&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩68,118",
+                "extracted_display_price": 68118,
+                "lowest": "₩68,118",
+                "extracted_lowest": 68118
+              },
+              "total_rate": {
+                "display_price": "₩68,118",
+                "extracted_display_price": 68118,
+                "lowest": "₩68,118",
+                "extracted_lowest": 68118
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQDBoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiAEEgLY3PD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1HBFeZ63D1Fg0H4y0JK3rAa12ygA&adurl",
+              "num_guests": 2,
+              "breakfast_included": true,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩75,056",
+                "extracted_display_price": 75056,
+                "lowest": "₩75,056",
+                "extracted_lowest": 75056
+              },
+              "total_rate": {
+                "display_price": "₩75,056",
+                "extracted_display_price": 75056,
+                "lowest": "₩75,056",
+                "extracted_lowest": 75056
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개",
+                "조식"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "디럭스 트윈룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zC-n1jV4D5LqVlL5RBciR_MIi6EP5l681ZPSu5KU6QTdZmGqyKvKMNslh_dJpLq_MjTlHNGmo7a8Weq1HFhCLBOxrvQgU8RIwnYOR_kFKxy30DBLaKOHGN09itLesQBwirWQ4hLdJwCBnlIqWaKUQl2el5UFfz9oA",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_yM9xE2TV2O9K_ekO4kMD5WGvsIK7GFenQtoFOC1Qnfz9mAgXxaPJC2Ya10yMiOAmA1BDWFnOT7bJJI_89ZhWSFp2LdGde4UnBwqg55UOzc9mP8NJuDTVk0H8_FI0Zm6OtW1QBm8uE48Uaj-cFuOnhw6Jh6G0pbVOqm",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_yWkBJWO69iMEUX-Mb1Muao1u6k4cHCPsFZQnPmSzuLA-cwCQGP36_io7hAEam8D9oRekR6njEIngHGkYl4iPMiADBfuXOsgdCXBHhkd-iOepgapwTecBr3RrrkThlbMp0Yzu79Ffm74IKnZv8ZES8OGvKvEW1tadhH",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xj3xQaCG4THPp87bQ-852nK1sb6Pztpxr-6WDI_xBx9lcEMOTF_7tK3nbNpSU85IX8ZHkoTK4bsk9cNqxIM4CPhtUXxqAnbjlXYiXkWVa_kUQWTND8JCGjlqbCYYlaWTmDNXW4S0FOijZE71frvUoZg3K_4atdDPe2"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQDRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiAFEgKNofD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1SwQ2h2p2Og4aRAGe7Pacxcqz0HA&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩73,217",
+            "extracted_display_price": 73217,
+            "lowest": "₩73,217",
+            "extracted_lowest": 73217
+          },
+          "total_rate": {
+            "display_price": "₩73,217",
+            "extracted_display_price": 73217,
+            "lowest": "₩73,217",
+            "extracted_lowest": 73217
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQDRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiAFEgKNofD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1SwQ2h2p2Og4aRAGe7Pacxcqz0HA&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Single",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩73,217",
+                "extracted_display_price": 73217,
+                "lowest": "₩73,217",
+                "extracted_lowest": 73217
+              },
+              "total_rate": {
+                "display_price": "₩73,217",
+                "extracted_display_price": 73217,
+                "lowest": "₩73,217",
+                "extracted_lowest": 73217
+              },
+              "inclusions": [
+                "싱글 사이즈 침대 1개"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQDhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiAGEgJpzvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0DHWhS8MVlYJdKkmSwdUPXuij2Dw&adurl",
+              "num_guests": 2,
+              "breakfast_included": true,
+              "beds": [
+                {
+                  "type": "Single",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩80,139",
+                "extracted_display_price": 80139,
+                "lowest": "₩80,139",
+                "extracted_lowest": 80139
+              },
+              "total_rate": {
+                "display_price": "₩80,139",
+                "extracted_display_price": 80139,
+                "lowest": "₩80,139",
+                "extracted_lowest": 80139
+              },
+              "inclusions": [
+                "싱글 사이즈 침대 1개",
+                "조식"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "커플 PC룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wYsksKHLRObsbMqqWJ8ASrRrUpMbvqFl-1Wzc1Ao0qqtmb18X1LmL0ZRkIhMM5sK5upntUilTXsqLoXlgPEeUW8nrVPtVNYIt4JGfmQjaDRVDYqG0WsmzAWe4m0W74wIzSBepmFEh9M41OEre7_ByZFJ8v_tnOfaY",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wQgNUX8tX6ytwxdoqHxbLG-BsoxRoeYNGyVHDvvJo2RnZgqr5fezydd9yZaviiLCGKBFJWLsN8WM5jTDc368IDi9_ihaXApTofWKs_U37HtptBoWhMaeSfcEg6q1cFt7r-UhuaEBe1gVLQ1TJUd0YNzOcSXDERAcQv",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_w9F4yz0gAriD6az1-kWdgf4YetnpVELb4gl273rT4vAOiZQXW2n3LrwLtD8aPAnMHNbyGt-52iAVB_CqWVksotU0kUQSkbWMgDagd6kp03OjcA58kpKNQdokTFhb0zQQImPxl4G2jXvbCNJzxyRjtv9pABNs7iUiBP"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQDxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiAHEgI0HPD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_23ewDxYEkoAd5M3IzzlawURdhLNQ&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩78,300",
+            "extracted_display_price": 78300,
+            "lowest": "₩78,300",
+            "extracted_lowest": 78300
+          },
+          "total_rate": {
+            "display_price": "₩78,300",
+            "extracted_display_price": 78300,
+            "lowest": "₩78,300",
+            "extracted_lowest": 78300
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQDxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAiAHEgI0HPD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_23ewDxYEkoAd5M3IzzlawURdhLNQ&adurl",
+              "num_guests": 2,
+              "rate_per_night": {
+                "display_price": "₩78,300",
+                "extracted_display_price": 78300,
+                "lowest": "₩78,300",
+                "extracted_lowest": 78300
+              },
+              "total_rate": {
+                "display_price": "₩78,300",
+                "extracted_display_price": 78300,
+                "lowest": "₩78,300",
+                "extracted_lowest": 78300
+              }
+            }
+          ]
+        }
+      ],
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩63,035",
+        "extracted_display_price": 63035,
+        "lowest": "₩63,035",
+        "extracted_lowest": 63035
+      },
+      "total_rate": {
+        "display_price": "₩63,035",
+        "extracted_display_price": 63035,
+        "lowest": "₩63,035",
+        "extracted_lowest": 63035
+      }
+    },
+    {
+      "source": "Hotels.com",
+      "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQARoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyABEgIun_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1nZkMAMFpq-UHAimBkA5NH5tAGcQ&adurl",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/306127930749010778.png",
+      "rooms": [
+        {
+          "name": "디럭스 더블룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_ydJ0RuA2acBddbvZkdI32z9HukSMa9YpvJyTHFn3a11ht_hViL8k7OHb3UdMKP0lpOlJ9bbQdWPHRs0oeGnBoEl_HYKX4MWGc2d9ysedbIi8FDgjMfTCu-WP9mmaqqNXzBqKQtD8eS9SOGNMWho5mXdBWJr4bAxkA2",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wpLpDDgyYpKK3XIVP54mQsFW6UdMHmKKrurk0v55sT2JlC5ZjGWQb_F7kZwYyn9pJr0IXd8UDt7qKvnUu0YgjqzACsevbcUoybC68PCpSD_BYtVu7zjgo6xsYbAbnlY5Whb_Oa-0UlCeaKe_qLkmX1OOsj4wTygump",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xF_R18g-v9JcpsIPYdspQAXll8P0ot-Dgr46doQsrOVYrXkJr8CpfFJG4I2rJupBYZYTpN2P1rMXVLgtJd255adctgYUTT1TguKrpnMIDkmBGQeGsFZ5ynboj1AZ5JF06X2qJBOA9A32TINQjWjlGy4OEw7NM5EeM",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_x7KiTSXuUm0nLVbrve1i3zWtGJC9htcpcnIhsUHTq6Y8HW96wmoBtnLkZl5Nte3ZTTGg4DveRwHp6pLWFiEvhF9LERQzNSSenQV2eAkkaCTI8kteaFq8GpYscnwRerZtcrUK21sSg2eLbmmmMd8Z7GeGCOpcgKmfBz"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQAhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyACEgL2P_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_08GyVrw8G_SQhEzm50oD3oxctgDQ&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩63,035",
+            "extracted_display_price": 63035,
+            "lowest": "₩63,035",
+            "extracted_lowest": 63035
+          },
+          "total_rate": {
+            "display_price": "₩63,035",
+            "extracted_display_price": 63035,
+            "lowest": "₩63,035",
+            "extracted_lowest": 63035
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQAhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyACEgL2P_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_08GyVrw8G_SQhEzm50oD3oxctgDQ&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩63,035",
+                "extracted_display_price": 63035,
+                "lowest": "₩63,035",
+                "extracted_lowest": 63035
+              },
+              "total_rate": {
+                "display_price": "₩63,035",
+                "extracted_display_price": 63035,
+                "lowest": "₩63,035",
+                "extracted_lowest": 63035
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "프리미어 더블룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wI1tFaw5UH6SE7qWKjRljjlWhFO7nOwf4MXxD1ypZCheKD6b4t_vh9RmjFLjcT0UJheyUmw0y6u0bmOchoiuq612otCpGplz_R7oCMEjfhZvf0vMzXW0SOiZBxwQUfVIX7E536__I6oGPiEcrgzq2BGX5VZxHqGA0u",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wjoJND4NSBRpW6AfUQDWXoL7oAEtD0c6UVtwFQQ0o7gy6WcENGDedRpPjnHbizHeqqA9N4tcQtgGnWDrwp2j0bM7T1BuctBq93do2euT47DfB9UDcmULN_NFYtSUaJocE-Bn6Te6Lqcal_Hztlw0MI1MXApu6vC9o",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xPg2EZaZS06dOgWm9hr9etFAAcA2orL4Bk95UBtwT1AWAVCbXe5B1oo3tGbmljS4V11za4Ap3XNfQ5-NerzTPJeKCyZczrbaD_TnWtd2kxqCeb03KdmyrjFxY4oRlksHQzaq1ibyj5tT37vF3UCvPtgkWD3c9ZVIZJ",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xNzKAiX4AyO80-gLBG5b4yd-55hzZezzFwcy-tgnerDkPLa3khVHPdNjOe4f65lJ4hfcY17EU14L539wTxtEqIuxaJOF7pGFx94Res_i6F5TsrdsKdN5oKaSVR4dBvVQoilDdQ7KR1yBkOFoS3A5oRTQFVNO0mZ6uU"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQAxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyADEgI_DvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_2eQvWWcLmk6PmlZenbPLOp15dkJQ&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩68,118",
+            "extracted_display_price": 68118,
+            "lowest": "₩68,118",
+            "extracted_lowest": 68118
+          },
+          "total_rate": {
+            "display_price": "₩68,118",
+            "extracted_display_price": 68118,
+            "lowest": "₩68,118",
+            "extracted_lowest": 68118
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQAxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyADEgI_DvD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_2eQvWWcLmk6PmlZenbPLOp15dkJQ&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩68,118",
+                "extracted_display_price": 68118,
+                "lowest": "₩68,118",
+                "extracted_lowest": 68118
+              },
+              "total_rate": {
+                "display_price": "₩68,118",
+                "extracted_display_price": 68118,
+                "lowest": "₩68,118",
+                "extracted_lowest": 68118
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQBBoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyAEEgIGcfD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_3sNTMWlnVepweNuGq_WPeMTuu50A&adurl",
+              "num_guests": 2,
+              "breakfast_included": true,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩75,056",
+                "extracted_display_price": 75056,
+                "lowest": "₩75,056",
+                "extracted_lowest": 75056
+              },
+              "total_rate": {
+                "display_price": "₩75,056",
+                "extracted_display_price": 75056,
+                "lowest": "₩75,056",
+                "extracted_lowest": 75056
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개",
+                "조식"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "디럭스 트윈룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zC-n1jV4D5LqVlL5RBciR_MIi6EP5l681ZPSu5KU6QTdZmGqyKvKMNslh_dJpLq_MjTlHNGmo7a8Weq1HFhCLBOxrvQgU8RIwnYOR_kFKxy30DBLaKOHGN09itLesQBwirWQ4hLdJwCBnlIqWaKUQl2el5UFfz9oA",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_yM9xE2TV2O9K_ekO4kMD5WGvsIK7GFenQtoFOC1Qnfz9mAgXxaPJC2Ya10yMiOAmA1BDWFnOT7bJJI_89ZhWSFp2LdGde4UnBwqg55UOzc9mP8NJuDTVk0H8_FI0Zm6OtW1QBm8uE48Uaj-cFuOnhw6Jh6G0pbVOqm",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_yWkBJWO69iMEUX-Mb1Muao1u6k4cHCPsFZQnPmSzuLA-cwCQGP36_io7hAEam8D9oRekR6njEIngHGkYl4iPMiADBfuXOsgdCXBHhkd-iOepgapwTecBr3RrrkThlbMp0Yzu79Ffm74IKnZv8ZES8OGvKvEW1tadhH",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xj3xQaCG4THPp87bQ-852nK1sb6Pztpxr-6WDI_xBx9lcEMOTF_7tK3nbNpSU85IX8ZHkoTK4bsk9cNqxIM4CPhtUXxqAnbjlXYiXkWVa_kUQWTND8JCGjlqbCYYlaWTmDNXW4S0FOijZE71frvUoZg3K_4atdDPe2"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQBRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyAFEgItl_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_16ehk8vIk_SsUpk76elQGUIJDYZg&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩73,217",
+            "extracted_display_price": 73217,
+            "lowest": "₩73,217",
+            "extracted_lowest": 73217
+          },
+          "total_rate": {
+            "display_price": "₩73,217",
+            "extracted_display_price": 73217,
+            "lowest": "₩73,217",
+            "extracted_lowest": 73217
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQBRoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyAFEgItl_D_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_16ehk8vIk_SsUpk76elQGUIJDYZg&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Single",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩73,217",
+                "extracted_display_price": 73217,
+                "lowest": "₩73,217",
+                "extracted_lowest": 73217
+              },
+              "total_rate": {
+                "display_price": "₩73,217",
+                "extracted_display_price": 73217,
+                "lowest": "₩73,217",
+                "extracted_lowest": 73217
+              },
+              "inclusions": [
+                "싱글 사이즈 침대 1개"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQBhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyAGEgIGSfD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0g6j0olVtypudnk8sGTmuimqVWow&adurl",
+              "num_guests": 2,
+              "breakfast_included": true,
+              "beds": [
+                {
+                  "type": "Single",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩80,139",
+                "extracted_display_price": 80139,
+                "lowest": "₩80,139",
+                "extracted_lowest": 80139
+              },
+              "total_rate": {
+                "display_price": "₩80,139",
+                "extracted_display_price": 80139,
+                "lowest": "₩80,139",
+                "extracted_lowest": 80139
+              },
+              "inclusions": [
+                "싱글 사이즈 침대 1개",
+                "조식"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "커플 PC룸",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wYsksKHLRObsbMqqWJ8ASrRrUpMbvqFl-1Wzc1Ao0qqtmb18X1LmL0ZRkIhMM5sK5upntUilTXsqLoXlgPEeUW8nrVPtVNYIt4JGfmQjaDRVDYqG0WsmzAWe4m0W74wIzSBepmFEh9M41OEre7_ByZFJ8v_tnOfaY",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wQgNUX8tX6ytwxdoqHxbLG-BsoxRoeYNGyVHDvvJo2RnZgqr5fezydd9yZaviiLCGKBFJWLsN8WM5jTDc368IDi9_ihaXApTofWKs_U37HtptBoWhMaeSfcEg6q1cFt7r-UhuaEBe1gVLQ1TJUd0YNzOcSXDERAcQv",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_w9F4yz0gAriD6az1-kWdgf4YetnpVELb4gl273rT4vAOiZQXW2n3LrwLtD8aPAnMHNbyGt-52iAVB_CqWVksotU0kUQSkbWMgDagd6kp03OjcA58kpKNQdokTFhb0zQQImPxl4G2jXvbCNJzxyRjtv9pABNs7iUiBP"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQBxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyAHEgJ4TfD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1OLJINUiCVw4EIyb9hWbC5mwO07A&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩78,300",
+            "extracted_display_price": 78300,
+            "lowest": "₩78,300",
+            "extracted_lowest": 78300
+          },
+          "total_rate": {
+            "display_price": "₩78,300",
+            "extracted_display_price": 78300,
+            "lowest": "₩78,300",
+            "extracted_lowest": 78300
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQBxoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYAyAHEgJ4TfD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_1OLJINUiCVw4EIyb9hWbC5mwO07A&adurl",
+              "num_guests": 2,
+              "rate_per_night": {
+                "display_price": "₩78,300",
+                "extracted_display_price": 78300,
+                "lowest": "₩78,300",
+                "extracted_lowest": 78300
+              },
+              "total_rate": {
+                "display_price": "₩78,300",
+                "extracted_display_price": 78300,
+                "lowest": "₩78,300",
+                "extracted_lowest": 78300
+              }
+            }
+          ]
+        }
+      ],
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩63,035",
+        "extracted_display_price": 63035,
+        "lowest": "₩63,035",
+        "extracted_lowest": 63035
+      },
+      "total_rate": {
+        "display_price": "₩63,035",
+        "extracted_display_price": 63035,
+        "lowest": "₩63,035",
+        "extracted_lowest": 63035
+      }
+    },
+    {
+      "source": "Trip.com",
+      "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQERoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYBCABEgKRZfD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0zCuSUr1TZlYLBeZu2mGi6EPFZUA&adurl",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/b8089cb0-34b4-458c-8749-9bc4614baba4.png",
+      "rooms": [
+        {
+          "name": "프리미어 더블",
+          "images": [
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_wlN6qoCC3zJ3VjOwTmptlQQ2H7b2Nc3Ai519P4l1UyvPqifNCba_1zWSa7yMZVX2v7rHSQaQ0Eli2xx62mCSy9t1BsICsdn6btS22A4aoyq9UCxmmjS16HLkp-2PM1pSo8RvP11pZ72ITtzOqj",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_y3azLiltqXZX27HEvp6fXUuJFjSfELLJb_5WzG1Q7EAp8-hGeO2dMnMeB_cnt_0CpjoIBNLTaeav_YAjKfRa4rhWENWk-P26rxvraxcqSvFKEXHgXPF5B6R5uKVF9Bqj98M520pLCXKpuu4BF-",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_xROnay1KdJDXuqciCYYtSlrJLZYcM-M3HGOsPcoVP9qk3ATKYLSdYzFg9CaMsgfm5EM1VpioYburJDyATGCJD6SSI5bn2PXARp0JisKhrnGsuXEzh6FPbnUGG4_vnOLfSFZPlSJChAn8BvEo5G",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zmd2atkcghU1dca0rOvfYlDBC_-mNvrgYfNmZwhk3wm6Th26ZowtYDy1GQylXm3iPSgyLtOvYexm2R-H7sqsjXxojiSS3oHLl_OpyVXVDTf_tSIYb-6DhnWzeRknmaD1r4Ov1SXk_Tlbjje2vs",
+            "https://lh3.googleusercontent.com/hrppk/ANjXD_zk6OyNZ1sVhTQQpaYit0q60BXiCmD09jePOCVt6XWcEhiu2s6I2LGkzDgV5iylxhCP9hOel7-fHrBJBPorLYU2s26RmggrzAf_aVC-k06q3hg68ZJwCHq4AzmWB_g0DHF8gO4TyXDUVRLxNQ1F"
+          ],
+          "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQEhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYBCACEgIoBPD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_3jM2y2FgNXTV8QLZEzu0UKo0He0w&adurl",
+          "num_guests": 2,
+          "rate_per_night": {
+            "display_price": "₩55,698",
+            "extracted_display_price": 55698,
+            "lowest": "₩55,698",
+            "extracted_lowest": 55698
+          },
+          "total_rate": {
+            "display_price": "₩55,698",
+            "extracted_display_price": 55698,
+            "lowest": "₩55,698",
+            "extracted_lowest": 55698
+          },
+          "rates": [
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQEhoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYBCACEgIoBPD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_3jM2y2FgNXTV8QLZEzu0UKo0He0w&adurl",
+              "num_guests": 2,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩55,698",
+                "extracted_display_price": 55698,
+                "lowest": "₩55,698",
+                "extracted_lowest": 55698
+              },
+              "total_rate": {
+                "display_price": "₩55,698",
+                "extracted_display_price": 55698,
+                "lowest": "₩55,698",
+                "extracted_lowest": 55698
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개"
+              ]
+            },
+            {
+              "link": "https://www.google.com/aclk?sa=l&ai=DChsSEwiY5OeAnbKYAxXOnVAGHTCzLKQYACICCAEQExoCZGc&co=1&ase=2&gclid=EAIaIQobChMImOTngJ2ymAMVzp1QBh0wsyykEAoYBCADEgICXPD_BwE&cid=CAASlwHkaJkrlOdxNdv3Ij6Jw4JkUPj10ABBzPKEC3dBmm9yb6_HIvaBeCQBV4Vn8Wje2EaKRU5w7J3A_eJk9cNQCIgrytDawxLpUiGIsHr1Qix_6UPYsT_6J2eW7sll5IQxzUbbJfwwca2JhUAUrb9O6DZsxV3QMit71I33wJS9yl_Mbm324GlL-bFZEyiWtgJihP4E8PykicdN&category=acrcp_v1_48&sig=AOD64_0ZSEN-n4rXJrIBEXNR9lG_Gt7nYA&adurl",
+              "num_guests": 2,
+              "breakfast_included": true,
+              "beds": [
+                {
+                  "type": "Double",
+                  "count": 1
+                }
+              ],
+              "rate_per_night": {
+                "display_price": "₩68,603",
+                "extracted_display_price": 68603,
+                "lowest": "₩68,603",
+                "extracted_lowest": 68603
+              },
+              "total_rate": {
+                "display_price": "₩68,603",
+                "extracted_display_price": 68603,
+                "lowest": "₩68,603",
+                "extracted_lowest": 68603
+              },
+              "inclusions": [
+                "더블 사이즈 침대 1개",
+                "조식"
+              ]
+            }
+          ]
+        }
+      ],
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩55,697",
+        "extracted_display_price": 55697,
+        "lowest": "₩55,697",
+        "extracted_lowest": 55697
+      },
+      "total_rate": {
+        "display_price": "₩55,697",
+        "extracted_display_price": 55697,
+        "lowest": "₩55,697",
+        "extracted_lowest": 55697
+      },
+      "benefits": "Trip.com에서 예약하고 추가 비용 없이 주차 혜택을 받으세요."
+    }
+  ],
+  "prices": [
+    {
+      "source": "Booking.com",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEygx8zXqpi4wpJ1DfGq1iy9s_coQ2Ihn240zniRKidgwJidiJSvivNL0tiUDRRGYNatC9TogONmQbgaEt7YOtpskzSzph07GPi2-HWf9UjqN_FgUIVDN6bL7TT6wuil5v5fLTW_no1vsi5WbchiGjo0Pm3Ts0CeiTftJv8egdh_h0wNy-FtLNf6t3KG8q7Anm5JDhQ&pcurl=https://www.booking.com/searchresults.ko.html?dest_id%3D8988579%26highlighted_hotels%3D8988579%26dest_type%3Dhotel%26checkin%3D2026-12-02%26checkout%3D2026-12-03%26group_adults%3D2%26req_adults%3D2%26show_room%3D898857903_376624069_2_2_0%26lang%3Dko%26selected_currency%3DKRW%26exrt%3D1.00000000%26ext_price_total%3D45076.00%26ext_price_tax%3D4600.00%26xfc%3DKRW%26hca%3Dm%26group_children%3D0%26req_children%3D0%26%26ts%3D1796127062%26no_rooms%3D1%26edgtid%3DIYVZfhuuRl6HnJJLRB4ihw%26efpc%3DRQdrGaRQdrGacQ%26utm_source%3Dmetagha%26utm_medium%3Dlocaluniversal%26utm_campaign%3DGB%26utm_term%3Dhotel-8988579%26utm_content%3Ddev-desktop_los-1_bw-1_dow-Wednesday_defdate-1_room-0_gstadt-2_rateid-public_aud-0_gacid-_mcid-50_bc-AIknow_ppa-0_clrid-0_ad-0_gstkid-0_checkin-20261202_ppt-CbfB%26aid%3D2127493%26label%3Dmetagha-link-LUGB-hotel-8988579_dev-desktop_los-1_bw-1_dow-Wednesday_defdate-1_room-0_gstadt-2_rateid-public_aud-0_gacid-_mcid-50_bc-AIknow_ppa-0_clrid-0_ad-0_gstkid-0_checkin-20261202_ppt-CbfB&s=ALZo0YLMsTrqAALAeQGUBHEcbuaU&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/icon_184.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩45,076",
+        "extracted_display_price": 45076,
+        "lowest": "₩45,076",
+        "extracted_lowest": 45076
+      },
+      "total_rate": {
+        "display_price": "₩45,076",
+        "extracted_display_price": 45076,
+        "lowest": "₩45,076",
+        "extracted_lowest": 45076
+      }
+    },
+    {
+      "source": "Agoda",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyjxgaOr3xecXsY4Lv1Iy5mdcYbXasBeImFekMBdysWXEUOIheV5LCWzx3Xhnom_F5q9pOSJLuGot99Kk7s96ISyMdaJxryTU-stWZsIjqJsFMolr2pBRzXm7YvCis5mEi6t5pn-PWuZ9SKaAkS-wkDq3AAK2tmzKOTXcfVJFcZBBo0dm7fLO2CuFYW8wA&pcurl=https://www.agoda.com/ko-kr/partners/partnersearch.aspx?site_id%3D1917614%26CkInDay%3D02%26CkInMonth%3D12%26CkInYear%3D2026%26CkOutDay%3D03%26campaignid%3D%26CkOutMonth%3D12%26CkOutYear%3D2026%26SearchDateType%3Ddefault%26NumberOfAdults%3D2%26LT%3D1%26NumberOfChildren%3D0%26childages%3D%26NumberOfRooms%3D1%26gsite%3Dlocaluniversal%26los%3D1%26PartnerCurrency%3DKRW%26hid%3D34467935%26RoomID%3D671931797%26masterRoomId%3D%26PriceTotal%3D52718.00%26PriceTax%3D9150.00%26PriceFee%3D4356.00%26RatePlan%3D06d42a0c-6938-5b03-5894-9e41fea70919%26UserCountry%3DGB%26Currency%3DKRW%26UserDevice%3Ddesktop%26Verif%3Dfalse%26rr%3Drow_desktop%26audience_list%3D%26mcid%3D28200%26booking_source%3Dcpc%26adType%3D0%26mpt%3DZzlOSDlpdVl0N2FwNUlCdG5CaXFDR3BVK2c4U3R3dnpXMUxmRDJ1dkxXNkYrOGNDLzVkaHRhZjNjWkpNdVlIcEIrTm5QQnQ5TVBLOHd3PT0%26original_rr%3DGB%26gaClickSrc%3D%26clickType%3Dhotel%26lang%3Dko%26pkgId%3DNoBreakfast_NoDinner_true&s=ALZo0YLNeiIxAzuRmz-ZwEdjZD4U&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/b13642de-d476-41bd-8254-3edc2e567aa6.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩52,718",
+        "extracted_display_price": 52718,
+        "lowest": "₩52,718",
+        "extracted_lowest": 52718
+      },
+      "total_rate": {
+        "display_price": "₩52,718",
+        "extracted_display_price": 52718,
+        "lowest": "₩52,718",
+        "extracted_lowest": 52718
+      }
+    },
+    {
+      "source": "Bluepillow.co.uk",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyjSy5Y_Je-3aa-XgoOGI4Vg3DbSkZeFLAfWhF3RJibhuY-IXhzgLOkGH4Mun4XVMS37FDQZG5aG6hJUisqLvsXciQG-3hlPgazqjAvhFJR9WYP6HP3pco6jN3yHi6Y0jj2hVxdsZXdTzAC-btqdaOmgN0aNHk6nwS7OrfiTgIQX4nJducFzuHbLBw&pcurl=https://www.bluepillow.co.uk/search/6aa7a34156128e7b0d3b903a?begin%3D2026-12-02%26end%3D2026-12-03%26block_id%3D-b,0u7PruPhuZ87lopivcFwPbM9klU23WvJ8GcErJ5W0lo,-bpag-Hotel%26fees%3D8215.42%26tax%3D8215.42%26total%3D47304.10%26adults%3D2%26childs%3D0%26infants%3D0%26childrens%3D0%26country%3DGB%26currency%3DKRW%26language%3Dko%26source%3Dlocaluniversal%26utm_campaign%3Dhotel%26prid%3Dforeign&s=ALZo0YJA6pTD4MObOrM6yq39rmGB&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/c770e909-af04-45dd-8ad7-335bc5055826.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩47,304",
+        "extracted_display_price": 47304,
+        "lowest": "₩47,304",
+        "extracted_lowest": 47304
+      },
+      "total_rate": {
+        "display_price": "₩47,304",
+        "extracted_display_price": 47304,
+        "lowest": "₩47,304",
+        "extracted_lowest": 47304
+      }
+    },
+    {
+      "source": "klook",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEygS865tvIuaIjp7U62ztf9oFlwpB_eC36xaUBLvDuktU2yWQIf9B4MXh4LynBfp0R6oFAHDHPMeUama4rQVE38yL5W9NQb2xbcXbqkk457uu1aen9BdOOASz9PJ-58NhMlaio9VHLwKC48A_S3hSnsHI39ShIEExYDJnMYY3SprxDFHOrU&pcurl=https://api.klktech.com/v1/meta/hotels/detail/242961/?hotelid%3D242961%26check_in%3D2026-12-02%26check_out%3D2026-12-03%26aid%3D28539%26campaignid%3D%26adult_num%3D2%26lead_time%3D1%26child_num%3D0%26childages%3D%26room_num%3D1%26google_site%3Dlocaluniversal%26length_of_stay%3D1%26partner_currency%3DUSD%26click_type%3Dhotel%26click_price_total%3D49123.98%26price_tax%3D4474.54%26price_fees%3D0.00%26rate_key%3D1-22-2026-12-02%257C2026-12-03%257C168768699%257C3676395967%257CV0_1687%26user_country%3DGB%26click_currency%3DKRW%26_currency%3DKRW%26device%3Ddesktop%26partner_hotelid%3D242961%26language%3Dko%26audience_list%3D%26verification%3Dfalse%26booking_source%3Dcpc%26isPromoted%3D0%26utm_source%3DMSE%26utm_medium%3DGoogle%26utm_campaign%3D28539%26utm_term%3D242961%26utm_content%3DKRW%26isAdClick%3D0%26prid%3DForeign-Other%26arrival_fees%3D0.000%26lowest%3Dtrue%26mse_trace_id%3DNGUwNDdiYS00ZTA0N2JhLTE3OTYxMjcxMzAuZi5vOjE6MDoyOjA6MTozMzU6MzM2OlRXOjA6YzA%26mse_search_token%3DNGUwNDdiYS00ZTA0N2JhLTE3OTYxMjcxMzAuZi5vOjE6MDoyOjA6MTozMzU6MzM2OlRXOjA6YzA%26price_total%3DUSD-37.010%26price_type%3DInbound-desktop%26klc_l1%3DMSE%26klc_l2%3DGoogle%26age%3D&s=ALZo0YLVFqob3rBABDzPvYoDalUv&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/13393604315281765432.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩49,124",
+        "extracted_display_price": 49124,
+        "lowest": "₩49,124",
+        "extracted_lowest": 49124
+      },
+      "total_rate": {
+        "display_price": "₩49,124",
+        "extracted_display_price": 49124,
+        "lowest": "₩49,124",
+        "extracted_lowest": 49124
+      }
+    },
+    {
+      "source": "Trip.com",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyh5tozd-zRT6E23gxOXt_sVjvOjkGNDWsjoZgF0fqF9hMfR9_lAXLfgevNDXr4PpNZK1iNosa_9r9qxsX2N8TCF7Ysbvwl2FfoiA7YI2mHR9ueNnOcopyiIwoHQ0bcFFUHZyA6xOBpbVQIc89xUpFv8A88tpvAL93pxctv1aDXWIgbAbYI&pcurl=https://uk.trip.com/hotels/redirect?hotelid%3D61944866%26city%3D253%26shoppingid%3DMK04TSV0z5rp%26adult%3D2%26children%3D0%26ages%3D%26checkin%3D2026-12-02%26checkout%3D2026-12-03%26curr%3DKRW%26Allianceid%3D15214%26Sid%3D1349478%26prid%3DLANG_GB%26trip_sub1%3D02_12_2026_1_localuniversal_61944866_GB_desktop_default___0_0-LANG_GB-landing%26hpaopts%3DH4sIAAAAAAAA_-Oq4GKSYBJi4mCUyuOY8WH2ZjaLiUIBHDMYF704IruDkekiY6Et1_XFBrYODxnXuT-sEuFzcHjB-PZ631LGBSxMq1h4OG7xCy4pAKmRcljImgYCao4On1gVnL2yynPNfd1dHR0THascK30zHX29013LfR0dTRyz0x2leHy9DUxCgsMMqkyLChQYNWZ93HWDzYMxiM3SzNHI2ClKhovZOyhcsPXNnt6zfSX2UszuTgGKCpfy49nzFB2SWFPzdN2dMs6IdTEyeTCuYmTnYjYwMhJg-sTIj2xuvLEpAIq8lvPjAAAA%26fgt%3D1%26br%3D55696.94%26tf%3D5064.90%26display%3Dincavg%26locale%3Den_gb%26crn%3D1%26is_sp%3DQ2%26roomid%3D1718024216%26allianceid%3D15214%26sid%3D1349478&s=ALZo0YKsZW1JR_VTqvzOxjJ6FFwr&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/b8089cb0-34b4-458c-8749-9bc4614baba4.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩55,697",
+        "extracted_display_price": 55697,
+        "lowest": "₩55,697",
+        "extracted_lowest": 55697
+      },
+      "total_rate": {
+        "display_price": "₩55,697",
+        "extracted_display_price": 55697,
+        "lowest": "₩55,697",
+        "extracted_lowest": 55697
+      }
+    },
+    {
+      "source": "Creatrip",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyhzbgGrq9Q_BsyRw57wceovfRxTq9SpomW5HnRZcAqviYexn-MoLHLJcQyiXgEM5hw_qTaawuRu0og559g4L_R9Z5obet6Ac0xPFqLiJ8B5SIHVG6ivoX5fgjSAn7MK1lT6rZL2m2ygT5TidHGBhh_ofbvVrBjkE4ihdIDh1jhaMyaWTxe5Ct5VnfFmP-MMkgn5&pcurl=https://creatrip.com/ko/stays/65eb602eb0cf476884fea72a?checkin%3D2026-12-02%26checkout%3D2026-12-03%26adults%3D2%26children%3D0%26utm_source%3Dgoogle%26utm_medium%3Dorganic_listing%26utm_campaign%3Dall_google-hotels%26utm_content%3D65eb602eb0cf476884fea72a&s=ALZo0YLmxEhcHMRGvWGyQ_WRJyRK&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/016b5a88-8b59-45e5-a3c9-0e904e00c7a4.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩58,402",
+        "extracted_display_price": 58402,
+        "lowest": "₩58,402",
+        "extracted_lowest": 58402
+      },
+      "total_rate": {
+        "display_price": "₩58,402",
+        "extracted_display_price": 58402,
+        "lowest": "₩58,402",
+        "extracted_lowest": 58402
+      }
+    },
+    {
+      "source": "ONDA",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEygFLU1BHR2ai7QqJI5ZxcVvSNMVgsuvxGtbKnN6rdNH_ncKDHg3XB3WWs2eBXPRciudsB7aME5FNa3GRALzPg6bvd0Hfoce9y7VntdEuH3qhXMw_BkCtpZ2O5GNfTqdymGHmp2evX0yWkCtW6I5afANYwnV3dlQkwpHhO_hTB7R0wcNQrmLuZQ&pcurl=https://booking.onda.me/googlehotel?saleType%3Dproperty%26propertyId%3D140433%26checkin%3D2026-12-02%26checkout%3D2026-12-03%26person%3D2%26utm_source%3DGH%26utm_medium%3Dmeta&s=ALZo0YKJ05uG3ScO4n_8-ih8lvXF&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/932134fe-ff1f-4439-9ba1-2c109dbd0f60.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩71,640",
+        "extracted_display_price": 71640,
+        "lowest": "₩71,640",
+        "extracted_lowest": 71640
+      },
+      "total_rate": {
+        "display_price": "₩71,640",
+        "extracted_display_price": 71640,
+        "lowest": "₩71,640",
+        "extracted_lowest": 71640
+      }
+    },
+    {
+      "source": "Hotels.com",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyifowzdTR5JmMGMP85YnrvaI7X4Qk_UsfeXntDxIT3W4Ud6nIjN-DULXahkQt_ZYc9LE8Pius4fgegxGlv9K9AIzoTAB_JlLb4us5fDSEAEQNpy6tp8ENdSKko0OpFNqUTWj41s6gxGJerykOHPnlokbLV19aAQN075XTPA5Ct9Y_c9_k8Y-i36Q8Sg2aY&pcurl=https://uk.hotels.com/Hotel-Search?selected%3D84598835%26startDate%3D2026-12-02%26endDate%3D2026-12-03%26mdpcid%3DHCOM-GB.META.HPA.HOTEL-ORGANIC-desktop.HOTEL%26MDPDTL%3DHTL.84598835.20261202.20261203.DDT.1.CID..AUDID.%26adults%3D2%26children%3D%26mctc%3D10%26mpf%3D63035.11%26mpg%3DKRW%26mpl%3DGBP%26mpj%3D5725.54%26mpr%3D0.00%26rffrid%3Dsem.hcom.GB.156.024.localuniversal.02.desktop-1.kwrd%3DGGMETA.84598835GBko-20261202-D-ABW%3D1-camp%3D-aud%3D-N%26rateplanid%3D391134221%26mpm%3D24%26mpn%3D320956155%26mpo%3DEC%26mpe%3D1796126574%26mpp%3D1&s=ALZo0YKDbIkhITAfnufMR7S0ycTd&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/306127930749010778.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩63,035",
+        "extracted_display_price": 63035,
+        "lowest": "₩63,035",
+        "extracted_lowest": 63035
+      },
+      "total_rate": {
+        "display_price": "₩63,035",
+        "extracted_display_price": 63035,
+        "lowest": "₩63,035",
+        "extracted_lowest": 63035
+      }
+    },
+    {
+      "source": "Qantas Hotels",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyjeGJ2dc9_GH44m8agTCj6Ao5ch2r4k7NbTPCm5njDBjqK6oeEwCFO8MktKKPiuLMCNBHomP-Yoae5Af724JJrXSN_K9LOjnNLohlZHVxy5E-6_VZ61YSjKKR99ydEixTMpKy5cGrdnxGdJ8y8VrGcRw549NN5mzYXUBi5DTZIwPn4XV907&pcurl=https://www.qantas.com/hotels/properties/910898?adults%3D2%26children%3D0%26infants%3D0%26checkIn%3D2026-12-02%26checkOut%3D2026-12-03%26utm_campaign%3DGoogleHotels%26adType%3D0%26utm_medium%3Dorganic-search%26utm_source%3DGoogle-Hotels%26utm_term%3D910898%26hotelID%3D910898%26hotel_campaign%3D&s=ALZo0YKtCBvO9_tNZtATZxPBHciB&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/icon_660369587.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩63,353",
+        "extracted_display_price": 63353,
+        "lowest": "₩63,353",
+        "extracted_lowest": 63353
+      },
+      "total_rate": {
+        "display_price": "₩63,353",
+        "extracted_display_price": 63353,
+        "lowest": "₩63,353",
+        "extracted_lowest": 63353
+      }
+    },
+    {
+      "source": "müv AI",
+      "link": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyiumhgU8zfZXGKadZJ5LKrnXxc-dZqBpno3WObKhPOzqzBXwiz2t28HdJnIbGL406TJeTLxhXv_ELmarLH29VtvvImUV9ZmnHD0QXR-sq4wAV991cyuqdPaYmUMi6K-0wqhI_97HzBPCE6FLdrujoGHy5HyYmy1OHnfOP2Fipih29Pim7i5C2-oC1FQkA&pcurl=https://muvtravel.com/muv-hotel?hotelID%3D67996269%26checkinDay%3D02%26checkinMonth%3D12%26checkinYear%3D2026%26nights%3D1%26num-guests%3D2%26checkoutDay%3D03%26checkoutMonth%3D12%26checkoutYear%3D2026%26SUP%3DEP%26device%3D%26PROMO-CODE%3D98010&s=ALZo0YIbbJtAYFZQeh04759CG1uw&ap=1",
+      "logo": "https://www.gstatic.com/travel-hotels/branding/2710211444546704077.png",
+      "num_guests": 2,
+      "rate_per_night": {
+        "display_price": "₩72,471",
+        "extracted_display_price": 72471,
+        "lowest": "₩72,471",
+        "extracted_lowest": 72471
+      },
+      "total_rate": {
+        "display_price": "₩72,471",
+        "extracted_display_price": 72471,
+        "lowest": "₩72,471",
+        "extracted_lowest": 72471
+      }
+    }
+  ],
+  "typical_price_range": {
+    "lowest": "₩43,107",
+    "extracted_lowest": 43107,
+    "highest": "₩61,260",
+    "extracted_highest": 61260
+  },
+  "nearby_places": [
+    {
+      "category": "관심 지점",
+      "name": "자갈치시장",
+      "link": "https://www.google.com/search?q=%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TcwMc6rMi_UUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgCwcCBPMwAAAA#fpstate=trskp&trifp=kpq%253D%2525EC%25259E%252590%2525EA%2525B0%252588%2525EC%2525B9%252598%2525EC%25258B%25259C%2525EC%25259E%2525A5%2526skpm%253D/m/043nz7q%2526t%253Dd",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLepMWg4tm536NDFVXVkj_eOS5W7soRDCi6tHEi35w7E5RarhO5n4FfsVSNTTFipxLFYq0n8thRF21OrOOR-0WCEvnET4wSJTlPwFjIg4kvnD8jimmSmWLAacGbI9NJ4dd-0xS4o2NTlrlQ=w160-h120-k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "30분"
+        }
+      ],
+      "rating": 4,
+      "reviews": 27545,
+      "description": "신선한 생선과 해산물을 판매하는 세계적으로 유명한 시장으로 포장해 가거나 편안한 식당에서 먹을 수 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.0966339,
+        "longitude": 129.0307965
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "광안리해수욕장",
+      "link": "https://www.google.com/search?q=%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TcwziiwrEzWUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgDh0izwMwAAAA#fpstate=trskp&trifp=kpq%253D%2525EA%2525B4%252591%2525EC%252595%252588%2525EB%2525A6%2525AC%2525ED%252595%2525B4%2525EC%252588%252598%2525EC%25259A%252595%2525EC%25259E%2525A5%2526skpm%253D/m/03hp9yc%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTe5crBPQN57bDxGOLjG_7QKPZE3rbE1nNn-dv1PsI82_tD_HjA",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "43분"
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 1756,
+      "description": "곡선형의 유명한 황금빛 모래 해변으로, 광안대교 전망을 감상할 수 있는 티키 파라솔이 늘어서 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.1531696,
+        "longitude": 129.118666
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "해운대해수욕장",
+      "link": "https://www.google.com/search?q=%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TcwTqowq8jRUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgC4pKUbMwAAAA#fpstate=trskp&trifp=kpq%253D%2525ED%252595%2525B4%2525EC%25259A%2525B4%2525EB%25258C%252580%2525ED%252595%2525B4%2525EC%252588%252598%2525EC%25259A%252595%2525EC%25259E%2525A5%2526skpm%253D/m/03bx6xl%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRO48fJ5gVXWEmpWa_PSuUOip642erW8Gj159Qndugls73CaqjK",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "47분"
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 3007,
+      "description": "이 1.5km 길이의 해변에서는 낚시, 수영, 다양한 축제, 스카이라인 전망을 즐길 수 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.158697499999995,
+        "longitude": 129.16038419999998
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "감천문화마을",
+      "link": "https://www.google.com/search?q=%EA%B0%90%EC%B2%9C%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84&stick=H4sIAAAAAAAAAONgFmJQ4tVP1zc0TCo3LS7Lys3WUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgBlu4KgNgAAAA#fpstate=trskp&trifp=kpq%253D%2525EA%2525B0%252590%2525EC%2525B2%25259C%2525EB%2525AC%2525B8%2525ED%252599%252594%2525EB%2525A7%252588%2525EC%25259D%252584%2526skpm%253D/g/11bw5svjmk%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSIu7ELSH93WTDdjYI_EFXF_5NdfHhyail-dTc8_sHbD0m4_0DF",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "56분"
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 33749,
+      "description": "다채로운 주택, 벽화, 상점, 카페 등이 있는 그림 같은 명소입니다.",
+      "gps_coordinates": {
+        "latitude": 35.097393499999995,
+        "longitude": 129.0105921
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "부산타워",
+      "link": "https://www.google.com/search?q=%EB%B6%80%EC%82%B0%ED%83%80%EC%9B%8C&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TdIKyxKMy_WUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgCcI3ctMwAAAA#fpstate=trskp&trifp=kpq%253D%2525EB%2525B6%252580%2525EC%252582%2525B0%2525ED%252583%252580%2525EC%25259B%25258C%2526skpm%253D/m/0fqrf7s%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQEanZgY66JjPQi1Abq99WD1xAvRcgfO2bzoz0cmbpRL6MG7Yrx",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "37분"
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 9936,
+      "description": "전망대와 카페가 있는 118m 높이의 타워 꼭대기에서 멋진 전경을 볼 수 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.1011934,
+        "longitude": 129.0323676
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "해동용궁사",
+      "link": "https://www.google.com/search?q=%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TfIMDNOsqjUUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgDmtukwMwAAAA#fpstate=trskp&trifp=kpq%253D%2525ED%252595%2525B4%2525EB%25258F%252599%2525EC%25259A%2525A9%2525EA%2525B6%252581%2525EC%252582%2525AC%2526skpm%253D/m/0h63b8y%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRIaPXm-QLrcA_QzckTQ49CKWARJTjCEr5C02Mz3rw3mIjK1vqO",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "1시간 27분"
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 28120,
+      "description": "광활한 바다를 마주한 오래된 불교 사찰로 14세기에 세워졌습니다.",
+      "gps_coordinates": {
+        "latitude": 35.1884543,
+        "longitude": 129.2231109
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "광안대교",
+      "link": "https://www.google.com/search?q=%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90&stick=H4sIAAAAAAAAAONgFmJQ4tTP1TewKLNILtRSzE620s_JT04syczPgzOsEktKihKTQcxiABPi2ggyAAAA#fpstate=trskp&trifp=kpq%253D%2525EA%2525B4%252591%2525EC%252595%252588%2525EB%25258C%252580%2525EA%2525B5%252590%2526skpm%253D/m/08v8cq%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZeuTlM0pauHN2vn_AixaUHsfWIdBsppBgmBnjpGTHWgQxcX91",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "1시간"
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 993,
+      "description": "2단 구조의 고속도로 현수교로 경관이 인상적이며 계절에 따라 다양한 조명이 켜집니다.",
+      "gps_coordinates": {
+        "latitude": 35.147551,
+        "longitude": 129.1302088
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "국제시장",
+      "link": "https://www.google.com/search?q=%EA%B5%AD%EC%A0%9C%EC%8B%9C%EC%9E%A5&stick=H4sIAAAAAAAAAONgFmJQ4tbP1TcwNEopSTYp1lLMTrbSz8lPTizJzM-DM6wSS0qKEpNBzGIAyphzAjQAAAA#fpstate=trskp&trifp=kpq%253D%2525EA%2525B5%2525AD%2525EC%2525A0%25259C%2525EC%25258B%25259C%2525EC%25259E%2525A5%2526skpm%253D/m/012dtc4s%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRxBphzIKONauKKPIjOX_4FNhLGqyBj4WoVNYtdAHIlKhws8_Sz",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "38분"
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 13093,
+      "description": "길거리 음식, 가정용품, 기념품 등을 판매하는 매장이 넓게 펼쳐진 활기 넘치는 시장입니다.",
+      "gps_coordinates": {
+        "latitude": 35.1013575,
+        "longitude": 129.0281978
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "BIFF광장",
+      "link": "https://www.google.com/search?q=BIFF%EA%B4%91%EC%9E%A5&stick=H4sIAAAAAAAAAONgFmJQ4tVP1zc0TDZNys4pyi3QUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgCfDMLjNgAAAA#fpstate=trskp&trifp=kpq%253DBIFF%2525EA%2525B4%252591%2525EC%25259E%2525A5%2526skpm%253D/g/11c5bklrmp%2526t%253Dd",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLeQHCR-vrgHQxqJCYMP6YVCvJNzsHK5QQ95S1AVGUWmQHa9btTozSaj83nZ2T_X8h8rLelttVdO_8HEXr9K78VHta8IoSCQwaRq-osMc_wAaLYMEENG620aavMR38Azx_h3lCM=w160-h120-k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "31분"
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 20301,
+      "description": "개봉관이 모여 있는 번화한 지역으로 길거리 음식을 즐기며 한국 유명 배우의 핸드프린트를 볼 수 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.098243,
+        "longitude": 129.029212
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "스파랜드 신세계백화점 센텀시티점",
+      "link": "https://www.google.com/search?q=%EC%8A%A4%ED%8C%8C%EB%9E%9C%EB%93%9C+%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90+%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0%EC%A0%90&stick=H4sIAAAAAAAAAONgFmJQ4tZP1zcsycpOzivL01LMTrbSz8lPTizJzM-DM6wSS0qKEpNBzGIAcgPNUzQAAAA#fpstate=trskp&trifp=kpq%253D%2525EC%25258A%2525A4%2525ED%25258C%25258C%2525EB%25259E%25259C%2525EB%252593%25259C%252B%2525EC%25258B%2525A0%2525EC%252584%2525B8%2525EA%2525B3%252584%2525EB%2525B0%2525B1%2525ED%252599%252594%2525EC%2525A0%252590%252B%2525EC%252584%2525BC%2525ED%252585%252580%2525EC%25258B%25259C%2525ED%25258B%2525B0%2525EC%2525A0%252590%2526skpm%253D/g/1tjkcnvn%2526t%253Dd",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfCHdbXJ2ByJv2_szLbxyAMtc_Ex6l69wYhEy9nXn4GYaCb6K2XOSw3GHCjjxoE980rHKPQxbfzSiXQJsij2mvmQ0C6pb8Gdar_JUwCt0eU23zsCArs8V_Mjb9F6BMlEe4nARnz=w160-h120-k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "40분"
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 5247,
+      "gps_coordinates": {
+        "latitude": 35.168233799999996,
+        "longitude": 129.1295279
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "용두산공원",
+      "link": "https://www.google.com/search?q=%EC%9A%A9%EB%91%90%EC%82%B0%EA%B3%B5%EC%9B%90&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TdITzepiC_WUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgC4Oz4EMwAAAA#fpstate=trskp&trifp=kpq%253D%2525EC%25259A%2525A9%2525EB%252591%252590%2525EC%252582%2525B0%2525EA%2525B3%2525B5%2525EC%25259B%252590%2526skpm%253D/m/0gg4x_s%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcToPa10R7OLDJenjSJCINixCUFX4uNK5RJoP1tOcjOZ_VzklMRh",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "29분"
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 6665,
+      "description": "129m 높이의 전망대, 동상, 석조 기념물로 유명한 산림 공원입니다.",
+      "gps_coordinates": {
+        "latitude": 35.1006536,
+        "longitude": 129.0326226
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "오륙도 스카이워크",
+      "link": "https://www.google.com/search?q=%EC%98%A4%EB%A5%99%EB%8F%84+%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC&stick=H4sIAAAAAAAAAONgFmJQ4tVP1zc0TIo3SjeptLDUUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgDmnV0JNgAAAA#fpstate=trskp&trifp=kpq%253D%2525EC%252598%2525A4%2525EB%2525A5%252599%2525EB%25258F%252584%252B%2525EC%25258A%2525A4%2525EC%2525B9%2525B4%2525EC%25259D%2525B4%2525EC%25259B%25258C%2525ED%252581%2525AC%2526skpm%253D/g/11b_2g4y89%2526t%253Dd",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfbJgm1kTlKqoGmlSmp37Gn7wBaHdnSqT72VAhhNkFwVUGCcIJdOSEglwUrv1CaT5vYdBWECPbVRpMZo5S0v0pKYf53Qkf41xqE9gGV4aqQSf1lmeyTmFHjcNfvzhDI4xjlbRvlC_-lKpE=w160-h120-k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "52분"
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 11278,
+      "description": "무료로 이용할 수 있는 캔틸레버식 다리로, 유리 바닥에서 남해와 오륙도의 풍경을 감상할 수 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.1006767,
+        "longitude": 129.12440089999998
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "유엔기념공원",
+      "link": "https://www.google.com/search?q=%EC%9C%A0%EC%97%94%EA%B8%B0%EB%85%90%EA%B3%B5%EC%9B%90&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TeozCs3S0_SUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgDthhk_MwAAAA#fpstate=trskp&trifp=kpq%253D%2525EC%25259C%2525A0%2525EC%252597%252594%2525EA%2525B8%2525B0%2525EB%252585%252590%2525EA%2525B3%2525B5%2525EC%25259B%252590%2526skpm%253D/m/0ynw6gb%2526t%253Dd",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdwREn9-t72GB8a1q9KaZAiRwv0JkUermv97m3hcaACxp8GJMZIeJ9xnzO8pvQTbKyr9fXP0XSaO4rrNAzT9ypwmE-Gzw7j09vCluFKWm0B5YwGdboZRW-Pvm16CRQOmyitTT8J9CSPDNk=w160-h120-k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "35분"
+        }
+      ],
+      "rating": 4.8,
+      "reviews": 326,
+      "description": "한국 전쟁 중 사망한 군인들을 위한 국제 연합 묘지로 여러 국가의 국기와 이름이 새겨진 벽이 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.127812,
+        "longitude": 129.09571259999998
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "태종대유원지",
+      "link": "https://www.google.com/search?q=%ED%83%9C%EC%A2%85%EB%8C%80%EC%9C%A0%EC%9B%90%EC%A7%80&stick=H4sIAAAAAAAAAONgFmJQ4tLP1TcwMS7ISjLWUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgDGB9CxMwAAAA#fpstate=trskp&trifp=kpq%253D%2525ED%252583%25259C%2525EC%2525A2%252585%2525EB%25258C%252580%2525EC%25259C%2525A0%2525EC%25259B%252590%2525EC%2525A7%252580%2526skpm%253D/m/043pjb3%2526t%253Dd",
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSl-L7NXbnGcG0DDYV60s-2kJ7vI8MW6eZ_yr8LIw0qPPnZU9Q7",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "1시간 27분"
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 4796,
+      "description": "절벽 위의 공원으로 바다를 조망할 수 있는 전망대, 열차, 등대 등이 있습니다.",
+      "gps_coordinates": {
+        "latitude": 35.05307,
+        "longitude": 129.0872
+      }
+    },
+    {
+      "category": "관심 지점",
+      "name": "부평깡통시장",
+      "link": "https://www.google.com/search?q=%EB%B6%80%ED%8F%89%EA%B9%A1%ED%86%B5%EC%8B%9C%EC%9E%A5&stick=H4sIAAAAAAAAAONgFmJQ4tVP1zc0TKnIMcyqys7RUsxOttLPyU9OLMnMz4MzrBJLSooSk0HMYgAcoBtoNgAAAA#fpstate=trskp&trifp=kpq%253D%2525EB%2525B6%252580%2525ED%25258F%252589%2525EA%2525B9%2525A1%2525ED%252586%2525B5%2525EC%25258B%25259C%2525EC%25259E%2525A5%2526skpm%253D/g/11dxl1jzkl%2526t%253Dd",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcxN9yKaXCX8AHvpEozwROfDJvfr0cULM3f4T2Th9pFURgMYSoKrMyzkhVG9Ye94vrgQAJH65ufKE10n7mHMNh4XCIxPkZPO0BlJcjc8yxSIZAA1WyRPCM0jYTIGdwMqwlZdo9z=w186-h120-k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "37분"
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 19751,
+      "description": "농산물, 현지 음식, 의류, 길거리 음식 판매점이 있는 활기찬 분위기의 아케이드형 야시장입니다.",
+      "gps_coordinates": {
+        "latitude": 35.101853999999996,
+        "longitude": 129.0258719
+      }
+    },
+    {
+      "category": "공항",
+      "name": "김해국제공항",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "32분"
+        }
+      ],
+      "gps_coordinates": {
+        "latitude": 35.1805556,
+        "longitude": 128.938056
+      }
+    },
+    {
+      "category": "공항",
+      "name": "대구국제공항",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "1시간 47분"
+        }
+      ],
+      "gps_coordinates": {
+        "latitude": 35.8938889,
+        "longitude": 128.658889
+      }
+    },
+    {
+      "category": "공항",
+      "name": "울산공항",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "2시간 9분"
+        }
+      ],
+      "gps_coordinates": {
+        "latitude": 35.5933333,
+        "longitude": 129.35222199999998
+      }
+    },
+    {
+      "category": "일본 음식점",
+      "name": "야스마루 쇼쿠도",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdqSqYb-ZA49w9HambeL4x455sdc0QWuDm-U7d4aK4U8JQi7LTJudX0gF_wg2PErbD2YPEU08bmDwDrlj7zMEN1LrK8y0rJ1jdc-SubB1Bu3ntsIoBzX4EOM9R5PmW-zhpTo9uF4Q=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "14분"
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 143,
+      "gps_coordinates": {
+        "latitude": 35.1593563,
+        "longitude": 129.06201
+      }
+    },
+    {
+      "category": "간이음식점",
+      "name": "팔미분식",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLfhD8CQbBl-M-X7RW-bIrpKLUaNdDG_wPuK4sR0FGv0SYXDmwbeD6PhbG4wF_a_ued6wJa3w0j5XHxkbEsJjXfAJ5f8nihMkxUoGhkwHws7s2Rj-W5dlBgv3rA19JRVLSJS6bBihA=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "13분"
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 574,
+      "gps_coordinates": {
+        "latitude": 35.154362,
+        "longitude": 129.0559807
+      }
+    },
+    {
+      "category": "돼지국밥 전문점",
+      "name": "송정3대국밥",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdwlzaTtjvSIaXiI0dJnoXSGOeeJK53rsBww9JAtUYsxMfMg-70O_clPRRA9bBnrGwCS-RUkMZx1xdvPDyQgOAkTY74Cb1Wm6DuNb9SjWFAaAAU4TeOkGOmJcefxv8LWCMjwFFSpA=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "12분"
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 4536,
+      "gps_coordinates": {
+        "latitude": 35.1556037,
+        "longitude": 129.0585412
+      }
+    },
+    {
+      "category": "돼지국밥 전문점",
+      "name": "포항돼지국밥",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLeweWEObpy5g3Pf5iWWuFv7sCVRI0NMhHd-14xv0JKjgOIpBYF3QmmuSJj7PntwptGNfNreyWpOEsuaCsV8sAGPoWz8szK3L08LiMVh4-bDKTHxA8cEKN1URCnNXzKeIle497IXhg=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "12분"
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 2154,
+      "gps_coordinates": {
+        "latitude": 35.1557935,
+        "longitude": 129.0585494
+      }
+    },
+    {
+      "category": "한식당",
+      "name": "이낙에산다 서면직영점",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdeHxBWMUw9LUpZagYLxuSVLJNxbpHJyfZrhsK5KS5j5Fn0Yh1Lp9OTVyGBE362KD20Q4LtrFVfPk4qH5tqvqCRsyeAFHmIsMSC_WX1dX-kcjdHiAMP1t5mpEuPDLJAnt66O_6RmHuZCRpG=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "12분"
+        }
+      ],
+      "rating": 4.9,
+      "reviews": 419,
+      "gps_coordinates": {
+        "latitude": 35.1565654,
+        "longitude": 129.0572861
+      }
+    },
+    {
+      "category": "중국 음식점",
+      "name": "보배반점 서면점",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdLnxZzbuPchDD6hLdslkMbtlZ9oHakkpMZuJGRYDbO1SGIPTRgBSC-rtkV_q4S1iIfKafjUgsiasHoilP9z-go9-5nN-b7meLA6cvzSfxgY79f0DvNrkS3TuJJ1w_Rh-zCq3v0Oz6wsJ4g=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "12분"
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 327,
+      "gps_coordinates": {
+        "latitude": 35.1557306,
+        "longitude": 129.0569241
+      }
+    },
+    {
+      "category": "한국식 소고기 전문 음식점",
+      "name": "소제이 부산본점",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdDPBkxmcQyEAwf2xgg8iQgj27GcMO4HFr6UxyE4k4fhzw71mmG4UVp7iOvIPMwaFnsJCUGSV1lsNXidabfw6D--1lJw0Eev7JrGv9U2SqHPcZu_-ealQ5XwezDWP_qLt7XAnGsWMa245A=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "15분"
+        }
+      ],
+      "rating": 4.9,
+      "reviews": 242,
+      "gps_coordinates": {
+        "latitude": 35.1554573,
+        "longitude": 129.0552956
+      }
+    },
+    {
+      "category": "음식점",
+      "name": "홍대개미 서면롯데점",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdGgW8YBbpMK2f52vjKG1xVyDcxgj1hbzyfUKD18GYbY9g0fEVaU-AhCmLS4YgcumhhbdqihMJlHMQIAPJly0jBzwWRJOlT2_L8aaky0uygWCNnorGvaG-UZbXkrFAVJk37MUf-=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "13분"
+        }
+      ],
+      "rating": 4,
+      "reviews": 16,
+      "gps_coordinates": {
+        "latitude": 35.1562008,
+        "longitude": 129.0563475
+      }
+    },
+    {
+      "category": "음식점",
+      "name": "태태태",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLdY31nTq7Wp6ILhVHyiL32hX238cnGgQVMExnXtz9Azeq2HZH9Hw0vAeUF6dvCsHHkc1FyJSZWojs87m_tWNvCs9t3mTYFHrghxUiFES5bbWAF0i0XeTAYM0CPLZTE1odCYtBNw=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "15분"
+        }
+      ],
+      "rating": 4.8,
+      "reviews": 821,
+      "gps_coordinates": {
+        "latitude": 35.157044,
+        "longitude": 129.05991219999999
+      }
+    },
+    {
+      "category": "한식 고기구이 레스토랑",
+      "name": "어게인 삼촌집 본점",
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLd_7JUnEH3YKF_x-6zNzANYM5wmrKpIIFKg2Fc7txQ4UNXVZO_j1PEcATJOBDLRkKsQaDwL3CWQY1Uf14ie1OMgNInrjKtKT_iSDGojlJrLCOB9kMj_yp2fdiby3azeEGQlgt8=k-no",
+      "transportations": [
+        {
+          "type": "Public transport",
+          "duration": "11분"
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 5,
+      "gps_coordinates": {
+        "latitude": 35.153188,
+        "longitude": 129.0583039
+      }
+    }
+  ],
+  "hotel_class": "3성급 호텔",
+  "extracted_hotel_class": 3,
+  "images": [
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLevmfYyyHWQr8FxBSn5F6RJmTi2f7QltIwgbtkXcz-xNtzF0AlsWBEc9ov74AkXh-3O7p951jB9FWTmvrfkhEoJzs1dJS7gCVfoqmVaH_NhZd-JHw15P0CoiTUgwBlzJIEaxbSPp7T5RdA=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://lh3.googleusercontent.com/grass-cs/AABkmLevmfYyyHWQr8FxBSn5F6RJmTi2f7QltIwgbtkXcz-xNtzF0AlsWBEc9ov74AkXh-3O7p951jB9FWTmvrfkhEoJzs1dJS7gCVfoqmVaH_NhZd-JHw15P0CoiTUgwBlzJIEaxbSPp7T5RdA=s10000"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW0rPZGDhRF1aTy1UGFZGsTSrTZqsMmZfivAswwhN_-qcxwbwVjl76Sq8MNX1zVsRjFyqEcfmZPTboW3j_H6mQ0U54BilrDl5DXJayiTfsO5aJmXDSHJ2QCuZyQ3bK_1jVkBiaYnVngpjtf_QzWEFxJD3d1JumiJVv29hPB-i7Ma4tk2IJozwi37=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://cdn.worldota.net/t/1024x768/content/fc/27/fc2773c38107d956b038b0b4cdfa4f821fe5b29d.jpeg"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW3D6EDV22QBOeLQAuD1xvftMQ-tEDbeD0fNrUq2QxbWkZyOJig70Xgb5n6hfDguVL4A2qozlDCw7_RrSN9xUkfHM9L5SZAamvbz8Ufthj-OIONfZE3TlhkaklbofQeL9cKomr6wk9W1Y0JpG4y8MuuDDSKSSTLemdhnLHC0YjcBE6H3T8EgWUHomQ=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://images.trvl-media.com/lodging/85000000/84600000/84598900/84598835/c7eaec33.jpg?impolicy=ccrop&w=1000&h=666&q=medium"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW3gxE1ZueQ7kQF7lpAD41x_itjnaEOK2e2ybGGwbYtmoe-y5cdikVcLhI_sPO5ALMboQFidf20ToskxahTns-uZrZafw1pd6X843OnI4Hl5W9GD8T8cKAuhPtzETxNmDYD_It6KFwguh2OqIn-4-Mz5mDozdsaWBTCWOj9xG1COfgl3CRaJUWn8=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://images.trvl-media.com/lodging/85000000/84600000/84598900/84598835/a94dd870.jpg?impolicy=ccrop&w=1000&h=666&q=medium"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW1xpw1ZduOO61P09ShvR02Dv8RrMYlYFgh_2di454qvIySk2UYJeBKEtyfq__ag_M6gkm2bJcze9ubDj0M_Wx1Eu3aUys_DTy8DdkZxD5D8h0PwB3-mimTi9EgeWbiK68lYvkz1PH1KdUoGkhX0CmHYS0zeDQIhymURUZ3O8Ig0l4Poi_WaewAd8g=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://images.trvl-media.com/lodging/85000000/84600000/84598900/84598835/262c0f13.jpg?impolicy=ccrop&w=1000&h=666&q=medium"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW3MC6CxnWzc8j8kNlqnx7Mw0DqkT2T2HSqarUWERq8e8u3_RmAZ951QxzqR9rw5vqFpNoTr8VbeInRaGi4dq6YMPVJo7wgWfD1KYTN-XGRNtKfSrsFQvOvfwBw5OojiAg1pilzfE1S9SyppSBNePFDgfp90QE5CR-TqqI6GPa4FkWoj_1pjNd4=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://images.trvl-media.com/lodging/85000000/84600000/84598900/84598835/587df700.jpg?impolicy=ccrop&w=1000&h=666&q=medium"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW3DaLWPII8sDlzARhRDAOXKiVEH7Y0yTjU9cttW8M2y09WVUNHAi6W1O9qezzaVkqxZ8QCFqcYK74UsPEOMUBNUN6ldLm2_l0FkOFX9kaVIgfXy1xQb60HlFKsQRRDVy1tN1m9KKTvwbfhLT1rFTxyTPPHMaa1WrpAB638i83vzE3snE-iI05g=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://pix8.agoda.net/hotelImages/59158621/0/07a3f660269f7f4d4beaf471ccadd92f.jpeg?ce=3"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW36XQpdr2j7UQXhG0ViLAUrsIuTtTFEH8JONtehEote1ZlSJqt5JymJ-F0z8EqfS8ygwaaQ-l-FGPEEcFFJwQJU1mJ8KbTvySa82qeb7tpk5SvNOC4Z1iHxgqNnSE9XsHnmYnrEWxPFyGFgBt7rVK-_kiEN2bY56DUtCEsSGLfzOQF6WGi-f-0_ug=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://cdn.worldota.net/t/1024x768/content/52/51/5251845328e014e3dac82a66fa2d6dd6b79368ba.jpeg"
+    },
+    {
+      "thumbnail": "https://lh3.googleusercontent.com/grass-proxy/AIM7gW1SnKj4ynh03fGlBeVc6ROnpix1VEZ4WJ2Q_dPbr22wuA2Lyy3ceMCSlBPZrQKNZ_nXAlcLE78s0H6LloEaU9dta_BlkjJHaBM5akExk5INURnGu9gX6ieQYBbOdg5fB02NH4J7R-sOoJA43ViHWNBlTBY6-QpQuWoCcRpkJ0i71J9lIlZ_U9zf=s287-w287-h192-n-k-no-v1",
+      "original_image": "https://pix8.agoda.net/hotelImages/59158621/0/065c158f1c287d76ab70caec0c501aa1.jpg?ce=0"
+    }
+  ],
+  "overall_rating": 3.3,
+  "reviews": 67,
+  "ratings": [
+    {
+      "stars": 5,
+      "count": 21
+    },
+    {
+      "stars": 4,
+      "count": 12
+    },
+    {
+      "stars": 3,
+      "count": 12
+    },
+    {
+      "stars": 2,
+      "count": 8
+    },
+    {
+      "stars": 1,
+      "count": 14
+    }
+  ],
+  "location_rating": 4.5,
+  "amenities": [
+    "Wi-Fi",
+    "Breakfast",
+    "Smoke-free property",
+    "Front desk",
+    "Air conditioning"
+  ],
+  "excluded_amenities": [
+    "Pool",
+    "Hot tub",
+    "Fitness center",
+    "Spa"
+  ],
+  "amenities_detailed": {
+    "groups": [
+      {
+        "title": "Internet",
+        "list": [
+          {
+            "title": "Wi-Fi",
+            "label": "free",
+            "available": true
+          }
+        ]
+      },
+      {
+        "title": "Food & drink",
+        "list": [
+          {
+            "title": "Breakfast",
+            "available": true
+          }
+        ]
+      },
+      {
+        "title": "Policies & payments",
+        "list": [
+          {
+            "title": "Smoke-free property",
+            "available": true
+          }
+        ]
+      },
+      {
+        "title": "Services",
+        "list": [
+          {
+            "title": "Front desk",
+            "label": "24 hour",
+            "available": true
+          }
+        ]
+      },
+      {
+        "title": "Pools",
+        "list": [
+          {
+            "title": "Pool",
+            "available": false
+          },
+          {
+            "title": "Hot tub",
+            "available": false
+          }
+        ]
+      },
+      {
+        "title": "Wellness",
+        "list": [
+          {
+            "title": "Fitness center",
+            "available": false
+          },
+          {
+            "title": "Spa",
+            "available": false
+          }
+        ]
+      },
+      {
+        "title": "Rooms",
+        "list": [
+          {
+            "title": "Air conditioning",
+            "available": true
+          }
+        ]
+      }
+    ],
+    "popular": [
+      {
+        "title": "Wi-Fi",
+        "label": "free",
+        "available": true
+      },
+      {
+        "title": "Air conditioning",
+        "available": true
+      },
+      {
+        "title": "Breakfast",
+        "available": true
+      }
+    ]
+  },
+  "serpapi_google_hotels_reviews_link": "https://serpapi.com/search.json?engine=google_hotels_reviews&hl=en&property_token=ChkIz4L9_Lap1eJ3Gg0vZy8xMXkyMnM1dzMxEAE",
+  "serpapi_google_hotels_photos_link": "https://serpapi.com/search.json?engine=google_hotels_photos&property_token=ChkIz4L9_Lap1eJ3Gg0vZy8xMXkyMnM1dzMxEAE"
+}
