@@ -270,67 +270,95 @@ def status(x_aight_apify_token: str | None = Header(default=None)):
     token = resolve_token(x_aight_apify_token)
     return {'credit': credit(token), 'platforms': {n: state.get(n, {}) for n in NAMES}, 'keys': list(rs.records())}
 
+def serp_key(header_token):
+    return (header_token or '').strip() or (os.getenv('SERPAPI_API_KEY') or os.getenv('SERPAPI_KEY') or '').strip() or (FALLBACK_TOKEN or '').strip()
+
+def serp_request(**params):
+    req = Request('https://serpapi.com/search.json?' + urlencode(params))
+    try:
+        with urlopen(req, timeout=45) as resp:
+            return json.load(resp)
+    except HTTPError as e:
+        fail('SerpApi 응답 오류 (HTTP ' + str(e.code) + '). API 키와 잔여 횟수를 확인하세요.')
+    except (URLError, TimeoutError, ValueError):
+        fail('SerpApi 연결 오류.')
+
 @router.post('/review')
 def reviews(x_aight_apify_token: str | None = Header(default=None)):
-    token = resolve_token(x_aight_apify_token)
-    if not token and not MOCK_MODE:
-        fail('Apify 토큰을 먼저 입력하고 연결하세요.')
+    key = serp_key(x_aight_apify_token)
+    if not key:
+        fail('SERPAPI_API_KEY를 입력하거나 환경변수에 설정하세요.')
     if not LOCK.acquire(False):
         fail('다른 수집 진행 중입니다.')
     try:
-        budget(token, True)
         state = read_state()
         items = rs.records()
         notices = []
         succeeded = 0
-        for name in NAMES:
-            actor, limit, cap, slug = CONFIG[name]
+        for name in ('Google Maps', 'Tripadvisor'):
             old = state.get(name, {})
             ids, latest = history(name, items)
             baseline = day(old.get('watermark')) if old.get('watermark') and ids else latest
             cutoff = baseline - timedelta(days=1) if baseline else None
             try:
-                data, capped = run(actor, review_input(name, limit), cap, token, limit=limit, cutoff=cutoff)
-                converted = [normalize(name, x) for x in data if isinstance(x, dict)]
-                converted = [x for x in converted if x]
-                if data and not converted:
-                    fail('리뷰 ID, 날짜, 평점 또는 호텔 확인 실패.')
-                valid = [x for x in converted if x and (cutoff is None or day(x['작성일']) >= cutoff)]
+                converted = []
+                if name == 'Google Maps':
+                    place_res = serp_request(engine='google_maps', q='Arban Hotel Busan', hl='en', gl='kr', api_key=key)
+                    place_id = (place_res.get('place_results') or {}).get('data_id')
+                    if not place_id and place_res.get('local_results'):
+                        place_id = place_res['local_results'][0].get('data_id')
+                    if not place_id:
+                        fail('Google Maps 호텔 ID를 찾지 못했습니다.')
+                    rev_res = serp_request(engine='google_maps_reviews', data_id=place_id, sort_by='newestFirst', hl='en', api_key=key)
+                    for x in (rev_res.get('reviews') or []):
+                        ident = clean_id(x.get('review_id'))
+                        dt = day(x.get('iso_date') or x.get('iso_date_of_last_edit'))
+                        rating = float(x.get('rating') or 0)
+                        txt = x.get('snippet') or (x.get('extracted_snippet') or {}).get('original') or ''
+                        if ident and dt and 1 <= rating <= 5:
+                            converted.append({'리뷰 ID': ident, '작성일': dt.isoformat(), '평점': rating, '리뷰 원문': str(txt), '리뷰 번역문': '', '출처': name})
+                else:
+                    ta_res = serp_request(engine='tripadvisor', q='Arban Hotel Busan', api_key=key)
+                    loc = next((x for x in (ta_res.get('places') or []) if 'arban' in str(x.get('title', '')).lower()), None)
+                    if not loc:
+                        fail('Tripadvisor 호텔을 찾지 못했습니다.')
+                    for x in (loc.get('reviews') or []):
+                        ident = clean_id(x.get('id') or x.get('review_id'))
+                        dt = day(x.get('published_date') or x.get('date'))
+                        rating = float(x.get('rating') or 0)
+                        txt = x.get('text') or x.get('snippet') or ''
+                        if ident and dt and 1 <= rating <= 5:
+                            converted.append({'리뷰 ID': ident, '작성일': dt.isoformat(), '평점': rating, '리뷰 원문': str(txt), '리뷰 번역문': '', '출처': name})
+
+                valid = [x for x in converted if cutoff is None or day(x['작성일']) >= cutoff]
                 fresh = []
                 for row in valid:
-                    ident = row['리뷰 ID']
-                    if ident not in ids:
-                        ids.add(ident)
+                    if row['리뷰 ID'] not in ids:
+                        ids.add(row['리뷰 ID'])
                         fresh.append(row)
                 if fresh:
                     save_reviews(name, fresh)
-                limited = capped or len(data) >= limit
-                dates = [day(x['작성일']) for x in valid]
+                dates = [day(x['작성일']) for x in valid if day(x['작성일'])]
                 watermark = max(([baseline] if baseline else []) + dates, default=None)
-                if limited and baseline:
-                    watermark = baseline
-                status_text = '일부 수집 (한도)' if limited else '완료'
                 state[name] = {
                     'lastCollectedAt': timestamp(),
                     'newCount': len(fresh),
-                    'status': status_text,
+                    'status': '완료' if converted else '결과 없음',
                     'watermark': watermark.isoformat() if watermark else None,
                 }
-                if limited:
-                    notices.append(name + ' 수집 한도 도달')
                 atomic(STATE, json.dumps(state, ensure_ascii=False).encode())
                 succeeded += 1
             except HTTPException as e:
                 state[name] = {**old, 'newCount': 0, 'status': '오류: ' + str(e.detail)}
                 notices.append(name + ': ' + str(e.detail))
-        keys = list(rs.records())
-        prefix = '[MOCK] ' if MOCK_MODE else ''
+        state['Trip.com'] = {**state.get('Trip.com', {}), 'newCount': 0, 'status': 'SerpApi 미지원'}
+        atomic(STATE, json.dumps(state, ensure_ascii=False).encode())
         return {
             'ok': True,
             'platforms': state,
-            'keys': keys,
-            'credit': credit(token),
-            'message': prefix + ('수집 완료' if succeeded == 3 and not notices else ' / '.join(notices) or '일부 수집 완료'),
+            'keys': list(rs.records()),
+            'credit': None,
+            'message': '수집 완료 (SerpApi)' if succeeded and not notices else ' / '.join(notices) or '일부 수집 완료',
         }
     finally:
         LOCK.release()
@@ -378,39 +406,103 @@ def parse_rates(data, start, end):
 
 @router.post('/rm')
 def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None)):
-    token = resolve_token(x_aight_apify_token)
-    if not token and not MOCK_MODE:
-        fail('Apify 토큰을 먼저 입력하고 연결하세요.')
     if q.start < datetime.now(KST).date() or not 1 <= (q.end - q.start).days <= 90:
         fail('체크인/체크아웃 날짜를 확인하세요. 최대 90박입니다.')
+    key = serp_key(x_aight_apify_token)
+    if not key:
+        fail('SERPAPI_API_KEY를 입력하거나 환경변수에 설정하세요.')
     if not LOCK.acquire(False):
         fail('다른 수집 진행 중입니다.')
+    hotels = {
+        '아르반호텔': ('Arban Hotel Busan', r'arban|아르반'),
+        '덴바스타호텔': ('Denbasta Central Hotel Seomyeon', r'denbasta|덴바스타'),
+        '라이온호텔': ('Lion Hotel Seomyeon Busan', r'lion|라이온'),
+        '레니스호텔': ('Lenith Hotel Seomyeon Busan', r'lenith|레니스'),
+        '하운드호텔': ('Hound Hotel Seomyeon Busan', r'hound|하운드'),
+        '부산비즈니스호텔': ('Busan Business Hotel Seomyeon', r'business|비즈니스'),
+    }
+    def pick_price(obj):
+        rate = obj.get('rate_per_night') or {}
+        for k in ('extracted_after_taxes_fees', 'extracted_before_taxes_fees', 'extracted_display_price', 'extracted_lowest'):
+            v = rate.get(k)
+            if v is not None:
+                try:
+                    f = float(v)
+                    if math.isfinite(f) and f > 0:
+                        return round(f)
+                except (TypeError, ValueError):
+                    pass
+        return None
     try:
-        urls = ['https://www.booking.com/hotel/kr/' + slug + '.html' for slug in HOTEL_SLUGS.values()]
-        data, capped = run(
-            'sleepmodesystems~booking-rooms-scraper',
-            {'properties': urls, 'checkIn': str(q.start), 'checkOut': str(q.end),
-             'days': 1, 'adults': 2, 'rooms': 1, 'currency': 'KRW', 'visitorCountry': 'KR'},
-            .35, token, limit=200
-        )
-        rows = parse_rates(data, q.start, q.end)
-        best = {}
-        for r in rows:
-            h = r['호텔명']
-            if h not in best or r['1박요금'] < best[h]['1박요금']:
-                best[h] = r
-        rows = list(best.values())
-        found = {x['호텔명'] for x in rows}
-        missing = [n for n in HOTEL_SLUGS if n not in found]
+        rows, missing = [], []
+        nights = (q.end - q.start).days
+        for name, (query, pattern) in hotels.items():
+            try:
+                j = serp_request(
+                    engine='google_hotels', q=query, api_key=key,
+                    check_in_date=str(q.start), check_out_date=str(q.end),
+                    adults=2, currency='KRW', gl='kr', hl='ko'
+                )
+                if j.get('error'):
+                    missing.append(name)
+                    continue
+                candidates = [j] if j.get('name') else (j.get('properties') or [])
+                h = next((x for x in candidates if re.search(pattern, str(x.get('name', '')), re.I)), None)
+                if not h:
+                    missing.append(name)
+                    continue
+                if h.get('property_token') and not (h.get('prices') or h.get('featured_prices')):
+                    h = serp_request(
+                        engine='google_hotels', property_token=h['property_token'], api_key=key,
+                        check_in_date=str(q.start), check_out_date=str(q.end),
+                        adults=2, currency='KRW', gl='kr', hl='ko'
+                    )
+                offers = []
+                for o in (h.get('prices') or []) + (h.get('featured_prices') or []):
+                    src = str(o.get('source') or 'Google Hotels').strip()
+                    p_val = pick_price(o)
+                    if p_val is not None:
+                        offers.append((p_val, src, '객실명 미제공'))
+                    for room in (o.get('rooms') or []):
+                        rn = str(room.get('name') or '객실명 미제공').strip()
+                        r_val = pick_price(room)
+                        if r_val is not None:
+                            offers.append((r_val, src, rn))
+                        for rate in (room.get('rates') or []):
+                            rf_val = pick_price(rate)
+                            if rf_val is not None:
+                                offers.append((rf_val, src, rn))
+                if not offers:
+                    p_val = pick_price(h)
+                    if p_val is not None:
+                        offers.append((p_val, 'Google Hotels', '객실명 미제공'))
+                if not offers:
+                    missing.append(name)
+                    continue
+                best_price, best_src, best_room = min(offers, key=lambda x: x[0])
+                rows.append({
+                    '호텔명': name,
+                    '객실명': best_room,
+                    '1박요금': best_price,
+                    '체크인': str(q.start),
+                    '체크아웃': str(q.end),
+                    '인원': 2,
+                    '출처': best_src,
+                    '예약플랫폼': best_src,
+                    '데이터구분': '전 사이트 최저가',
+                    '총요금': best_price * nights,
+                    '통화': 'KRW',
+                    '조회일시': timestamp(),
+                })
+            except Exception:
+                missing.append(name)
         if rows:
-            filename = 'RM_' + str(q.start) + '_' + str(q.end) + '_apify.csv'
+            filename = 'RM_' + str(q.start) + '_' + str(q.end) + '_serpapi.csv'
             atomic(RM_ROOT / filename, csv_bytes(rows, RM_COLUMNS))
-        status_label = '수집 실패' if not found else '조회 완료'
-        message = f'{status_label}: {len(found)}/6개 호텔'
+        status_label = '수집 실패' if not rows else '조회 완료'
+        message = f'{status_label}: {len(rows)}/6개 호텔 (SerpApi 전 사이트 최저가)'
         if missing:
             message += ' / 누락: ' + ', '.join(missing)
-        if capped:
-            message += ' / 수집 비용 한도 도달'
-        return {'ok': bool(found), 'rows': rows, 'credit': credit(token), 'message': message}
+        return {'ok': bool(rows), 'rows': rows, 'credit': None, 'message': message}
     finally:
         LOCK.release()
