@@ -435,7 +435,7 @@ def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None), x_aight_
     }
     def pick_price(obj):
         rate = obj.get('rate_per_night') or {}
-        for k in ('extracted_before_taxes_fees', 'extracted_lowest', 'extracted_display_price', 'extracted_after_taxes_fees'):
+        for k in ('extracted_lowest', 'extracted_after_taxes_fees', 'extracted_display_price', 'extracted_before_taxes_fees'):
             v = rate.get(k)
             if v is not None:
                 try:
@@ -491,7 +491,7 @@ def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None), x_aight_
                 if not offers:
                     missing.append(name)
                     continue
-                best_price, best_src, best_room = min(offers, key=lambda x: x[0])
+                best_price, best_src, best_room = min(offers, key=lambda x: (x[0], x[2] == '객실명 미제공'))
                 rows.append({
                     '호텔명': name,
                     '객실명': best_room,

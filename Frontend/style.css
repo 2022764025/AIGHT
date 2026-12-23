@@ -738,3 +738,63 @@ body{background:#fff}
 .aight-v8-eye.extra-choice{padding:.45rem .6rem;min-width:2.5rem;display:inline-flex;justify-content:center;align-items:center}
 .aight-v8-eye svg{width:1.15rem;height:1.15rem;flex:none}
 .aight-v7-vault-actions .aight-v8-card-connect:not(:disabled){background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* AIGHT_RESTART_V9 — approved home cards and aligned connection fields. */
+.home .home-card,
+.home .home-nav-item:not(:hover):not(:has(:focus-visible))>.home-card{
+  flex-direction:row;align-items:center;justify-content:center;
+  background:#F8FBFC;border:1px solid #E3E8EA;box-shadow:none
+}
+.home .home-card h3{color:#171717;font-weight:550;text-align:center}
+.home .home-card .badge-icon{color:#07869A}
+.home .home-card:hover,.home .home-card:focus-visible{background:#EDF6F7;border-color:#AED5D9;justify-content:center;box-shadow:none}
+.content .aight-v6-connection .aight-v9-connect-form{
+  display:grid;grid-template-columns:minmax(8rem,1fr) minmax(12rem,2.6fr) auto auto;
+  align-items:end;gap:.65rem;margin:1rem 0 0
+}
+.aight-v9-field-group{display:grid;gap:.4rem;min-width:0}
+.aight-v9-field-group label{margin:0}
+.content .aight-v9-connect-form .field,
+.content .aight-v9-connect-form .aight-v9-connection-button{
+  box-sizing:border-box;min-height:2.75rem;height:2.75rem;margin:0;width:100%;min-width:0
+}
+.content .aight-v9-connect-form .aight-v9-connection-button{width:auto;padding:0 .9rem;white-space:nowrap}
+.aight-v9-key-field{position:relative;min-width:0}
+.aight-v9-key-field .field{padding-right:2.8rem}
+.aight-v9-eye{position:absolute;right:.25rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2.2rem;height:2.2rem;background:transparent;border:0;border-radius:.3rem;color:#687476;padding:0}
+.aight-v9-eye svg{width:1.15rem;height:1.15rem}
+.aight-v9-eye:not(:disabled):hover{color:var(--teal);background:#EDF6F7}
+@media(max-width:650px){
+  .content .aight-v6-connection .aight-v9-connect-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .aight-v9-field-group{grid-column:1/-1}
+  .content .aight-v9-connect-form .aight-v9-connection-button{width:100%;padding:0 .35rem}
+}
+
+/* AIGHT_RESTART_V10 — two coarse device columns in access history only. */
+.aight-v7-history .aight-v6-history{min-width:46rem}
+.aight-v7-history .aight-v6-history th,
+.aight-v7-history .aight-v6-history td{padding:.75rem .55rem}
+.aight-v7-history .aight-v6-history th{white-space:nowrap}
+.aight-v7-history .aight-v6-history td:nth-child(1),
+.aight-v7-history .aight-v6-history td:nth-child(3),
+.aight-v7-history .aight-v6-history td:nth-child(4),
+.aight-v7-history .aight-v6-history td:nth-child(6),
+.aight-v7-history .aight-v6-history td:nth-child(7){white-space:nowrap}
+
+/* AIGHT_RESTART_V11 */
+.aight-v7-history-filter{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#aightV11Key{color:#07869A;display:inline-flex;align-items:center;justify-content:center;min-width:40px}
+
+/* AIGHT_V12_KEY_STYLE */
+.aight-v7-history-filter #aightV11Key {
+    appearance: none; -webkit-appearance: none;
+    box-sizing: border-box; align-self: stretch;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 auto; width: auto; min-width: 44px; height: auto;
+    padding: 0 12px; margin: 0;
+    background: #fff; border: 1px solid #E3E8EA; border-radius: 8px;
+    color: #07869A; box-shadow: none; cursor: pointer;
+}
+.aight-v7-history-filter #aightV11Key:hover { background: #F8FBFC; }
+.aight-v7-history-filter #aightV11Key:focus-visible { outline: 2px solid #07869A; outline-offset: 2px; }
+.aight-v7-history-filter #aightV11Key svg { width: 20px; height: 20px; flex-shrink: 0; }

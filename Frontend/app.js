@@ -92,8 +92,18 @@ function fly(items) { return `<div class="fly">${items.map(([k, t, children]) =>
 function sidebar() {
     return `<aside class="sidebar"><div class="brand">AIGHT</div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div>${aightV7Profile()}<nav class="nav" aria-label="메인 메뉴">${[menus[0],menus.find(m=>m[0]==='api-admin'),...menus.filter(m=>!['home','api-admin'].includes(m[0]))].map(([k,t])=>`<div class="nav-item" data-group="${k}"><button type="button" class="nav-button ${group()===k?'active':''}" data-go="${k==='review'?'review-collect':k}" aria-current="${group()===k?'page':'false'}">${icon(k)}<span class="nav-text">${t}</span></button></div>`).join('')}</nav></aside>`;
 }
+function aightV9HomeIcon(k){
+    const paths={
+        'api-admin':'<path d="m8 6-5 6 5 6m8-12 5 6-5 6m-2-13-4 14"/>',
+        review:'<g fill="currentColor" stroke="none"><rect x="2" y="9" width="5" height="12" rx="1.5"/><rect x="9.5" y="2" width="5" height="19" rx="1.5"/><rect x="17" y="6" width="5" height="15" rx="1.5"/></g>',
+        rm:'<path d="M3 21v-4m4 4v-7m5 7v-5m5 5V10m4 11V7M2 13l7-7 5 4 8-9"/>',
+        prompt:'<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z M8 10h6 M8 14h4"/>',
+        character:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="15" cy="8" r="2"/><path d="m3 16 5-5 10 10"/>'
+    };
+    return paths[k]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]}</svg>`:icon(k);
+}
 function home() {
-    return `<main class="home"><div class="hero"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo"><img class="aight-main-logo" src="assets/aight_logo.png" alt="AIGHT"></div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div></div><div class="workspace">WORKSPACE</div><div class="home-cards">${menus.slice(1).map(([k,t])=>`<div class="home-nav-item"><button type="button" class="home-card" data-go="${k==='review'?'review-collect':k}"><span class="badge-icon">${icon(k)}</span><h3>${t}</h3></button></div>`).join('')}</div></main>`;
+    return `<main class="home"><div class="hero"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo"><img class="aight-main-logo" src="assets/aight_logo.png" alt="AIGHT"></div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div></div><div class="workspace">WORKSPACE</div><div class="home-cards">${[menus.find(m=>m[0]==='api-admin'),...menus.filter(m=>!['home','api-admin'].includes(m[0]))].map(([k,t])=>`<div class="home-nav-item"><button type="button" class="home-card" data-go="${k==='review'?'review-collect':k}"><span class="badge-icon">${aightV9HomeIcon(k)}</span><h3>${t}</h3></button></div>`).join('')}</div></main>`;
 }
 function select(id, opts, val) { return `<select class="field" id="${id}">${val === '' ? '<option value="" disabled selected>선택하세요</option>' : ''}${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` }
 function reviewCard(title, r, bad) { return `<div class="review-card"><h3><span class="dot ${bad ? 'bad' : ''}"></span>${title}</h3>${r ? `<div class="small">${esc(r['작성일'])} / ${esc(r['출처'])} / ${esc(r['평점'])}점</div><div class="review-text">${esc(r['리뷰 원문'])}</div>${r['리뷰 번역문'] ? `<div class="review-text">번역: ${esc(r['리뷰 번역문'])}</div>` : ''}` : `<div class="small">${bad ? '부정적인' : '긍정적인'} 대표 리뷰 원문 및 번역<br>작성일 / 플랫폼 / 평점</div>`}</div>` }
@@ -106,9 +116,9 @@ function review(){
    <div class="aight-v5-lang-field"><label for="lang">언어</label>${select('lang',langs,lang)}</div>
    ${isInsight?`<button class="primary" id="v2Analyze" ${v2Busy?'disabled':''}>${v2Busy?'분석 중…':'인사이트 분석'}</button>`:''}
  </div><p class="message" id="v2Message" role="status">${esc(v2Message)}</p></section>`;
- return `<h1>${isInsight?'리뷰 분석 인사이트':'리뷰 분석'}</h1>${v4ReviewTabs()}${controls}<div id="summary">${summaryHTML()}</div>${isInsight?`<div class="section-head"><h2>인사이트 결과</h2></div><div class="aight-v18-insights" id="insights">${insightHTML()}</div>`:''}<div class="section-head"><h2>대표 리뷰</h2></div><div id="v2Representatives">${v2Representatives()}</div>`;
+ return `<h1>${isInsight?'리뷰 분석 인사이트':'리뷰 분석'}</h1>${v4ReviewTabs()}${controls}<div id="summary">${summaryHTML()}</div>${isInsight?`<div class="section-head"><h2>인사이트 결과</h2></div><div class="aight-v18-insights" id="insights">${insightHTML()}</div>`:''}${isInsight?'':`<div class="section-head"><h2>대표 리뷰</h2></div><div id="v2Representatives">${v2Representatives()}</div>`}`;
 }
-function summaryHTML(){return `<div class="two"><div class="metric"><p class="small">평균 평점</p><strong>${summary.average==null?'—':summary.average.toFixed(2)} / 5.0</strong></div><div class="metric"><p class="small">분석 리뷰 수</p><strong>${summary.count==null?'—':summary.count.toLocaleString('ko-KR')}</strong></div></div>`;}
+function summaryHTML(){const count=`<div class="metric"><p class="small">분석 리뷰 수</p><strong>${summary.count==null?'—':summary.count.toLocaleString('ko-KR')}</strong></div>`;return page==='insight'?count:`<div class="two"><div class="metric"><p class="small">평균 평점</p><strong>${summary.average==null?'—':summary.average.toFixed(2)} / 5.0</strong></div>${count}</div>`;}
 function rows() { return files.filter(f => (f.name + ' ' + f.platform).toLowerCase().includes(search.toLowerCase())).map(f => `<label class="file-row"><input type="checkbox" data-file="${esc(f.key)}" ${selected.includes(f.key) ? 'checked' : ''}><span class="file-icon">${icon('table')}</span><span class="file-name">${esc(f.name)}<br><span class="small">${esc(f.platform)} / 리뷰 ${f.count}개</span></span><span class="status">분석 완료</span></label>`).join('') || '<p class="small">분석된 파일이 없습니다.</p>' }
 function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${esc(insight.evidence[id]?.original || insight.evidence[id]?.translation)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과 없음</p>'}</section>`).join('')}</div>` }
 function insightPage(){return review();}
@@ -1279,7 +1289,8 @@ function aightV19BindRM(){
 
 // AIGHT_RESTART_V3
 
-// AIGHT_RESTART_V8
+// AIGHT_RESTART_V11
+let aightV11Password='';
 // AIGHT_RESTART_V6 — local metadata, personal vault and separate API management.
 let aightV6Token='', aightV6TokenOwner=null, aightV6TokenOwnerName='', aightV6Connecting=false;
 let aightV8Direct=null,aightV8DraftName='',aightV8IdentityEpoch=0,aightV8UserRequest=0;
@@ -1375,14 +1386,17 @@ function aightV6ApiPage(){
 }
 function aightV6ConnectionPage(){
     const busy=Boolean(aightV19Busy||aightV6Connecting||aightV6PrivateRequest);
-    return `<section class="panel white aight-v6-connection aight-v7-connect"><div class="aight-v6-card-head"><h3>SerpApi</h3><span class="aight-v7-plain-status"><i class="aight-v7-dot ${aightV6Token?'on':''}"></i>${aightV6Token?'연결됨':'미연결'}</span></div>
-    <form id="aightV6ConnectForm" autocomplete="off"><label for="aightV8Name">사용자 이름</label><input id="aightV8Name" class="field aight-v8-name" value="${esc(aightV8DraftName||aightV6Me?.name||aightV8Direct?.name||'')}" placeholder="이름 입력" autocomplete="off" maxlength="40" required ${busy?'disabled':''}><label for="aightV6Key">API 키</label>
-    <div class="aight-v6-secret-row aight-v7-connect-row"><input id="aightV6Key" type="password" class="field" placeholder="API 키 입력" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" required ${busy?'disabled':''}><button type="button" class="extra-choice aight-v8-eye" id="aightV6ToggleInput" aria-label="API 키 표시" aria-pressed="false" title="API 키 표시" ${busy?'disabled':''}>${aightV8EyeIcon(false)}</button><button type="submit" class="primary" ${busy?'disabled':''}>${aightV6Connecting?'연결 중…':'연결'}</button><button type="button" data-v6-action="disconnect" class="extra-choice" ${!aightV6Token||busy?'disabled':''}>연결 해제</button></div></form>
+    const mayDisconnect=Boolean(aightV6Token||aightV6Me||aightV8Direct);
+    return `<section class="panel white aight-v6-connection aight-v7-connect"><div class="aight-v6-card-head"><h3>SerpApi</h3></div>
+    <form id="aightV6ConnectForm" class="aight-v9-connect-form" autocomplete="off">
+    <div class="aight-v9-field-group"><label for="aightV8Name">사용자 이름</label><input id="aightV8Name" class="field" value="${esc(aightV8DraftName||aightV6Me?.name||aightV8Direct?.name||'')}" placeholder="이름 입력" autocomplete="off" maxlength="40" required ${busy?'disabled':''}></div>
+    <div class="aight-v9-field-group"><label for="aightV6Key">API 키</label><div class="aight-v9-key-field"><input id="aightV6Key" type="password" class="field" placeholder="API 키 입력" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" required ${busy?'disabled':''}><button type="button" class="aight-v9-eye" id="aightV6ToggleInput" aria-label="API 키 표시" aria-pressed="false" title="API 키 표시" ${busy?'disabled':''}>${aightV8EyeIcon(false)}</button></div></div>
+    <button type="submit" class="primary aight-v9-connection-button" ${busy?'disabled':''}>${aightV6Connecting?'연결 중…':'연결'}</button><button type="button" data-v6-action="disconnect" class="extra-choice aight-v9-connection-button" ${!mayDisconnect||busy?'disabled':''}>연결 해제</button></form>
     <div class="two aight-v6-meta aight-v7-connect-meta"><div class="metric"><p class="small">잔여 검색 횟수</p><strong>${aightV6CreditLabel()}</strong></div><div class="metric"><p class="small">연결 상태</p><strong>${aightV6Token?'연결됨':'미연결'}</strong></div></div></section>`;
 }
 function aightV6VaultPage(){
     const current=aightV6Me;
-    return `<div class="aight-v6-vault-head"><h3>사용자별 API 키</h3><div class="aight-v7-inline-actions">${current?`<span class="small">${esc(current.name)}님</span><button class="extra-choice" data-v6-action="logout" type="button">로그아웃</button>`:''}<button class="primary" data-v6-action="register" type="button">사용자 추가</button></div></div>
+    return `<div class="aight-v6-vault-head"><h3>사용자별 API 키</h3><div class="aight-v7-inline-actions"><button class="primary" data-v6-action="register" type="button">사용자 추가</button></div></div>
       <div class="aight-v7-vault-row">${aightV6Users.map(u=>{
       const own=current?.id===u.id,connected=Boolean(aightV6Token&&aightV6TokenOwner===u.id),busy=Boolean(aightV19Busy||aightV6Connecting||aightV6PrivateRequest);
       return `<article class="aight-v6-vault-card aight-v7-vault-card">
@@ -1393,13 +1407,13 @@ function aightV6VaultPage(){
 }
 function aightV6HistoryPage(){
     const search=aightV6UserSearch.toLowerCase();
-    return `<section class="panel white aight-v7-history"><div class="aight-v6-vault-head"><h3>접속 기록</h3></div><div class="aight-v7-history-filter"><input class="field" id="aightV6UserSearch" type="search" placeholder="사용자 이름 검색" value="${esc(aightV6UserSearch)}"></div>
-    <div class="aight-v6-history-scroll"><table class="aight-v6-history"><thead><tr><th>접속 일시</th><th>사용자</th><th>활동</th><th>상태</th><th>수집 건수</th></tr></thead><tbody id="aightV6HistoryBody">${aightV6HistoryRows(search)}</tbody></table></div>
+    return `<section class="panel white aight-v7-history"><div class="aight-v6-vault-head"><h3>접속 기록</h3></div><div class="aight-v7-history-filter"><button type="button" id="aightV11Key" aria-label="기록 삭제 잠금" title="기록 삭제 잠금"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3m-1 5 3-3"/></svg></button>${aightV11Password?`<button id="aightV11Selected">선택 삭제</button><button id="aightV11All">전체 삭제</button>`:``}<input class="field" id="aightV6UserSearch" type="search" placeholder="사용자 이름 검색" value="${esc(aightV6UserSearch)}"></div>
+    <div class="aight-v6-history-scroll"><table class="aight-v6-history"><thead><tr>${aightV11Password?`<th>선택</th>`:``}<th>접속 일시</th><th>사용자</th><th>운영체제</th><th>브라우저</th><th>활동</th><th>상태</th><th>수집 건수</th></tr></thead><tbody id="aightV6HistoryBody">${aightV6HistoryRows(search)}</tbody></table></div>
     ${aightV6HistoryError?`<p class="small">${esc(aightV6HistoryError)}</p>`:''}</section>`;
 }
 function aightV7Time(date){const d=new Date(date);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);}
 function aightV6HistoryRows(search=''){
-    return aightV6History.filter(r=>!search||String(r.name).toLowerCase().includes(search)).map(r=>`<tr><td>${esc(aightV7Time(r.at))}</td><td>${esc(r.name)}</td><td>${esc(r.action)}</td><td>${esc(r.outcome)}</td><td>${aightV6Num(r.count)}</td></tr>`).join('')||'<tr><td colspan="5">접속 기록 없음</td></tr>';
+    return aightV6History.filter(r=>!search||String(r.name).toLowerCase().includes(search)).map(r=>`<tr>${aightV11Password?`<td><input type="checkbox" class="aightV11Check" value="${Number(r.id)}"></td>`:``}<td>${esc(aightV7Time(r.at))}</td><td>${esc(r.name)}</td><td>${esc(r.os||'—')}</td><td>${esc(r.browser||'—')}</td><td>${esc(r.action)}</td><td>${esc(r.outcome)}</td><td>${aightV6Num(r.count)}</td></tr>`).join('')||'<tr><td colspan="8">접속 기록 없음</td></tr>';
 }
 async function aightV6LoadUsers(){
     const epoch=aightV8IdentityEpoch,request=++aightV8UserRequest;
@@ -1408,7 +1422,9 @@ async function aightV6LoadUsers(){
         if(epoch!==aightV8IdentityEpoch||request!==aightV8UserRequest)return;
         aightV6Users=Array.isArray(r.users)?r.users:[];
         if(aightV6Token&&aightV6TokenOwner!==aightV8OwnerId(r))aightV6ClearConnection();
-        aightV6Me=r.me||null;aightV8Direct=r.direct||null;aightV7UpdateProfile();
+        aightV6Me=r.me||null;aightV8Direct=r.direct||null;
+        if(aightV6Token&&aightV6TokenOwner===aightV8OwnerId(r)){aightV6TokenOwnerName=aightV6Me?.name||aightV8Direct?.name||'';aightV8DraftName=aightV6TokenOwnerName;}
+        aightV7UpdateProfile();
         if(page==='api-history'){
             try{const h=await aightV6Request('history');aightV6History=h.rows||[];aightV6HistoryError='';}
             catch(e){aightV6History=[];aightV6HistoryError=aightV6SafeMessage(e);}
@@ -1419,7 +1435,9 @@ async function aightV6LoadUsers(){
 function aightV6ClearConnection(){aightV8IdentityEpoch++;aightV6Token='';aightV6TokenOwner=null;aightV6TokenOwnerName='';aightV19Credit=null;aightV7UpdateProfile();}
 function aightV6ApplyIdentity(user){
     if(aightV6Token&&aightV6TokenOwner!==(user?.id||null))aightV6ClearConnection();
-    aightV8IdentityEpoch++;aightV6Me=user||null;aightV8DraftName=user?.name||'';aightV8Direct=null;aightV7UpdateProfile();
+    aightV8IdentityEpoch++;aightV6Me=user||null;aightV8DraftName=user?.name||'';aightV8Direct=null;
+    if(aightV6Token&&aightV6TokenOwner===user?.id)aightV6TokenOwnerName=user.name;
+    aightV7UpdateProfile();
 }
 function aightV6CloseDialog(){
     clearTimeout(aightV6RevealTimer);
@@ -1442,10 +1460,10 @@ function aightV6DialogOpen(action,id){
     aightV6Dialog=dlg;
     const isNew=action==='register', isEdit=action==='edit', isDelete=action==='delete',isConnect=action==='connect-saved';
     if(isConnect&&!user.hasKey){aightV6CloseDialog();return;}
-    const label=isConnect?'API 연결':isNew?'사용자 추가':isEdit?'API 키 수정':isDelete?'사용자 삭제':user.hasKey?'잠금 해제':'로그인';
+    const label=isConnect?'API 연결':isNew?'사용자 추가':isEdit?'사용자 수정':isDelete?'사용자 삭제':user.hasKey?'잠금 해제':'로그인';
     dlg.innerHTML=`<div class="aight-v6-card-head"><h3>${esc(label)}</h3><button type="button" class="extra-choice" data-cancel>닫기</button></div>
       <form autocomplete="off">
-      ${isNew?'<label>사용자 이름<input class="field" name="userName" maxlength="40" required autocomplete="off"></label>':`<p class="aight-v6-dialog-name">${esc(user.name)}</p>`}
+      ${isNew||isEdit?`<label>사용자 이름<input class="field" name="userName" value="${isEdit?esc(user.name):''}" maxlength="40" required autocomplete="off"></label>`:`<p class="aight-v6-dialog-name">${esc(user.name)}</p>`}
       <label>비밀번호<input class="field" type="password" name="password" autocomplete="${isNew?'new-password':'current-password'}" ${isNew?'inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="숫자 4자리"':'maxlength="128"'} required></label>
       ${isNew?'<label>비밀번호 확인<input class="field" type="password" name="confirmPassword" inputmode="numeric" pattern="[0-9]{4}" autocomplete="new-password" required maxlength="4"></label>':''}
       ${isNew||isEdit?`<label>${isNew?'저장할 API 키 (선택)':'새 API 키 (변경할 경우)'}<input class="field" type="password" name="key" maxlength="1024" autocomplete="off" spellcheck="false"></label><p class="small">입력한 키는 비밀번호로 암호화하여 보관합니다.</p>`:''}
@@ -1464,13 +1482,15 @@ function aightV6DialogOpen(action,id){
         const newPassword=String(input.get('newPassword')||'');
         if((isNew&&pw!==input.get('confirmPassword'))||((isEdit)&&newPassword!==String(input.get('confirmPassword')||''))){msg().textContent='비밀번호 확인이 일치하지 않습니다.';return;}
         if((isNew&&!/^[0-9]{4}$/.test(pw))||((isEdit)&&newPassword&&!/^[0-9]{4}$/.test(newPassword))){msg().textContent='새 비밀번호는 숫자 4자리로 입력하세요.';return;}
-        if(isEdit&&!key&&!newPassword){msg().textContent='새 API 키 또는 새 비밀번호를 입력하세요.';return;}
+        const name=String(input.get('userName')||'').trim();
+        if(isEdit&&!name){msg().textContent='사용자 이름을 입력하세요.';return;}
+        if(isEdit&&name===user.name&&!key.trim()&&!newPassword){msg().textContent='변경할 내용을 입력하세요.';return;}
         aightV6PrivateRequest=true;form.querySelector('button[type=submit]').disabled=true;
         try{
-            const data=isNew?{name:String(input.get('userName')||''),password:pw,key}:{id:user.id,password:pw,...(isEdit?{key,newPassword}:action==='unlock'?{reveal:Boolean(user.hasKey)}:{})};
+            const data=isNew?{name:String(input.get('userName')||''),password:pw,key}:{id:user.id,password:pw,...(isEdit?{name,key:key.trim(),newPassword}:action==='unlock'?{reveal:Boolean(user.hasKey)}:{})};
             const r=await aightV6Request(action,data);
             if(isConnect){try{aightV8AcceptConnection(r,r.key);}finally{r.key='';}}else aightV6ApplyIdentity(r.user);
-            if((isDelete||isEdit)&&aightV6TokenOwner===user?.id)aightV6ClearConnection();
+            if((isDelete||(isEdit&&r.credentialsChanged))&&aightV6TokenOwner===user?.id)aightV6ClearConnection();
             dlg.querySelectorAll('input').forEach(i=>i.value='');
             if(action==='unlock'&&user.hasKey){
                 dlg.innerHTML=`<div class="aight-v6-card-head"><h3>${esc(r.user.name)}님의 API 키</h3><button class="extra-choice" data-lock type="button">다시 잠금</button></div>
@@ -1510,15 +1530,16 @@ async function aightV6Connect(value,name){
 }
 async function aightV6Disconnect(){
     if(!aightV6CanChange())return;
-    aightV6ClearConnection();aightV8Direct=null;
-    try{await aightV6Request('disconnect',{});}catch{}
-    aightV6ApiMessage='';render();await aightV6LoadUsers();
-}
-async function aightV6Logout(){
-    if(!aightV6CanChange())return;
+    aightV6PrivateRequest=true;
     aightV6ClearConnection();aightV6CloseDialog();
-    try{await aightV6Request('logout',{});aightV6Me=null;aightV8Direct=null;aightV6History=[];aightV6ApiMessage='';}
-    catch(e){aightV6ApiMessage=aightV6SafeMessage(e);}
+    aightV6ApiMessage='';render();
+    try{
+        await aightV6Request('disconnect',{});
+        aightV8IdentityEpoch++;aightV6Me=null;aightV8Direct=null;aightV8DraftName='';
+        aightV6History=[];
+    }catch(e){
+        aightV6ApiMessage='API 사용은 중지했습니다. 인증 해제를 완료하려면 서버 연결을 확인하고 다시 시도하세요.';
+    }finally{aightV6PrivateRequest=false;}
     await aightV6LoadUsers();
 }
 async function aightV6RefreshCredit(){
@@ -1530,6 +1551,22 @@ async function aightV6RefreshCredit(){
     }catch{if(aightV6Token===current)aightV19Credit=null;}
 }
 function aightV6Bind(){
+    const key=aightV6Q('aightV11Key');
+    if(key)key.onclick=async()=>{
+        if(aightV11Password){aightV11Password='';render();return;}
+        const pw=await aightV11Ask();if(!pw)return;
+        try{await aightV6Request('history-delete',{mode:'verify',password:pw});if(page==='api-history'){aightV11Password=pw;render();}}catch(e){alert(e.message);}
+    };
+    for(const [id,mode] of [['aightV11Selected','selected'],['aightV11All','all']]){
+        const b=aightV6Q(id);if(b)b.onclick=async()=>{
+            const ids=Array.from(document.querySelectorAll('.aightV11Check:checked'),x=>Number(x.value));
+            if(mode==='selected'&&!ids.length){alert('삭제할 기록을 선택하세요.');return;}
+            if(!confirm(mode==='all'?'전체 접속 기록을 삭제할까요?':'선택한 기록을 삭제할까요?'))return;
+            b.disabled=true;
+            try{await aightV6Request('history-delete',{mode,ids,password:aightV11Password});const h=await aightV6Request('history');aightV6History=h.rows||[];aightV6HistoryError='';}catch(e){alert(e.message);}finally{aightV11Password='';render();}
+        };
+    }
+
     const form=aightV6Q('aightV6ConnectForm');
     const nameInput=aightV6Q('aightV8Name');
     if(nameInput)nameInput.oninput=()=>{aightV8DraftName=nameInput.value;};
@@ -1538,14 +1575,14 @@ function aightV6Bind(){
     if(toggle)toggle.onclick=()=>aightV8EyeToggle(aightV6Q('aightV6Key'),toggle);
     document.querySelectorAll('[data-v6-action]').forEach(b=>b.onclick=()=>{
         const action=b.dataset.v6Action;
-        if(action==='logout')aightV6Logout();
-        else if(action==='disconnect')aightV6Disconnect();
+        if(action==='disconnect')aightV6Disconnect();
         else aightV6DialogOpen(action,b.dataset.v6User);
     });
     const search=aightV6Q('aightV6UserSearch');
     if(search)search.oninput=()=>{aightV6UserSearch=search.value;aightV6Q('aightV6HistoryBody').innerHTML=aightV6HistoryRows(search.value.toLowerCase());};
 }
 function aightV6OnNavigation(p){
+    aightV11Password='';
     aightV6ApiMessage='';aightV7UpdateProfile();
     if(aightV6Dialog&&!aightV6PrivateRequest)aightV6CloseDialog();
     if(p==='review-collect')aightV6LoadStats();
@@ -1566,4 +1603,10 @@ window.fetch=function(input,init){
 window.addEventListener('pagehide',()=>{aightV6ClearConnection();aightV6CloseDialog();});
 aightV6LoadStats();
 aightV6LoadUsers();
+
+function aightV11Ask(){return new Promise(resolve=>{
+ const d=document.createElement('dialog');d.style.cssText='border:1px solid #ddd;border-radius:12px;padding:24px;width:min(340px,90vw)';
+ d.innerHTML='<form method="dialog"><h3>기록 삭제 인증</h3><input type="password" class="field" placeholder="비밀번호" autocomplete="off" required style="width:100%;margin:16px 0"><div style="display:flex;gap:8px;justify-content:flex-end"><button value="cancel" formnovalidate>취소</button><button class="primary" value="ok">확인</button></div></form>';
+ document.body.append(d);d.addEventListener('close',()=>{const pw=d.returnValue==='ok'?d.querySelector('input').value:'';d.remove();resolve(pw);},{once:true});d.showModal();
+});}
 

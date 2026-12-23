@@ -54,7 +54,8 @@ def database():
         );
         CREATE TABLE IF NOT EXISTS activity (
             id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, name TEXT NOT NULL,
-            action TEXT NOT NULL, outcome TEXT NOT NULL, count INTEGER
+            action TEXT NOT NULL, outcome TEXT NOT NULL, count INTEGER,
+            os_name TEXT, browser_name TEXT
         );
         """)
         # Legacy V6 administrator was created by CLI, not by vault registration.
@@ -69,20 +70,83 @@ def database():
             c.execute('UPDATE users SET admin=0 WHERE admin=1')
             c.execute('CREATE TABLE IF NOT EXISTS auth_attempts (kind TEXT, label TEXT, at REAL)')
             c.execute('CREATE INDEX IF NOT EXISTS auth_attempts_lookup ON auth_attempts(kind,label,at)')
+            # Additive migration: old records remain intact and their device fields stay NULL.
+            activity_columns={r['name'] for r in c.execute('PRAGMA table_info(activity)')}
+            if 'os_name' not in activity_columns:
+                c.execute('ALTER TABLE activity ADD COLUMN os_name TEXT')
+            if 'browser_name' not in activity_columns:
+                c.execute('ALTER TABLE activity ADD COLUMN browser_name TEXT')
         with c:
             yield c
     finally:
         c.close()
 
-def audit(name, action, outcome='완료', count=None):
-    # Whitelisted values only. No bodies, headers, URLs, IPs, tokens or passwords.
-    with database() as c:
-        c.execute('INSERT INTO activity(at,name,action,outcome,count) VALUES(?,?,?,?,?)',
-                  (now(), name or '미인증 방문자', action, outcome, count))
+# Store only coarse, allowlisted OS/browser labels. Never retain the raw User-Agent,
+# IP address, device identifier, URL, request headers, API key or password in activity.
+OS_NAMES = frozenset(('macOS','Windows','iOS','iPadOS','Android','ChromeOS','Linux','확인 불가'))
+BROWSER_NAMES = frozenset(('Chrome','Edge','Safari','Firefox','Opera','Samsung Internet','Whale','Chromium','Internet Explorer','확인 불가'))
 
-def safe_audit(*args):
+def client_labels(headers):
+    ua = str(headers.get('user-agent',''))[:4096].lower()
+    # Client hints (when sent by a browser) supplement the User-Agent. Accept fixed names only.
+    hint = str(headers.get('sec-ch-ua-platform',''))[:80].strip().strip('"').lower()
+    known_platforms = {'macos':'macOS','windows':'Windows','android':'Android',
+                       'ios':'iOS','ipados':'iPadOS','chrome os':'ChromeOS','chromium os':'ChromeOS','linux':'Linux'}
+    if 'windows phone' in ua:
+        os_name = 'Windows'
+    elif 'ipad' in ua:
+        os_name = 'iPadOS'
+    elif 'iphone' in ua or 'ipod' in ua:
+        os_name = 'iOS'
+    elif 'android' in ua:
+        os_name = 'Android'
+    elif 'cros' in ua:
+        os_name = 'ChromeOS'
+    elif 'windows' in ua:
+        os_name = 'Windows'
+    elif 'macintosh' in ua or 'mac os x' in ua:
+        # iPads using desktop-mode UA can report macOS; do not guess hardware.
+        os_name = known_platforms.get(hint,'macOS') if hint in ('ios','ipados') else 'macOS'
+    elif 'linux' in ua:
+        os_name = known_platforms.get(hint,'Linux')
+    else:
+        os_name = known_platforms.get(hint,'확인 불가')
+
+    if any(x in ua for x in ('edg/','edga/','edgios/','edge/')):
+        browser = 'Edge'
+    elif any(x in ua for x in ('opr/','opera/','opera mini','opios/')):
+        browser = 'Opera'
+    elif 'samsungbrowser/' in ua:
+        browser = 'Samsung Internet'
+    elif 'whale/' in ua:
+        browser = 'Whale'
+    elif 'firefox/' in ua or 'fxios/' in ua:
+        browser = 'Firefox'
+    elif 'chromium/' in ua:
+        browser = 'Chromium'
+    elif 'chrome/' in ua or 'crios/' in ua:
+        browser = 'Chrome'
+    elif 'safari/' in ua and 'version/' in ua:
+        browser = 'Safari'
+    elif 'msie ' in ua or 'trident/' in ua:
+        browser = 'Internet Explorer'
+    else:
+        browser = '확인 불가'
+    return os_name,browser
+
+def audit(name, action, outcome='완료', count=None, *, labels=None):
+    os_name, browser = labels if labels is not None else (None,None)
+    if os_name is not None and os_name not in OS_NAMES:
+        os_name = '확인 불가'
+    if browser is not None and browser not in BROWSER_NAMES:
+        browser = '확인 불가'
+    with database() as c:
+        c.execute('INSERT INTO activity(at,name,action,outcome,count,os_name,browser_name) VALUES(?,?,?,?,?,?,?)',
+                  (now(), name or '미인증 방문자', action, outcome, count, os_name, browser))
+
+def safe_audit(*args, req=None):
     try:
-        audit(*args)
+        audit(*args, labels=client_labels(req.headers) if req is not None else None)
     except Exception:
         # An audit failure must not change the existing result of a paid collection.
         pass
@@ -324,7 +388,7 @@ async def register(req: Request, response: Response):
     uid = await run_in_threadpool(create_user, name, pw, value)
     row = user_row(uid)
     start_session(req, response, row)
-    safe_audit(row['name'], '사용자 등록')
+    safe_audit(row['name'], '사용자 등록', req=req)
     return {'user': public(row)}
 
 @router.post('/unlock')
@@ -339,7 +403,7 @@ async def unlock(req: Request, response: Response):
     if reveal:
         result['key'] = await run_in_threadpool(decrypt, row, pw)
     start_session(req, response, row)
-    safe_audit(row['name'], 'API 키 잠금 해제' if reveal else '로그인')
+    safe_audit(row['name'], 'API 키 잠금 해제' if reveal else '로그인', req=req)
     return result
 
 @router.post('/edit')
@@ -349,20 +413,39 @@ async def edit(req: Request, response: Response):
     owner(req,row)
     if not row['vault_registered']:
         raise HTTPException(404,'등록된 사용자 카드가 없습니다.')
-    old = await run_in_threadpool(decrypt, row, pw)
-    value = key_value(data['key']) if data.get('key') else old
-    new_pw = password(data['newPassword'], True) if data.get('newPassword') else pw
-    salt, nonce, encrypted = await run_in_threadpool(encrypt, row['id'], new_pw, value)
-    auth = new_salt()
-    verifier = await run_in_threadpool(derived, new_pw, auth, b'aight-v6-auth:')
-    with database() as c:
-        c.execute('UPDATE users SET auth_salt=?,verifier=?,vault_salt=?,nonce=?,ciphertext=?,updated=? WHERE id=?',
-                  (auth, verifier, salt, nonce, encrypted, now(), row['id']))
-    revoke(row['id'])
+    name, canonical = display_name(data.get('name',row['name']))
+    renamed = name != row['name']
+    credentials_changed = bool(data.get('key') or data.get('newPassword'))
+    if not renamed and not credentials_changed:
+        raise HTTPException(400,'변경할 내용을 입력하세요.')
+    # A name-only edit preserves the existing id, password verifier and encrypted key.
+    if credentials_changed:
+        value = key_value(data['key']) if data.get('key') else await run_in_threadpool(decrypt,row,pw)
+        new_pw = password(data['newPassword'], True) if data.get('newPassword') else pw
+        salt, nonce, encrypted = await run_in_threadpool(encrypt, row['id'], new_pw, value)
+        auth = new_salt()
+        verifier = await run_in_threadpool(derived, new_pw, auth, b'aight-v6-auth:')
+    else:
+        auth,verifier,salt,nonce,encrypted=(row[k] for k in ('auth_salt','verifier','vault_salt','nonce','ciphertext'))
+    try:
+        with LOCK, database() as c:
+            # Prevent a simultaneous edit from being overwritten by stale values.
+            current=c.execute('SELECT * FROM users WHERE id=?',(row['id'],)).fetchone()
+            if current is None or any(current[k]!=row[k] for k in ('name','canonical','verifier','ciphertext')):
+                raise HTTPException(409,'사용자 정보가 변경되었습니다. 다시 시도하세요.')
+            c.execute('UPDATE users SET name=?,canonical=?,auth_salt=?,verifier=?,vault_salt=?,nonce=?,ciphertext=?,updated=? WHERE id=?',
+                      (name,canonical,auth,verifier,salt,nonce,encrypted,now(),row['id']))
+    except sqlite3.IntegrityError:
+        raise HTTPException(409,'이미 등록된 사용자 이름입니다.') from None
     updated = user_row(row['id'])
-    start_session(req, response, updated)
-    safe_audit(row['name'], 'API 보관함 수정')
-    return {'user': public(updated)}
+    if credentials_changed:
+        revoke(row['id'])
+        start_session(req, response, updated)
+    if renamed:
+        safe_audit(updated['name'], '사용자 이름 수정', req=req)
+    if credentials_changed:
+        safe_audit(updated['name'], 'API 보관함 수정', req=req)
+    return {'user': public(updated),'credentialsChanged':credentials_changed}
 
 @router.post('/delete')
 async def delete(req: Request, response: Response):
@@ -375,7 +458,7 @@ async def delete(req: Request, response: Response):
         c.execute('DELETE FROM users WHERE id=?',(row['id'],))
     revoke(row['id'])
     response.delete_cookie(COOKIE,path='/')
-    safe_audit(row['name'],'사용자 카드 삭제')
+    safe_audit(row['name'],'사용자 카드 삭제', req=req)
     return {'ok':True,'user':None}
 
 @router.post('/logout')
@@ -385,7 +468,7 @@ async def logout(req: Request, response: Response):
     revoke_current(req)
     response.delete_cookie(COOKIE, path='/')
     if who:
-        safe_audit(who, '로그아웃')
+        safe_audit(who, '로그아웃', req=req)
     return {'ok': True}
 
 @router.get('/history')
@@ -397,7 +480,7 @@ def activity(req: Request):
     if not local and not session_user(req):
         raise HTTPException(403,'외부 접속에서는 사용자 카드에서 로그인 후 기록을 확인하세요.')
     with database() as c:
-        rows = c.execute('SELECT at,name,action,outcome,count FROM activity ORDER BY id DESC LIMIT 300').fetchall()
+        rows = c.execute('SELECT id,at,name,action,outcome,count,os_name AS os,browser_name AS browser FROM activity ORDER BY id DESC LIMIT 300').fetchall()
     return {'rows': [dict(r) for r in rows]}
 
 class NoRedirect(HTTPRedirectHandler):
@@ -430,10 +513,10 @@ async def connect(req: Request,response:Response):
     try:
         remaining = await run_in_threadpool(account_lookup, value)
     except HTTPException:
-        safe_audit(who, 'API 연결', '실패')
+        safe_audit(who, 'API 연결', '실패', req=req)
         raise
     direct=start_direct_session(req,response,name)
-    safe_audit(who, 'API 연결')
+    safe_audit(who, 'API 연결', req=req)
     return {'credit': remaining, 'user':None,'direct':direct}
 
 @router.post('/connect-saved')
@@ -446,14 +529,14 @@ async def connect_saved(req:Request,response:Response):
     try:
         remaining=await run_in_threadpool(account_lookup,value)
     except HTTPException:
-        safe_audit(row['name'],'API 연결','실패')
+        safe_audit(row['name'],'API 연결','실패', req=req)
         raise
     current=user_row(row['id'])
     if not current or current['verifier']!=row['verifier'] or current['ciphertext']!=row['ciphertext']:
         raise HTTPException(409,'사용자 정보가 변경되었습니다. 다시 연결하세요.')
     # Only after successful validation does the active authenticated user change.
     start_session(req,response,current)
-    safe_audit(current['name'],'API 연결')
+    safe_audit(current['name'],'API 연결', req=req)
     # Existing collector accepts the key in memory-only HTTP headers; no plaintext
     # file, database, localStorage, URL or audit log is written by this route.
     return {'credit':remaining,'user':public(current),'direct':None,'key':value}
@@ -462,10 +545,11 @@ async def connect_saved(req:Request,response:Response):
 async def disconnect(req: Request,response:Response):
     await payload(req)
     who=audit_identity(req)
-    if direct_identity(req):
-        revoke_current(req)
-        response.delete_cookie(COOKIE,path='/')
-    safe_audit(who,'API 연결 해제')
+    # One disconnect action ends both API use and the current authenticated session.
+    revoke_current(req)
+    response.delete_cookie(COOKIE,path='/')
+    if who:
+        safe_audit(who,'API 연결 해제', req=req)
     return {'ok':True}
 
 @router.post('/credit')
@@ -531,13 +615,13 @@ def install(app):
             response=await call_next(req)
         except Exception:
             if tracked:
-                await run_in_threadpool(safe_audit,who,'리뷰 수집' if path.endswith('/review') else '호텔 요금 비교','실패')
+                await run_in_threadpool(safe_audit,who,'리뷰 수집' if path.endswith('/review') else '호텔 요금 비교','실패', req=req)
             raise
         if path.startswith('/api/aight/v6/'):
             response.headers['Cache-Control']='no-store'
             response.headers['Pragma']='no-cache'
         if visiting:
-            await run_in_threadpool(safe_audit,who,'사이트 접속','완료' if response.status_code<400 else '실패')
+            await run_in_threadpool(safe_audit,who,'사이트 접속','완료' if response.status_code<400 else '실패', req=req)
         if tracked:
             outcome='완료' if 200<=response.status_code<300 else '실패'
             count=None
@@ -555,5 +639,27 @@ def install(app):
                     elif isinstance(item.get('rows'),list): count=len(item['rows'])
                 except (ValueError,TypeError,AttributeError):
                     pass
-            await run_in_threadpool(safe_audit,who,'리뷰 수집' if path.endswith('/review') else '호텔 요금 비교',outcome,count)
+            await run_in_threadpool(safe_audit,who,'리뷰 수집' if path.endswith('/review') else '호텔 요금 비교',outcome,count, req=req)
         return response
+
+
+@router.post('/history-delete')
+async def history_delete(req: Request):
+    data=await payload(req)
+    throttle(req,'history-delete')
+    pw=data.get('password')
+    if not isinstance(pw,str) or len(pw)>128 or not hmac.compare_digest(hashlib.pbkdf2_hmac('sha256',pw.encode(),b'aight-history-v11',200000).hex(),'a0c84b2768001c737f50a1d073bb8749b82e84ee0eb291e60a204200f8368bb1'):
+        raise HTTPException(403,'비밀번호가 일치하지 않습니다.')
+    clear_attempts('history-delete')
+    mode=data.get('mode')
+    if mode=='verify': return {'ok':True}
+    with LOCK, database() as c:
+        if mode=='all': result=c.execute('DELETE FROM activity')
+        elif mode=='selected':
+            ids=data.get('ids')
+            if not isinstance(ids,list) or not ids or len(ids)>300 or any(type(i) is not int or i<=0 for i in ids):
+                raise HTTPException(400,'삭제할 기록을 선택하세요.')
+            result=c.execute('DELETE FROM activity WHERE id IN ('+','.join('?' for _ in ids)+')',ids)
+        else: raise HTTPException(400,'잘못된 요청입니다.')
+        count=result.rowcount
+    return {'ok':True,'deleted':count}
