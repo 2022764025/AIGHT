@@ -1,4 +1,3 @@
-\
 <p align="center">
   <img src="./assets/AIGHT_Slogan.png" width="100%" alt="AIGHT Slogan">
 </p>

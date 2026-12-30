@@ -306,7 +306,7 @@ def reviews(x_aight_apify_token: str | None = Header(default=None), x_aight_serp
         items = rs.records()
         notices = []
         succeeded = 0
-        for name in ('Google Maps', 'Tripadvisor'):
+        for name in ('Google Maps', 'Tripadvisor', 'Trip.com'):
             old = state.get(name, {})
             ids, latest = history(name, items)
             baseline = day(old.get('watermark')) if old.get('watermark') and ids else latest
@@ -328,7 +328,7 @@ def reviews(x_aight_apify_token: str | None = Header(default=None), x_aight_serp
                         txt = x.get('snippet') or (x.get('extracted_snippet') or {}).get('original') or ''
                         if ident and dt and 1 <= rating <= 5:
                             converted.append({'리뷰 ID': ident, '작성일': dt.isoformat(), '평점': rating, '리뷰 원문': str(txt), '리뷰 번역문': '', '출처': name})
-                else:
+                elif name == 'Tripadvisor':
                     ta_res = serp_request(engine='tripadvisor', q='Arban Hotel Busan', api_key=key)
                     loc = next((x for x in (ta_res.get('places') or []) if 'arban' in str(x.get('title', '')).lower()), None)
                     if not loc:
@@ -340,6 +340,19 @@ def reviews(x_aight_apify_token: str | None = Header(default=None), x_aight_serp
                         txt = x.get('text') or x.get('snippet') or ''
                         if ident and dt and 1 <= rating <= 5:
                             converted.append({'리뷰 ID': ident, '작성일': dt.isoformat(), '평점': rating, '리뷰 원문': str(txt), '리뷰 번역문': '', '출처': name})
+                else:
+                    import hashlib, re
+                    rev_res = serp_request(engine='google_hotels_reviews', property_token='ChkIgvHXq9X6mfNsGg0vZy8xMWJ6X184Nm1fEAE', source_number=84, sort_by=2, hl='ko', gl='kr', api_key=key)
+                    units = {'분': 0, '시간': 0, '일': 1, '주': 7, '주일': 7, '개월': 30, '달': 30, '년': 365}
+                    for x in (rev_res.get('reviews') or []):
+                        m = re.search(r'(\d+|한)\s*(분|시간|주일|주|일|개월|달|년)\s*전', str(x.get('date', '')))
+                        rating = float(x.get('rating') or 0)
+                        txt = str(x.get('snippet') or '')
+                        if x.get('source') == 'Trip.com' and m and txt and 1 <= rating <= 5:
+                            count = 1 if m.group(1) == '한' else int(m.group(1))
+                            dt = date.today() - timedelta(days=count * units[m.group(2)])
+                            ident = clean_id('trip' + hashlib.sha1((str(rating) + txt).encode()).hexdigest())
+                            converted.append({'리뷰 ID': ident, '작성일': dt.isoformat(), '평점': rating, '리뷰 원문': txt, '리뷰 번역문': '', '출처': name})
 
                 valid = [x for x in converted if cutoff is None or day(x['작성일']) >= cutoff]
                 fresh = []
@@ -362,7 +375,6 @@ def reviews(x_aight_apify_token: str | None = Header(default=None), x_aight_serp
             except HTTPException as e:
                 state[name] = {**old, 'newCount': 0, 'status': '오류: ' + str(e.detail)}
                 notices.append(name + ': ' + str(e.detail))
-        state['Trip.com'] = {**state.get('Trip.com', {}), 'newCount': 0, 'status': 'SerpApi 미지원'}
         atomic(STATE, json.dumps(state, ensure_ascii=False).encode())
         return {
             'ok': True,
@@ -415,106 +427,231 @@ def parse_rates(data, start, end):
         })
     return rows
 
+# AIGHT_RM_LOCALIZED_20261230
 @router.post('/rm')
 def rm(q: Stay, x_aight_apify_token: str | None = Header(default=None), x_aight_serpapi_token: str | None = Header(default=None)):
-    x_aight_apify_token = x_aight_serpapi_token or x_aight_apify_token
+    key = serp_key(x_aight_serpapi_token or x_aight_apify_token)
     if q.start < datetime.now(KST).date() or not 1 <= (q.end - q.start).days <= 90:
         fail('체크인/체크아웃 날짜를 확인하세요. 최대 90박입니다.')
-    key = serp_key(x_aight_apify_token)
     if not key:
         fail('본인 SerpApi API 키를 먼저 입력하고 연결하세요.')
     if not LOCK.acquire(False):
         fail('다른 수집 진행 중입니다.')
-    hotels = {
-        '아르반호텔': ('Arban Hotel Busan', r'arban|아르반'),
-        '덴바스타호텔': ('Denbasta Central Hotel Seomyeon', r'denbasta|덴바스타'),
-        '라이온호텔': ('라이온호텔 부산', r'lion|라이온|라이언'),
-        '레니스호텔': ('Lenith Hotel Seomyeon', r'lenith|레니스'),
-        '하운드호텔': ('Hound Hotel Seomyeon', r'hound|하운드'),
-        '부산비즈니스호텔': ('Busan Business Hotel', r'business|비즈니스'),
-    }
-    def pick_price(obj):
-        rate = obj.get('rate_per_night') or {}
-        for k in ('extracted_lowest', 'extracted_after_taxes_fees', 'extracted_display_price', 'extracted_before_taxes_fees'):
+    registered = _hmread()
+    hotels = {x['name']: (x['query'], x['pattern'], x.get('token')) for x in registered}
+    nights = (q.end - q.start).days
+    params = dict(engine='google_hotels', api_key=key, check_in_date=str(q.start),
+                  check_out_date=str(q.end), adults=2, currency='KRW', gl='kr', hl='ko',
+                  geo_search='true', no_cache='true')
+    # Only major booking OTAs and the hotel's own verified booking website.
+    providers = ('Agoda', 'Booking.com', 'Trip.com', 'Hotels.com', 'Expedia')
+    def source(o, pattern):
+        src = str(o.get('source') or '').strip()
+        norm = re.sub(r'\s+', '', src.lower())
+        for p in providers:
+            base = p.lower()
+            if norm == base or norm == base + '.kr' or norm == base + '.co.kr':
+                return p
+        if norm in ('expedia.co.kr', 'expedia.com', 'expedia.kr'):
+            return 'Expedia'
+        if norm in ('agoda.com', 'agoda.co.kr', 'agoda.kr'):
+            return 'Agoda'
+        if o.get('official') is True or re.search(pattern, src, re.I):
+            return src or '호텔 공식 홈페이지'
+        return None
+    def number(rate, names):
+        if not isinstance(rate, dict):
+            return None
+        for k in names:
             v = rate.get(k)
-            if v is not None:
+            if isinstance(v, bool) or v is None:
+                continue
+            try:
+                f = float(v)
+                if math.isfinite(f) and f > 0:
+                    return round(f)
+            except (TypeError, ValueError, OverflowError):
+                pass
+        return None
+    def amount(obj):
+        # Korean Google Hotels display basis as in the actual browser; use
+        # matching total_rate when supplied, not rounded nightly * nights.
+        rate = obj.get('rate_per_night') or {}
+        for suffix in ('display_price', 'lowest', 'after_taxes_fees'):
+            p = number(rate, ('extracted_' + suffix,))
+            if p is not None:
+                total = number(obj.get('total_rate'), ('extracted_' + suffix,))
+                return p, total
+        return None, None
+    def verified_name(obj, pattern):
+        return isinstance(obj, dict) and bool(re.search(pattern, str(obj.get('name') or ''), re.I))
+    def objects(value):
+        return [x for x in value if isinstance(x, dict)] if isinstance(value, list) else []
+    def collect_offers(h, pattern):
+        found = []
+        def add(obj, src, room=''):
+            price, total = amount(obj)
+            if price is None:
+                return
+            try:
+                if obj.get('num_guests') is not None and int(obj['num_guests']) < 2:
+                    return
+            except (TypeError, ValueError):
+                pass
+            room = str(room or '').strip()
+            if room.lower() in ('객실명 미제공', '미확인', 'unknown', 'n/a', 'none', '-', 'nan'):
+                room = ''
+            found.append((price, src, room, total))
+        for o in objects(h.get('prices')) + objects(h.get('featured_prices')):
+            src = source(o, pattern)
+            if not src:
+                continue
+            add(o, src)
+            for room in objects(o.get('rooms')):
                 try:
-                    f = float(v)
-                    if math.isfinite(f) and f > 0:
-                        return round(f)
+                    if room.get('num_guests') is not None and int(room['num_guests']) < 2:
+                        continue
                 except (TypeError, ValueError):
                     pass
-        return None
+                rn = room.get('name') or ''
+                add(room, src, rn)
+                for rate in objects(room.get('rates')):
+                    add(rate, src, rn)
+        # A hotel-level rate has no confirmed seller. Never assign it to an
+        # allowed OTA unless that OTA actually supplies the same price above.
+        return found
     try:
-        rows, missing = [], []
-        nights = (q.end - q.start).days
-        for name, (query, pattern) in hotels.items():
+        rows, missing, errors = [], [], []
+        matched = 0
+        for name, (query, pattern, saved_token) in hotels.items():
             try:
-                j = serp_request(
-                    engine='google_hotels', q=query, api_key=key,
-                    check_in_date=str(q.start), check_out_date=str(q.end),
-                    adults=2, currency='KRW', gl='kr', hl='ko'
-                )
-                if j.get('error'):
+                j = serp_request(property_token=saved_token, **params) if saved_token else serp_request(q=query, **params)
+                if not isinstance(j, dict) or j.get('error'):
+                    errors.append(name)
                     missing.append(name)
                     continue
-                candidates = [j] if j.get('name') else (j.get('properties') or [])
-                h = next((x for x in candidates if re.search(pattern, str(x.get('name', '')), re.I)), None)
-                if not h:
+                candidates = ([j] if j.get('name') else []) + objects(j.get('properties'))
+                h = next((x for x in candidates if verified_name(x, pattern)), None)
+                if h is None:
+                    errors.append(name)
                     missing.append(name)
                     continue
-                if h.get('property_token') and not (h.get('prices') or h.get('featured_prices')):
-                    h = serp_request(
-                        engine='google_hotels', property_token=h['property_token'], api_key=key,
-                        check_in_date=str(q.start), check_out_date=str(q.end),
-                        adults=2, currency='KRW', gl='kr', hl='ko'
-                    )
-                offers = []
-                for o in (h.get('prices') or []) + (h.get('featured_prices') or []):
-                    src = str(o.get('source') or 'Google Hotels').strip()
-                    p_val = pick_price(o)
-                    if p_val is not None:
-                        offers.append((p_val, src, '객실명 미제공'))
-                    for room in (o.get('rooms') or []):
-                        rn = str(room.get('name') or '객실명 미제공').strip()
-                        r_val = pick_price(room)
-                        if r_val is not None:
-                            offers.append((r_val, src, rn))
-                        for rate in (room.get('rates') or []):
-                            rf_val = pick_price(rate)
-                            if rf_val is not None:
-                                offers.append((rf_val, src, rn))
-                if not offers:
-                    p_val = pick_price(h)
-                    if p_val is not None:
-                        offers.append((p_val, 'Google Hotels', '객실명 미제공'))
-                if not offers:
+                matched += 1
+                offers = collect_offers(h, pattern)
+                token = h.get('property_token') if not saved_token else None
+                if token:
+                    try:
+                        detail = serp_request(property_token=token, **params)
+                        if isinstance(detail, dict) and not detail.get('error') and verified_name(detail, pattern):
+                            offers.extend(collect_offers(detail, pattern))
+                        else:
+                            errors.append(name)
+                    except Exception:
+                        errors.append(name)
+                # De-duplicate the same provider/price/room, preferring a
+                # provider-supplied total to a missing total.
+                unique = {}
+                for price, src, room, total in offers:
+                    k = (src, price, room)
+                    if k not in unique or (unique[k][3] is None and total is not None):
+                        unique[k] = (price, src, room, total)
+                if not unique:
                     missing.append(name)
                     continue
-                best_price, best_src, best_room = min(offers, key=lambda x: (x[0], x[2] == '객실명 미제공'))
+                best_price, best_src, best_room, total = min(
+                    unique.values(), key=lambda x: (x[0], not bool(x[2]), x[3] is None,
+                                                    x[3] if x[3] is not None else math.inf, x[1], x[2]))
                 rows.append({
-                    '호텔명': name,
-                    '객실명': best_room,
-                    '1박요금': best_price,
-                    '체크인': str(q.start),
-                    '체크아웃': str(q.end),
-                    '인원': 2,
-                    '출처': best_src,
-                    '예약플랫폼': best_src,
-                    '데이터구분': '전 사이트 최저가',
-                    '총요금': best_price * nights,
-                    '통화': 'KRW',
-                    '조회일시': timestamp(),
+                    '호텔명': name, '객실명': best_room or '객실명 미제공',
+                    '1박요금': best_price, '체크인': str(q.start), '체크아웃': str(q.end),
+                    '인원': 2, '출처': best_src, '예약플랫폼': best_src,
+                    '데이터구분': '주요 OTA 및 공식 홈페이지 최저가',
+                    '총요금': total, '통화': 'KRW', '조회일시': timestamp(),
                 })
             except Exception:
+                errors.append(name)
                 missing.append(name)
         if rows:
-            filename = 'RM_' + str(q.start) + '_' + str(q.end) + '_serpapi.csv'
+            # Preserve previous CSVs, including an older run for the same dates.
+            filename = 'RM_' + str(q.start) + '_' + str(q.end) + '_serpapi_' + datetime.now(KST).strftime('%Y%m%d_%H%M%S_%f') + '.csv'
             atomic(RM_ROOT / filename, csv_bytes(rows, RM_COLUMNS))
-        status_label = '수집 실패' if not rows else '조회 완료'
-        message = f'{status_label}: {len(rows)}/6개 호텔 (SerpApi 전 사이트 최저가)'
+        message = f'조회 완료: {len(rows)}/{len(hotels)}개 호텔' if matched else '호텔 요금 조회 실패'
         if missing:
-            message += ' / 누락: ' + ', '.join(missing)
-        return {'ok': bool(rows), 'rows': rows, 'credit': None, 'message': message}
+            message += ' / 요금 조회 불가: ' + ', '.join(dict.fromkeys(missing))
+        return {'ok': bool(matched), 'rows': rows, 'missing': list(dict.fromkeys(missing)),
+                'errors': list(dict.fromkeys(errors)), 'credit': None, 'message': message}
     finally:
         LOCK.release()
+
+
+# AIGHT_RM_HOTELS_20261230
+import json as _hmjson
+import threading as _hmthread
+from datetime import timedelta as _hmdelta
+_hmlock = _hmthread.RLock()
+_hmpath = RM_ROOT.parent / 'rm_hotels.json'
+_hmdefaults = [
+ ('아르반호텔','아르반호텔 부산','아르반|arban'),
+ ('덴바스타호텔','덴바스타 센트럴 호텔 서면','덴바스타|denbasta'),
+ ('라이온호텔','라이온호텔 부산','라이온|라이언|lion'),
+ ('레니스호텔','서면 레니스호텔','레니스|lenith'),
+ ('하운드호텔','하운드호텔 서면','하운드|hound'),
+ ('부산비즈니스호텔','부산비즈니스호텔','부산\\s*비즈니스|busan\\s*business')]
+_hmcandidates = {}
+def _hmread():
+    with _hmlock:
+        if _hmpath.exists():
+            return _hmjson.loads(_hmpath.read_text(encoding='utf-8'))
+        return [dict(id='default-'+str(i),name=n,query=q,pattern=p,token='',address='',grade='',fixed=i==0) for i,(n,q,p) in enumerate(_hmdefaults)]
+def _hmwrite(items):
+    _hmpath.parent.mkdir(parents=True,exist_ok=True)
+    atomic(_hmpath,_hmjson.dumps(items,ensure_ascii=False,indent=2).encode('utf-8'))
+@router.get('/rm-hotels')
+def _hmlist():
+    return {'hotels':_hmread()}
+@router.post('/rm-hotels/search')
+def _hmsearch(body: dict, x_aight_serpapi_token: str | None=Header(default=None), x_aight_apify_token: str | None=Header(default=None)):
+    key=serp_key(x_aight_serpapi_token or x_aight_apify_token)
+    if not key: fail('SerpApi API 키를 연결하세요.')
+    query=str(body.get('query','')).strip()
+    if not query or len(query)>200: fail('호텔명을 확인하세요.')
+    today=datetime.now(KST).date()
+    result=serp_request(q=query,engine='google_hotels',api_key=key,check_in_date=str(today),check_out_date=str(today+_hmdelta(days=1)),adults=2,currency='KRW',gl='kr',hl='ko',geo_search='true',no_cache='true')
+    if not isinstance(result,dict) or result.get('error'): fail('호텔 검색 실패')
+    import uuid
+    found=[]
+    with _hmlock:
+        _hmcandidates.clear()
+        for h in ([result] if result.get('name') else [])+(result.get('properties') or []):
+            if not isinstance(h,dict) or not h.get('name') or not h.get('property_token'): continue
+            if h.get('type') == 'vacation rental': continue
+            token=h['property_token']; name=h['name']; ident=uuid.uuid4().hex
+            address=h.get('address') or ''
+            coords=h.get('gps_coordinates') or {}
+            item=dict(id=ident,name=name,query=name,pattern='^'+re.escape(name)+'$',token=token,address=address,grade=h.get('hotel_class') or h.get('extracted_hotel_class') or '',fixed=False,coordinates=coords)
+            _hmcandidates[ident]=item; found.append(item)
+    return {'hotels':found}
+@router.post('/rm-hotels/add')
+def _hmadd(body: dict):
+    with _hmlock:
+        item=_hmcandidates.get(str(body.get('id','')))
+        if not item: fail('호텔을 다시 검색하세요.')
+        items=_hmread()
+        if any(x['name']==item['name'] or (x.get('token') and x['token']==item['token']) for x in items): fail('이미 등록된 호텔입니다.')
+        # Legacy entries have no token: replace only on explicit selection.
+        replace=body.get('replace')
+        if replace:
+            old=next((x for x in items if x['id']==replace),None)
+            if not old or old.get('token'): fail('기존 호텔을 확인하세요.')
+            if old['fixed']: fail('아르반호텔은 변경할 수 없습니다.')
+            items=[item if x['id']==replace else x for x in items]
+        else: items.append(item)
+        _hmwrite(items)
+        return {'hotels':items}
+@router.post('/rm-hotels/delete')
+def _hmdelete(body: dict):
+    with _hmlock:
+        items=_hmread(); ident=body.get('id')
+        if any(x['id']==ident and x['fixed'] for x in items): fail('아르반호텔은 삭제할 수 없습니다.')
+        items=[x for x in items if x['id']!=ident]; _hmwrite(items)
+        return {'hotels':items}

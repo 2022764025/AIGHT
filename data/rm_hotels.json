@@ -1,0 +1,36 @@
+[
+  {
+    "id": "default-0",
+    "name": "아르반호텔",
+    "query": "아르반호텔 부산",
+    "pattern": "아르반|arban",
+    "token": "",
+    "address": "",
+    "grade": "",
+    "fixed": true
+  },
+  {
+    "id": "default-1",
+    "name": "덴바스타호텔",
+    "query": "덴바스타 센트럴 호텔 서면",
+    "pattern": "덴바스타|denbasta",
+    "token": "",
+    "address": "",
+    "grade": "",
+    "fixed": false
+  },
+  {
+    "id": "8fe7a4c21017457c9a92b01df8d192ba",
+    "name": "아바니 센트럴 부산",
+    "query": "아바니 센트럴 부산",
+    "pattern": "^아바니\\ 센트럴\\ 부산$",
+    "token": "ChoIvIf66_j22KrkARoNL2cvMTFma3NzbnA1dhAB",
+    "address": "부산광역시 남구 전포대로 133",
+    "grade": "4성급 호텔",
+    "fixed": false,
+    "coordinates": {
+      "latitude": 35.14875,
+      "longitude": 129.06527699999998
+    }
+  }
+]

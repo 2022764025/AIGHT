@@ -7868,3 +7868,434 @@ main.home.aight-home-modern .workspace::after {
   display: none;
 }
 /* END AIGHT_INSIGHT_CLEANUP_20261230 */
+
+/* AIGHT_RM_HORIZONTAL_20261230 — 요금 비교 결과만 가로 카드로 변경 */
+#app > .layout > .content .aight-rm-horizontal-results {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#app > .layout > .content .aight-rm-card-scroll {
+  overflow-x: auto;
+  padding: 5px 5px 22px;
+  margin: 0 -5px;
+}
+#app > .layout > .content .aight-rm-compare-grid {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, .65fr) repeat(var(--aight-rm-columns), minmax(7.1rem, 1fr));
+  grid-template-rows: minmax(6.4rem, auto) minmax(3.9rem, auto) minmax(3.65rem, auto) minmax(4.6rem, auto) minmax(3.9rem, auto);
+  column-gap: clamp(.45rem, .7vw, .8rem);
+  row-gap: 0;
+  min-width: calc(4.6rem + var(--aight-rm-columns) * 7.75rem);
+}
+#app > .layout > .content :is(.aight-rm-compare-labels,.aight-rm-compare-card) {
+  grid-row: 1 / span 5;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+#app > .layout > .content .aight-rm-compare-labels > div {
+  display: flex;
+  align-items: center;
+  padding-right: .3rem;
+  color: #607681;
+  font-size: clamp(.73rem, .89vw, .9rem);
+  font-weight: 650;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+#app > .layout > .content .aight-rm-compare-card {
+  border: 1px solid #dfe9ed;
+  border-radius: .95rem;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 5px 11px #24495613,0 13px 22px #24495609;
+}
+#app > .layout > .content .aight-rm-compare-card.own {
+  border-color: #7cc5cc;
+  box-shadow: 0 5px 13px #007f8b24,0 13px 24px #00838a10;
+}
+#app > .layout > .content .aight-rm-compare-hotel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem .3rem;
+  text-align: center;
+  background: linear-gradient(180deg,#f5f9fa,#fff 90%);
+  border-bottom: 1px solid #e6edef;
+}
+#app > .layout > .content .aight-rm-compare-hotel strong {
+  font-size: clamp(.86rem,1.02vw,1.02rem);
+  color: #193641;
+  line-height: 1.4;
+  font-weight: 750;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#app > .layout > .content .aight-rm-hotel-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .7rem;
+  background: #e4f2f3;
+  color: #00838b;
+  box-shadow: 0 2px 4px #164a5510;
+}
+#app > .layout > .content .aight-rm-hotel-icon::before {
+  content: "";
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  background: currentColor;
+  -webkit-mask: var(--aight-refine-hotel) center / contain no-repeat;
+  mask: var(--aight-refine-hotel) center / contain no-repeat;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-hotel {
+  background: linear-gradient(145deg,#18a5ae,#007b85);
+  border-color: #007b85;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-hotel strong {
+  color: #fff;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-hotel-icon {
+  background: #ffffff26;
+  color: #fff;
+  box-shadow: none;
+}
+#app > .layout > .content .aight-rm-compare-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: .55rem .3rem;
+  color: #47636f;
+  border-bottom: 1px solid #edf1f2;
+  font-size: clamp(.73rem,.88vw,.88rem);
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  min-width: 0;
+}
+#app > .layout > .content .aight-rm-compare-price {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  margin: .45rem .34rem;
+  padding: .55rem .2rem;
+  border-radius: .65rem;
+  background: #f1f9fa;
+  border: 1px solid #e1edf0;
+  box-shadow: inset 0 1px 3px #18526007;
+}
+#app > .layout > .content .aight-rm-compare-price .aight-v17-price {
+  font-size: clamp(.95rem,1.35vw,1.42rem);
+  line-height: 1.3;
+  font-weight: 800;
+  color: #007c84;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-price {
+  background: #e0f3f5;
+  border-color: #bce0e4;
+}
+#app > .layout > .content .aight-rm-compare-price.empty {
+  background: #f6f8f9;
+  border-color: #e9edef;
+}
+#app > .layout > .content .aight-rm-compare-price.empty strong {
+  color: #81949c;
+}
+#app > .layout > .content .aight-rm-compare-diff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 1px solid #edf1f3;
+  padding: .4rem .25rem;
+  min-width: 0;
+}
+#app > .layout > .content .aight-rm-compare-diff .aight-v17-diff {
+  font-size: clamp(.72rem,.9vw,.91rem);
+  letter-spacing: -.018em;
+  font-weight: 650;
+  padding: .36rem .35rem;
+  border-radius: .42rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#app > .layout > .content .aight-rm-compare-diff .higher {
+  background: #fbefef;
+  color: #a7444b;
+}
+#app > .layout > .content .aight-rm-compare-diff .lower {
+  background: #eaf6ed;
+  color: #177750;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-diff .aight-v17-diff {
+  background: #e6f3f4;
+  color: #087c84;
+}
+#app > .layout > .content .aight-rm-compare-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@supports not (grid-template-rows: subgrid) {
+  #app > .layout > .content :is(.aight-rm-compare-labels,.aight-rm-compare-card) {
+    grid-template-rows: 6.4rem 3.9rem 3.65rem 4.6rem 3.9rem;
+  }
+  #app > .layout > .content .aight-rm-compare-value {
+    overflow: auto;
+  }
+}
+/* END AIGHT_RM_HORIZONTAL_20261230 */
+
+/* AIGHT_RM_SAVE_20261230 */
+#app > .layout > .content .aight-rm-save-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-left: auto;
+}
+#app > .layout > .content .aight-rm-save-actions button {
+  min-width: 5.3rem;
+  min-height: 2.6rem;
+  width: auto;
+  padding: .55rem 1rem;
+  margin: 0;
+  white-space: nowrap;
+}
+#app > .layout > .content .aight-rm-snapshot-time {
+  color: #687f89;
+  font-size: .77rem;
+  margin-right: .25rem;
+}
+#app > .layout > .content .aight-rm-archive {
+  margin-top: .75rem;
+  padding: clamp(.9rem,1.4vw,1.35rem);
+}
+#app > .layout > .content .aight-rm-archive[hidden],
+#app > .layout > .content .aight-rm-archive-message[hidden] {
+  display: none;
+}
+#app > .layout > .content .aight-rm-archive-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .8rem;
+}
+#app > .layout > .content .aight-rm-archive-head h3 {
+  font-size: 1rem;
+  color: #203b46;
+  margin: 0;
+}
+#app > .layout > .content .aight-rm-archive-list {
+  display: grid;
+  gap: .5rem;
+}
+#app > .layout > .content .aight-rm-archive-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  background: #fff;
+  border: 1px solid #e0e9ec;
+  border-radius: .7rem;
+  padding: .8rem;
+}
+#app > .layout > .content .aight-rm-archive-row.selected {
+  background: #edf8f9;
+  border-color: #b6dfe3;
+}
+#app > .layout > .content .aight-rm-archive-info {
+  display: grid;
+  min-width: 0;
+  gap: .3rem;
+  color: #23414b;
+  font-size: .86rem;
+}
+#app > .layout > .content .aight-rm-archive-info small {
+  font-size: .75rem;
+  color: #657e88;
+}
+#app > .layout > .content .aight-rm-archive-actions {
+  display: flex;
+  gap: .4rem;
+}
+#app > .layout > .content .aight-rm-archive-actions button {
+  width: auto;
+  min-height: 2.3rem;
+  padding: .45rem .65rem;
+  white-space: nowrap;
+}
+#app > .layout > .content .aight-rm-archive-message {
+  margin: .65rem 0;
+}
+@media(max-width:760px) {
+  #app > .layout > .content .section-head:has(.aight-rm-save-actions) {
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  #app > .layout > .content .aight-rm-save-actions {
+    margin-left: 0;
+  }
+}
+ /* END AIGHT_RM_SAVE_20261230 */
+
+/* AIGHT_RM_ARCHIVE_TABS_20261230 */
+#app > .layout > .content .aight-rm-primary-tabs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+}
+#app > .layout > .content .aight-rm-primary-tabs button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+}
+#app > .layout > .content .aight-rm-archive-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#app > .layout > .content .aight-rm-archive {
+  margin-top: 0;
+}
+/* 공통 .empty(60vh)가 빈 요금 칸을 비정상적으로 늘리지 않게 한다. */
+#app > .layout > .content .aight-rm-compare-price.empty {
+  min-height: 0;
+}
+/* 데스크톱에서 6개 카드가 한 줄에 더 잘 들어가도록 최소 폭만 보정한다. */
+#app > .layout > .content .aight-rm-compare-grid {
+  grid-template-columns: 68px repeat(var(--aight-rm-columns), minmax(94px, 1fr));
+  column-gap: 8px;
+  min-width: calc(68px + var(--aight-rm-columns) * 102px);
+}
+/* END AIGHT_RM_ARCHIVE_TABS_20261230 */
+
+/* AIGHT_API_RM_CLEANUP_20261230 */
+/* RM만: 흰색 카드, 단일 청록 포인트, 가격차이는 글자만 구분. */
+#app > .layout > .content .aight-rm-live-collect .aight-v17-meta.aight-v19-meta > div {
+  background: #fff;
+  border-color: #e1e7eb;
+  box-shadow: 0 3px 8px #1f3a4909;
+}
+#app > .layout > .content .aight-rm-live-collect .aight-v17-meta.aight-v19-meta > div strong {
+  color: #253b47;
+}
+#app > .layout > .content .aight-rm-live-collect .aight-v19-message {
+  background: #f7f9fa;
+  border: 1px solid #e4e9ed;
+  color: #52636b;
+}
+#app > .layout > .content .aight-rm-live-collect .aight-v19-message.error {
+  color: #a13e37;
+}
+#app > .layout > .content .aight-rm-primary-tabs > button.active,
+#app > .layout > .content .aight-rm-live-collect .primary:not(:disabled),
+#app > .layout > .content .aight-rm-save-actions .primary:not(:disabled) {
+  background: #00858d;
+  border-color: #00858d;
+  color: #fff;
+  box-shadow: 0 3px 8px #007b8420;
+}
+#app > .layout > .content .aight-rm-live-collect .primary:not(:disabled):hover,
+#app > .layout > .content .aight-rm-save-actions .primary:not(:disabled):hover {
+  background: #00737b;
+}
+#app > .layout > .content .aight-rm-compare-hotel {
+  background: #fff;
+}
+#app > .layout > .content .aight-rm-hotel-icon {
+  background: #f2f5f6;
+  color: #607681;
+  box-shadow: none;
+}
+#app > .layout > .content .aight-rm-compare-card {
+  box-shadow: 0 5px 14px #283c4810, 0 2px 4px #283c4808;
+}
+#app > .layout > .content .aight-rm-compare-card.own {
+  border-color: #7cc5cc;
+  box-shadow: 0 5px 14px #283c4814;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-hotel {
+  background: #00858d;
+  border-color: #00858d;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-hotel-icon {
+  background: #ffffff26;
+  color: #fff;
+}
+#app > .layout > .content .aight-rm-compare-price,
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-price,
+#app > .layout > .content .aight-rm-compare-price.empty {
+  background: #fff;
+  border: 0;
+  box-shadow: none;
+}
+#app > .layout > .content .aight-rm-compare-price .aight-v17-price {
+  color: #253b47;
+}
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-price strong {
+  color: #007c84;
+}
+#app > .layout > .content .aight-rm-compare-price.empty strong,
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-price.empty strong {
+  color: #81949c;
+}
+#app > .layout > .content .aight-rm-compare-diff .aight-v17-diff,
+#app > .layout > .content .aight-rm-compare-diff .higher,
+#app > .layout > .content .aight-rm-compare-diff .lower,
+#app > .layout > .content .aight-rm-compare-card.own .aight-rm-compare-diff .aight-v17-diff {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#app > .layout > .content .aight-rm-compare-diff .higher { color: #a7444b; }
+#app > .layout > .content .aight-rm-compare-diff .lower { color: #177750; }
+
+/* AIGHT_IMAGE_RESET_20261230 */
+#app > .layout > .content .aight-v8-image .aight-v8-action-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto);
+  gap: .75rem;
+  width: 100%;
+  align-items: stretch;
+  margin-top: auto;
+}
+#app > .layout > .content .aight-v8-image .aight-v8-action-row > button {
+  width: 100%;
+  min-width: 0;
+}
+
+.aight-rm-primary-tabs{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+
+
+/* AIGHT_HOTEL_DESIGN_20261230 */
+.ahd-panel {padding:24px!important;background:#fff!important;border:1px solid #e5eaec!important;border-radius:18px!important;box-shadow:0 5px 18px #203b4510!important;}
+.ahd-panel .ahd-search-title{font-size:19px!important;margin-bottom:14px!important;font-weight:700!important;}
+.ahd-panel .ahd-list-title{display:block!important;margin:28px 0 12px!important;padding:18px 0 0!important;border-top:1px solid #e5eaec!important;font-size:18px!important;font-weight:700!important;}
+.ahd-panel .ahd-row{border:0!important;border-bottom:1px solid #e8edef!important;border-radius:0!important;box-shadow:none!important;background:white!important;padding:14px 16px!important;margin:0!important;min-height:64px!important;}
+.ahd-panel .ahd-reference{background:#f0f8f8!important;border-radius:10px!important;}
+.ahd-panel .ahd-base{color:#087d83!important;font-weight:600!important;font-size:12px!important;}
+.ahd-panel .ahd-primary{background:#07868c!important;color:white!important;border:0!important;border-radius:9px!important;padding:10px 18px!important;font-weight:600!important;cursor:pointer;}
+.ahd-panel .ahd-delete{position:relative!important;font-size:0!important;color:#647680!important;background:#f5f7f8!important;border:1px solid #e4e9eb!important;border-radius:9px!important;width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;box-shadow:none!important;cursor:pointer;}
+.ahd-panel .ahd-delete::after{content:'';display:block;width:18px;height:18px;margin:auto;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7'/%3E%3C/svg%3E") center/contain no-repeat;}
+.ahd-panel .ahd-delete:hover{color:#b54545!important;background:#fff1f1!important;}
+.ahd-panel .ahd-map{display:inline-flex!important;color:#087d83!important;text-decoration:none!important;font-size:12px!important;padding:5px 9px!important;border:1px solid #dce8e9!important;border-radius:7px!important;}
