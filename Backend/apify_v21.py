@@ -333,7 +333,7 @@ def reviews(x_aight_apify_token: str | None = Header(default=None), x_aight_serp
                     loc = next((x for x in (ta_res.get('places') or []) if 'arban' in str(x.get('title', '')).lower()), None)
                     if not loc:
                         fail('Tripadvisor 호텔을 찾지 못했습니다.')
-                    for x in (loc.get('reviews') or []):
+                    for x in (loc.get('reviews') if isinstance(loc.get('reviews'), list) else []):
                         ident = clean_id(x.get('id') or x.get('review_id'))
                         dt = day(x.get('published_date') or x.get('date'))
                         rating = float(x.get('rating') or 0)

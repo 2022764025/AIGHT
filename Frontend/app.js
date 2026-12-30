@@ -30,12 +30,12 @@ icons['api-admin'] = '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="
 icons.holiday = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>';
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k] || icons.prompt}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review-collect', '리뷰 수집'], ['review', '리뷰 분석'], ['insight', '리뷰 분석 인사이트']]], ['rm', '호텔 요금 비교', []], ['prompt', '프롬프트 제작', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 프롬프트', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '프롬프트 보관함']]], ['holiday', '국가별 공휴일', []], ['api-admin', 'API 관리', [['api-vault', 'API 키 보관함'], ['api-history', '접속 기록 보관함']]]];
+const menus = [['home', '메인', []], ['review', '리뷰 분석', [['review-collect', '리뷰 수집'], ['review', '리뷰 분석'], ['insight', '리뷰 분석 인사이트']]], ['rm', '요금 비교', []], ['prompt', '콘텐츠 생성', [['prompt', '프롬프트 제작'], ['prompt-library', '프롬프트 보관함']]], ['character', '이미지 생성', [['character', '프롬프트 제작', [['ari', '아리'], ['ru', '루'], ['both', '아리 & 루']]], ['character-library', '프롬프트 보관함']]], ['holiday', '공휴일', []], ['api-admin', 'API 관리', [['api-vault', 'API 키 보관함'], ['api-history', '접속 기록 보관함']]]];
 let v2Period = '직접 선택', v2Start = '', v2End = '', v2Epoch = 0, v2Busy = false, v2Message = '';
 function v2Payload() {
     const args = { keys: keys.slice(), language: lang, platform: platform || platforms[0] };
     if (v2Period === '전체') return args;
-    if (v2Period === '직접 선택') { if (!v2Start || !v2End || v2Start > v2End) throw Error('시작일과 종료일을 확인하세요.'); return { ...args, start_date: v2Start, end_date: v2End }; }
+    if (v2Period === '직접 선택' || (page === 'review' && v2Start && v2End)) { if (!v2Start || !v2End || v2Start > v2End) throw Error('시작일과 종료일을 확인하세요.'); return { ...args, start_date: v2Start, end_date: v2End }; }
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
     const part = k => today.find(x => x.type === k).value; const end = part('year') + '-' + part('month') + '-' + part('day');
     const d = new Date(end + 'T00:00:00Z'); if (v2Period === '최근 1년') { const m = d.getUTCMonth(); d.setUTCFullYear(d.getUTCFullYear() - 1); if (d.getUTCMonth() !== m) d.setUTCDate(0); } else d.setUTCDate(d.getUTCDate() - (v2Period === '최근 30일' ? 29 : 89));
@@ -87,7 +87,8 @@ async function api(url, body) { let r = await fetch(url, body === undefined ? {}
 function group() { return menus.find(([k, t, sub]) => k === page || sub.some(([a, b, children]) => a === page || children?.some(([x]) => x === page)))?.[0] || 'home' }
 function fly(items) { return `<div class="fly">${items.map(([k, t, children]) => `<div class="sub-item"><button ${children ? `data-toggle="${k}" aria-expanded="false"` : `data-go="${k}"`}>${t}${children ? ' <span class="chev-sub">›</span>' : ''}</button>${children ? fly(children) : ''}</div>`).join('')}</div>` }
 function sidebar() {
-    return `<aside class="sidebar"><div class="brand">AIGHT</div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div>${aightV7Profile()}<nav class="nav" aria-label="메인 메뉴">${[menus[0], menus.find(m => m[0] === 'api-admin'), ...menus.filter(m => !['home', 'api-admin'].includes(m[0]))].map(([k, t]) => `<div class="nav-item" data-group="${k}"><button type="button" class="nav-button ${group() === k ? 'active' : ''}" data-go="${k === 'review' ? 'review-collect' : k}" aria-current="${group() === k ? 'page' : 'false'}">${icon(k)}<span class="nav-text">${t}</span></button></div>`).join('')}</nav></aside>`;
+    // AIGHT_DESIGN_REFINE_20261230
+    return `<aside class="sidebar"><div class="brand aight-sidebar-brand"><img class="aight-sidebar-logo" src="assets/aight_logo.png" alt="AIGHT"></div><div class="brand-sub">ARBAN HOTEL MARKETING AGENT</div>${aightV7Profile()}<nav class="nav" aria-label="메인 메뉴">${[menus[0], menus.find(m => m[0] === 'api-admin'), ...menus.filter(m => !['home', 'api-admin'].includes(m[0]))].map(([k, t]) => `<div class="nav-item" data-group="${k}"><button type="button" class="nav-button ${group() === k ? 'active' : ''}" data-go="${k === 'review' ? 'review-collect' : k}" aria-current="${group() === k ? 'page' : 'false'}">${icon(k)}<span class="nav-text">${t}</span></button></div>`).join('')}</nav></aside>`;
 }
 function aightV9HomeIcon(k) {
     const paths = {
@@ -100,30 +101,59 @@ function aightV9HomeIcon(k) {
     return paths[k] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]}</svg>` : icon(k);
 }
 function home() {
-    return `<main class="home"><div class="hero"><div><div class="date" id="date"></div><div class="clock" id="clock"></div><div class="hero-logo"><img class="aight-main-logo" src="assets/aight_logo.png" alt="AIGHT"></div><div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div></div></div><div class="workspace">WORKSPACE</div><div class="home-cards">${[menus.find(m => m[0] === 'api-admin'), ...menus.filter(m => !['home', 'api-admin'].includes(m[0]))].map(([k, t]) => `<div class="home-nav-item"><button type="button" class="home-card" data-go="${k === 'review' ? 'review-collect' : k}"><span class="badge-icon">${aightV9HomeIcon(k)}</span><h3>${t}</h3></button></div>`).join('')}</div></main>`;
+    // AIGHT_HOME_DESIGN_20261230
+    const descriptions = {
+        'api-admin': 'API 연결 및 관리',
+        review: '고객 리뷰 및 인사이트',
+        rm: '호텔별 요금 비교',
+        prompt: '마케팅 프롬프트 생성',
+        character: '이미지용 프롬프트 생성',
+        holiday: '국가별 공휴일 확인'
+    };
+    return `<main class="home aight-home-modern">
+        <div class="hero"><div>
+            <div class="date" id="date"></div>
+            <div class="clock" id="clock"></div>
+            <div class="aight-home-logo-frame">
+                <div class="hero-logo"><img class="aight-main-logo" src="assets/aight_logo.png" alt="AIGHT"></div>
+                <span class="aight-home-sparkle" aria-hidden="true"></span>
+            </div>
+            <div class="hero-sub">ARBAN HOTEL MARKETING AGENT</div>
+        </div></div>
+        <div class="workspace"><svg class="aight-workspace-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>WORKSPACE</span></div>
+        <div class="home-cards">${[menus.find(m => m[0] === 'api-admin'), ...menus.filter(m => !['home', 'api-admin'].includes(m[0]))].map(([k, t]) => `<div class="home-nav-item"><button type="button" class="home-card" data-go="${k === 'review' ? 'review-collect' : k}"><span class="badge-icon">${aightV9HomeIcon(k)}</span><span class="aight-home-card-copy"><h3>${t}</h3>${descriptions[k] ? `<span class="aight-home-card-description">${descriptions[k]}</span>` : ''}</span><span class="aight-home-chevron" aria-hidden="true"></span></button></div>`).join('')}</div>
+    </main>`;
 }
 function select(id, opts, val) { return `<select class="field" id="${id}">${val === '' ? '<option value="" disabled selected>선택하세요</option>' : ''}${opts.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` }
-function reviewCard(title, r, bad) { return `<div class="review-card"><h3><span class="dot ${bad ? 'bad' : ''}"></span>${title}</h3>${r ? `<div class="small">${esc(r['작성일'])} / ${esc(r['출처'])} / ${esc(r['평점'])}점</div><div class="review-text">${esc(r['리뷰 원문'])}</div>${r['리뷰 번역문'] ? `<div class="review-text">번역: ${esc(r['리뷰 번역문'])}</div>` : ''}` : `<div class="small">${bad ? '부정적인' : '긍정적인'} 대표 리뷰 원문 및 번역<br>작성일 / 플랫폼 / 평점</div>`}</div>` }
+function reviewCard(title, r, bad) { return `<div class="review-card"><h3><span class="dot ${bad ? 'bad' : ''}"></span>${title}</h3>${r ? `<div class="small">${esc(r['작성일'])} / ${esc(r['출처'])} / ${esc(r['평점'])}점</div><div class="review-text">${aightReviewTextHTML(r['리뷰 원문'])}</div>${r['리뷰 번역문'] ? `<div class="review-text">번역: ${aightReviewTextHTML(r['리뷰 번역문'])}</div>` : ''}` : `<div class="small">${bad ? '부정적인' : '긍정적인'} 대표 리뷰 원문 및 번역<br>작성일 / 플랫폼 / 평점</div>`}</div>` }
 function review() {
     const isInsight = page === 'insight';
-    const controls = `<section class="panel white aight-v2-review-filter"><div class="aight-v5-filter-row ${isInsight ? 'with-action' : ''}">
+    const controls = `<section class="panel white aight-v2-review-filter"><div class="aight-v5-filter-row with-action">
    <div class="aight-v5-platform-field"><label>플랫폼</label><div class="aight-v2-platforms">${['전체 플랫폼', 'Google Maps', 'Tripadvisor', 'Trip.com'].map(p => `<button type="button" class="extra-choice ${(platform || platforms[0]) === p ? 'chosen' : ''}" data-v2-platform="${p}" aria-pressed="${(platform || platforms[0]) === p}">${p === '전체 플랫폼' ? '전체' : p}</button>`).join('')}</div></div>
+   ${isInsight ? '' : `<div class="aight-review-period-field"><label id="aightReviewPeriodLabel">분석 기간</label><div class="aight-v2-platforms" role="group" aria-labelledby="aightReviewPeriodLabel">${[['최근 30일', '1개월'], ['최근 90일', '3개월'], ['최근 1년', '1년'], ['전체', '전체']].map(([value, label]) => `<button type="button" class="extra-choice ${v2Period === value ? 'chosen' : ''}" data-aight-review-period="${value}" aria-pressed="${v2Period === value}">${label}</button>`).join('')}</div></div>`}
    <div class="aight-v5-date-field"><label for="v2Start">시작일</label><input class="field" type="date" id="v2Start" value="${esc(v2Start)}"></div>
    <div class="aight-v5-date-field"><label for="v2End">종료일</label><input class="field" type="date" id="v2End" value="${esc(v2End)}"></div>
    <div class="aight-v5-lang-field"><label for="lang">언어</label>${select('lang', langs, lang)}</div>
-   ${isInsight ? `<button class="primary" id="v2Analyze" ${v2Busy ? 'disabled' : ''}>${v2Busy ? '분석 중…' : '인사이트 분석'}</button>` : ''}
+   ${isInsight ? `<button class="primary" id="v2Analyze" ${v2Busy ? 'disabled' : ''}>${v2Busy ? '분석 중…' : '인사이트 분석'}</button>` : `<button type="button" class="primary" id="v2ReviewAnalyze" ${v2Busy ? 'disabled' : ''}>${v2Busy ? '분석 중…' : '리뷰 분석'}</button>`}
  </div><p class="message" id="v2Message" role="status">${esc(v2Message)}</p></section>`;
     return `<h1>${isInsight ? '리뷰 분석 인사이트' : '리뷰 분석'}</h1>${v4ReviewTabs()}${controls}<div id="summary">${summaryHTML()}</div>${isInsight ? `<div class="section-head"><h2>인사이트 결과</h2></div><div class="aight-v18-insights" id="insights">${insightHTML()}</div>` : ''}${isInsight ? '' : `<div class="section-head"><h2>대표 리뷰</h2></div><div id="v2Representatives">${v2Representatives()}</div>`}`;
 }
 function summaryHTML() { const count = `<div class="metric"><p class="small">분석 리뷰 수</p><strong>${summary.count == null ? '—' : summary.count.toLocaleString('ko-KR')}</strong></div>`; return page === 'insight' ? count : `<div class="two"><div class="metric"><p class="small">평균 평점</p><strong>${summary.average == null ? '—' : summary.average.toFixed(2)} / 5.0</strong></div>${count}</div>`; }
 function rows() { return files.filter(f => (f.name + ' ' + f.platform).toLowerCase().includes(search.toLowerCase())).map(f => `<label class="file-row"><input type="checkbox" data-file="${esc(f.key)}" ${selected.includes(f.key) ? 'checked' : ''}><span class="file-icon">${icon('table')}</span><span class="file-name">${esc(f.name)}<br><span class="small">${esc(f.platform)} / 리뷰 ${f.count}개</span></span><span class="status">분석 완료</span></label>`).join('') || '<p class="small">분석된 파일이 없습니다.</p>' }
-function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${esc(insight.evidence[id]?.original || insight.evidence[id]?.translation)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과 없음</p>'}</section>`).join('')}</div>` }
+// AIGHT_INSIGHT_CLEANUP_20261230
+function aightReviewTextHTML(value) {
+    // 줄바꿈 이외의 HTML은 기존과 동일하게 이스케이프하여 화면에만 표시한다.
+    const plain = String(value ?? '')
+        .replace(/(?:<|&lt;|&amp;lt;)\s*br\s*\/?\s*(?:>|&gt;|&amp;gt;)/gi, '\n');
+    return esc(plain).replace(/\r\n|\r|\n/g, '<br>');
+}
+function insightHTML() { return `<div class="three">${[['strengths', '주요 강점', 'check'], ['improvements', '개선 사항', 'alert'], ['marketing', '마케팅 활용 방안', 'target']].map(([k, t, i]) => `<section class="panel insight-card"><h3><span class="badge-icon">${icon(i)}</span>${t}</h3>${insight?.result?.[k]?.map(x => `<article><b>${esc(x.title)}</b><p class="small">${esc(x.detail)}</p><details><summary>근거 리뷰 ${(x.ids || []).length}개</summary>${(x.ids || []).map(id => `<p>${aightReviewTextHTML(insight.evidence[id]?.original || insight.evidence[id]?.translation)}</p>`).join('')}</details></article>`).join('') || '<p class="small">분석 결과 없음</p>'}</section>`).join('')}</div>` }
 function insightPage() { return review(); }
 function clock() { let d = new Date(); let a = document.querySelector('#date'); if (a) { a.textContent = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'full', timeZone: 'Asia/Seoul' }).format(d); document.querySelector('#clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(d) } } setInterval(clock, 1000);
 function aightRenderOriginal() { app.innerHTML = page === 'home' ? home() : `<div class="layout">${sidebar()}<main class="content">${page === 'review-collect' ? aightV6ReviewCollectPage() : page === 'review' ? review() : page === 'insight' ? insightPage() : page === 'rm' ? rmPage() : page === 'holiday' ? holidayPage() : extraPage()}</main></div>`; clock(); bind(); bindExtra(); if (page === 'rm') bindRM(); if (page === 'holiday') bindHoliday() }
 async function refresh() { files = await api('/api/files'); selected = selected.filter(k => files.some(f => f.key === k)); }
-async function updateSummary() { const n = ++seq; if (!v2Start || !v2End) { summary = {}; const e = document.getElementById("summary"), r = document.getElementById("v2Representatives"); if (e) e.innerHTML = summaryHTML(); if (r) r.innerHTML = v2Representatives(); return; } try { const args = v2Payload(); const s = args.keys.length ? await api('/api/summary', args) : { count: 0 }; if (n !== seq || !['review', 'insight'].includes(page)) return; summary = s; const e = document.getElementById('summary'), r = document.getElementById('v2Representatives'); if (e) e.innerHTML = summaryHTML(); if (r) r.innerHTML = v2Representatives(); } catch (e) { if (n === seq && ['review', 'insight'].includes(page)) { summary = {}; const m = document.getElementById('v2Message'); if (m) m.textContent = e.message; } } }
-async function go(p) { if (p !== page) { v2Epoch++; v2Busy = false; v2Message = ''; summary = {}; } if (['settings', 'delete-prompt', 'delete-file', 'reset'].includes(p)) p = 'home'; if (p !== page) { aightV18Edit = null; aightV18InsightCount = null; aightV18InsightPlatform = '전체 플랫폼'; insight = null; if (!(['prompt', 'prompt-library'].includes(page) && ['prompt', 'prompt-library'].includes(p))) { draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; } promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false, imageStyle: ['character', 'ari', 'ru', 'both'].includes(page) && ['ari', 'ru', 'both'].includes(p) ? (characterForm.imageStyle || '2D') : '2D' }; characterFilter = ''; characterSelected = ''; if (!(['review-collect', 'review', 'insight'].includes(page) && ['review-collect', 'review', 'insight'].includes(p))) { platform = ''; lang = langs[0]; insLang = langs[0]; v2Period = '직접 선택'; v2Start = ''; v2End = ''; } } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if (['review', 'insight'].includes(p)) updateSummary(); aightV6OnNavigation(p); }
+async function updateSummary(manual = false) { if (page === 'review' && !manual) return; const n = ++seq; if (v2Period !== '전체' && (!v2Start || !v2End)) { summary = {}; const e = document.getElementById("summary"), r = document.getElementById("v2Representatives"); if (e) e.innerHTML = summaryHTML(); if (r) r.innerHTML = v2Representatives(); return; } try { const args = v2Payload(); const s = args.keys.length ? await api('/api/summary', args) : { count: 0 }; if (n !== seq || !['review', 'insight'].includes(page)) return; summary = s; const e = document.getElementById('summary'), r = document.getElementById('v2Representatives'); if (e) e.innerHTML = summaryHTML(); if (r) r.innerHTML = v2Representatives(); } catch (e) { if (n === seq && ['review', 'insight'].includes(page)) { summary = {}; const m = document.getElementById('v2Message'); if (m) m.textContent = e.message; } } }
+async function go(p) { if (p !== page && page === 'review') v2Period = '직접 선택'; if (p !== page) { ++seq; v2Epoch++; v2Busy = false; v2Message = ''; summary = {}; } if (['settings', 'delete-prompt', 'delete-file', 'reset'].includes(p)) p = 'home'; if (p !== page) { aightV18Edit = null; aightV18InsightCount = null; aightV18InsightPlatform = '전체 플랫폼'; insight = null; if (!(['prompt', 'prompt-library'].includes(page) && ['prompt', 'prompt-library'].includes(p))) { draftPrompt = ''; form = { channel: '', country: '', language: '', purpose: '', keywords: '' }; } promptEpoch++; promptId = null; promptSearch = ''; promptFilter = ''; characterForm = { source: '', type: '', text: '', ratio: '', transparent: false, imageStyle: ['character', 'ari', 'ru', 'both'].includes(page) && ['ari', 'ru', 'both'].includes(p) ? (characterForm.imageStyle || '2D') : '2D' }; characterFilter = ''; characterSelected = ''; if (!(['review-collect', 'review', 'insight'].includes(page) && ['review-collect', 'review', 'insight'].includes(p))) { platform = ''; lang = langs[0]; insLang = langs[0]; v2Period = '직접 선택'; v2Start = ''; v2End = ''; } } deleteSelection.clear(); deleteSearch = ''; deleteFilter = ''; page = p; render(); if (['review', 'insight'].includes(p)) updateSummary(); aightV6OnNavigation(p); }
 function bind() { document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const item = b.parentElement, open = !item.classList.contains('menu-open'); for (const other of document.querySelectorAll('.menu-open')) { if (other !== item && !other.contains(item)) { other.classList.remove('menu-open'); other.querySelector(':scope > [data-toggle]')?.setAttribute('aria-expanded', 'false'); } } item.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { b.blur(); go(b.dataset.go) }); let q = id => document.getElementById(id); if (page === 'review-collect') aightV19BindReview(); if (page === 'review' || page === 'insight') aightV18BindReview(); if (['api-admin', 'api-vault', 'api-history'].includes(page)) aightV6Bind(); }
 // AIGHT prompt storage v2 — keep the existing storage key and format.
 const AIGHT_PROMPT_KEY = 'aight-prompts';
@@ -624,13 +654,15 @@ function aightV6BindPrompt() {
         try {
             const result = await api('/api/prompt/generate', f);
             if (typeof result?.text !== 'string' || !result.text.trim()) throw Error('빈 생성 결과');
-            text = result.text;
+            const supplement = aightMarketingSupplementV2(result.text);
+            text = aightMarketingPromptV2(f, supplement);
+            fallback = !supplement;
         } catch (e) {
-            try { text = detailedPrompt(f) + aightPromptV1Guide(f); fallback = true; }
+            try { text = aightMarketingPromptV2(f); fallback = true; }
             catch (err) { if (epoch === promptEpoch && page === 'prompt') message('프롬프트 생성 실패: ' + (err.message || '오류')); }
         } finally {
             if (epoch === promptEpoch && page === 'prompt') {
-                if (text) { draftPrompt = text; render(); message(fallback ? '규칙 기반 프롬프트 생성 완료 (AI 연결 실패)' : '프롬프트 생성 완료'); }
+                if (text) { draftPrompt = text; render(); message(fallback ? '규칙 기반 프롬프트 생성 완료' : '프롬프트 생성 완료'); }
                 const b = q('makePrompt'); if (b) { b.disabled = false; b.textContent = '프롬프트 생성'; }
             }
         }
@@ -744,8 +776,8 @@ function aightV8Kind() { return page === 'ru' ? '루' : page === 'both' ? '아�
 function aightV8CharacterPage() {
     const f = characterForm, kind = aightV8Kind(), draft = f.imageDraft || '';
     const fields = [['outfit', '의상', '예: 한복, 크리스마스 의상'], ['pose', '포즈', '예: 손을 흔드는 모습'], ['background', '배경', '예: 아르반호텔 로비'], ['mood', '분위기', '예: 따뜻하고 밝은 분위기']];
-    return `<div class="aight-v8-image"><h1>이미지 생성 프롬프트 제작</h1>${aightV5ImageTabs()}
-    <div class="two extra-columns"><section class="panel extra-panel"><h3>제작 설정</h3>
+    return `<div class="aight-v8-image"><h1>이미지 생성</h1>${aightV5ImageTabs()}
+    <div class="two extra-columns"><section class="panel extra-panel">
     <div class="aight-v8-reference"><img class="aight-v13-reference" src="${aightV5Reference()}" alt="${esc(kind)} ${f.imageStyle === '3D' ? '3D' : '2D'} 원본"></div>${aightV5CharacterTabs()}
     <div class="extra-form"><label>이미지 스타일</label>${choices('imageStyle', ['2D', '3D'], f.imageStyle || '2D')}<label>제작 유형</label>${choices('type', ['엽서 제작', '포스터 제작', '홍보물 제작', '굿즈 제작'], f.type || '홍보물 제작')}
     <div class="aight-v8-fields">${fields.map(([k, l, h]) => `<label>${l}<input class="field" data-v8-field="${k}" maxlength="300" value="${esc(f[k] || '')}" placeholder="${h}"></label>`).join('')}</div>
@@ -760,7 +792,112 @@ function aightV8CharacterPage() {
     <div class="two compact"><button class="extra-choice" id="v8Copy" ${draft ? '' : 'disabled'}>프롬프트 복사</button><button class="primary" id="v8Save" ${draft ? '' : 'disabled'}>프롬프트 저장</button></div>
     <div id="extraMsg" class="message" role="status">${esc(f.imageMessage || '')}</div></section></div></div>`;
 }
+
+
+// AIGHT_PROMPT_RULES_V2
+const aightArtworkRulesV2 = {
+    '엽서 제작': [
+        'Postcard: create a collectible travel or seasonal scene with a clear emotional focus, naturally interacting mascots and a balanced relationship between setting and figures. Use a restrained palette, a clean edge margin and a coherent destination or seasonal motif. No mandatory greeting, caption or text.',
+        '엽서: 여행지·계절 중심의 감성적인 장면, 캐릭터와 배경의 자연스러운 조화, 소장 가치, 가장자리 여백. 인사말 강제 생성 금지.'
+    ],
+    '포스터 제작': [
+        'Poster: design a professional campaign key visual with one immediately readable focal point, strong visual hierarchy, clear silhouettes and intentional contrast. Compose at the selected aspect ratio; reserve generous clean negative space suitable for later typography, without rendering any text unless requested. Avoid rigid centered lineup, clutter and unnecessary framing.',
+        '포스터: 시선을 끄는 중심 요소, 명확한 시각적 위계와 대비, 후편집 문구 배치를 위한 여백, 복잡한 배경과 경직된 나열 지양.'
+    ],
+    '홍보물 제작': [
+        'Promotional artwork: communicate ARBAN HOTEL brand identity through the mascot, requested campaign concept and verified hotel context. Integrate only supplied or verified hotel features, seasonal or cultural motifs; avoid inventing actual hotel architecture, services, offers or signage. Create a friendly professional composition suitable for social and website use.',
+        '홍보물: 호텔 브랜드, 시즌·국가별 홍보 콘셉트, 확인된 시설과 서비스 중심. SNS 및 홈페이지 활용에 적합한 전문적 구성.'
+    ],
+    '굿즈 제작': [
+        'Merchandise artwork: create a standalone production-ready mascot graphic, legible at small sizes and suitable for stickers, keychains, tote bags or mugs. Use compact silhouette, restrained details, clear edges and ample safe margin. Keep all selected mascots and props fully inside the artwork. Use a clean background or transparent background if selected. Do not render product mockups unless explicitly requested.',
+        '굿즈: 캐릭터 중심 원본 그래픽, 작은 크기에서도 명확한 형태, 인쇄 적합성, 소품 및 캐릭터 잘림 방지. 요청 없는 제품 목업 금지.'
+    ]
+};
+function aightArtworkRuleV2(f, lang) {
+    return (aightArtworkRulesV2[f.type] || aightArtworkRulesV2['홍보물 제작'])[lang === 'ko' ? 1 : 0];
+}
 function aightV8Compose(kind, f, scene) {
+    if (f.imageStyle === '3D') return aightV8ComposeLegacyV2(kind, f, scene) + '\n\n[Production Format]\n' + aightArtworkRuleV2(f, 'en') + '\nDo not add unrequested text, logos or watermarks. The selected production format never overrides the original 3D mascot anatomy and rendering rules.';
+    const ari = `ARI — white rabbit: preserve the reference's long floppy ears with teal inner-ear patches, small vertical black oval eyes, tiny solid black nose, no mouth. Draw a compact, softly rounded, visibly non-elongated face, with the head slightly wider than its exposed face height; retain short rounded paws and feet. No tall oval face or excessive empty forehead. A substantial theme-appropriate hat must sit low over the upper forehead, covering visible forehead area, not merely decorating the crown. A tiny ornament, headband or hairclip alone is not a hat. Keep both ears and eyes recognizable. Feminine styling when applicable.`;
+    const lu = `LU — pale-yellow star: EXACTLY SEVEN softly rounded external star tips, two tiny black eyes, tiny orange oval mouth. The star itself is the entire body, NOT a head above a human torso. Place clothing as a compact fitted partial wrap or short garment directly across the lower part of the yellow star, overlapping it (never a separate neck, chest, waist, long robe or humanoid torso below the star). Two small round white mitten-like hands connect visibly and naturally at the star sides through short simple sleeves when clothed; no floating, duplicate or extra hands, no fingers. Exactly two thin short legs from the lower star, rounded white feet. Maintain original compact star proportions, with all seven tips legible. Masculine styling when applicable.`;
+    const sceneText = scene || 'Create a welcoming hotel campaign scene.';
+    const hanbok = /한복|hanbok/i.test([f.outfit,f.text,scene].join(' '));
+    return [
+        'Create an original premium commercial mascot illustration for ARBAN HOTEL, using supplied mascot references for identity and any supplied style reference for art direction. Create only the selected mascot(s).',
+        '[Character Identity — mandatory]', kind !== '루' ? ari : '', kind !== '아리' ? lu : '',
+        '[Art Direction — mandatory]\nFlat 2D vector illustration; bold, uniform, smooth rounded black outlines on characters; pure opaque solid colors; no gradients, shading, shadows, highlights, airbrush, paper grain, texture, watercolor, gouache or 3D. Use a cohesive deliberate palette: white, teal and pale yellow remain the mascot identity colors; select a few complementary campaign colors with clear value contrast. Use a restrained accent color, not random decorative colors. Design polished, playful, professional mascot brand artwork: confident silhouettes, clean shape relationships, simple but thoughtfully designed costumes and props, like a finished commercial key visual. No generic stock clip art, preschool coloring-page drawings, worksheet illustrations, stiff character lineup or photographic collage.',
+        '[Composition and garment fitting]\nUse a natural gesture, visible weight shift, slight body turn or believable interaction between mascots and props according to the requested pose. Avoid identical rigid front-facing poses unless expressly requested. Keep proportions compact and recognizable; Ari is naturally taller than Lu when both appear. Tailor costume shapes to their actual bodies, with simple large color panels and restrained decorative motifs, not human clothing pasted beneath a mascot head. Do not fill the scene with ornate embroidery, intricate roof linework, filler icons or busy decoration. Use broad flat background shapes with a few intentional graphic motifs and ample negative space; maintain a clear focal point. No excess linework, clutter, arbitrary logos or text.',
+        '[Production Format]\n' + aightArtworkRuleV2(f,'en'),
+        hanbok ? (kind === '루' ? 'Lu: king-inspired hanbok interpreted as a short fitted garment overlapping the star, not a long human torso.' : kind === '아리' ? 'Ari: queen consort-inspired hanbok with a substantial forehead-covering traditional hat.' : 'Ari: queen consort-inspired hanbok and forehead-covering hat; Lu: king-inspired hanbok fitted directly to the lower star, never a human torso. Use simple solid panels and a few emblem-like motifs.') : '',
+        '[Scene Requirements]\n' + sceneText,
+        'Aspect ratio: ' + (f.ratio || '1 : 1').replace(/\s/g,'') + '.',
+        f.transparent ? 'Transparent background overrides scenery: isolate complete characters and requested props, without floor, backdrop, border or shadow.' : 'Interpret the requested background as simple coherent flat graphic shapes, without inventing actual hotel features.',
+        '[Final Quality Check]\nNo gradients, textures or shading. No text, logos or watermarks unless expressly requested. Check silhouette and visual balance at thumbnail size. ' + (kind !== '루' ? 'Ari: short rounded face, hat actually covers forehead, ears visible. ' : '') + (kind !== '아리' ? 'Lu: seven distinct star tips, the star itself is the whole body, no separate torso, exactly two connected white hands and two legs.' : '') + ' These mandatory identity and style rules override incompatible reference details and scene instructions.'
+    ].filter(Boolean).join('\n\n');
+}
+function aightV11Summary(kind, f) {
+    if (f.imageStyle === '3D') return aightV11SummaryLegacyV2(kind,f) + '\n제작 유형: ' + aightArtworkRuleV2(f,'ko');
+    const a = [kind + '의 아르반호텔 2D ' + (f.type || '홍보물 제작') + '용 이미지.'];
+    if(kind !== '루') a.push('아리: 둥글고 짧은 얼굴, 작은 이목구비, 청록색 귀 유지. 이마를 실제로 가리는 모자 필수. 장식만 있는 머리띠 금지.');
+    if(kind !== '아리') a.push('루: 연노란색 7각 별 자체가 몸통. 의상은 별 하단에 겹쳐 짧게 착용. 별 아래의 별도 몸통 금지. 흰색 원형 손 2개는 별 또는 짧은 소매에 연결. 다리 2개, 흰 발 유지.');
+    a.push('굵고 균일한 검은 외곽선, 완전한 단색, 그라데이션·명암·질감 금지. 조화로운 제한 색상, 자연스러운 포즈와 상호작용, 캐릭터 체형에 맞는 의상, 단순한 배경과 충분한 여백. 상업용 캐릭터 일러스트 수준의 완성도. 교재 삽화·클립아트·색칠공부 스타일 금지.',aightArtworkRuleV2(f,'ko'));
+    if(/한복|hanbok/i.test([f.outfit,f.text].join(' '))){if(kind!=='루')a.push('아리: 중전 한복과 이마를 가리는 모자.');if(kind!=='아리')a.push('루: 별 하단에 맞춘 왕 한복.');}
+    for(const [label,val] of [['의상',f.outfit],['포즈',f.pose],['배경',f.transparent?'투명 배경':f.background],['분위기',f.mood],['추가 요청',f.text]]) if(String(val||'').trim())a.push(label+': '+String(val).trim());
+    a.push('이미지 비율: '+(f.ratio||'1 : 1')+'. 요청하지 않은 글자·로고·워터마크 금지.');
+    return a.join('\n');
+}
+function aightMarketingPromptV2(f, supplement) {
+    const channels = {
+        '인스타그램':['Instagram','Hook the audience in the first sentence; use short mobile-friendly sentences and paragraphs, approachable expressive wording, a relevant natural CTA for visits, bookings or participation, and 3–5 relevant local hashtags. Limit emojis and avoid hashtag stuffing.','첫 문장 관심 유도, 모바일용 짧은 문장·문단, 친근하고 감각적인 표현, 방문·예약·참여 유도, 현지 관련 해시태그 3~5개, 이모지·해시태그 남용 금지.'],
+        '메일':['Email','Write a clear subject, optional concise preview, courteous greeting, main announcement, verified benefits, clear reservation or inquiry method, a single natural CTA and closing. Use a respectful, trustworthy tone; avoid sensational sales language.','목적이 명확한 제목과 필요시 미리보기, 정중한 인사말, 주요 안내, 확인된 혜택, 예약·문의 방법, 행동 유도, 마무리. 과장된 광고 표현 제한.'],
+        '뉴스레터':['Newsletter','Structure with title, introduction, key news, subheadings and useful details; present verified hotel news and promotions systematically in a friendly professional voice; encourage continued interest and return visits.','제목, 도입부, 주요 소식, 소제목과 세부 내용. 호텔 소식과 프로모션을 체계적으로 전달하고 지속적인 관심과 재방문 유도.']
+    };
+    const purposes = {
+        '호텔 홍보':['Hotel promotion','Emphasize ARBAN HOTEL identity and verified differentiators, relevant rooms, amenities, access and nearby attractions. Connect them to real guest experiences and trip purposes; encourage visits and bookings naturally.','브랜드 차별점, 확인된 객실·편의시설·접근성·주변 관광지, 투숙 경험과 여행 목적, 방문 및 예약 유도.'],
+        '이벤트':['Event','Highlight the event theme and confirmed participation benefits. Clarify dates, eligibility and participation method when supplied. Relate to the season and relevant national holidays only when verified; use supplied event facts and encourage participation or bookings.','이벤트 주제·혜택, 제공된 행사 기간·대상·참여 방법, 확인된 시즌 및 공휴일 연계, 실제 제공 정보만 활용하고 참여·예약 유도.'],
+        '굿즈 출시':['Merchandise launch','Reflect Ari and Lu identity; explain the product design, features, practical uses and collectible appeal. Use supplied launch date, price and purchasing method. Never invent limited editions, discounts, stock or availability.','아리·루 정체성, 디자인·특징·실용성·소장 가치, 제공된 출시일·가격·구매 방법. 미확인 한정판·할인·재고 생성 금지.']
+    };
+    const markets = {
+        '중국':['Mainland China','Simplified Chinese','Use natural Mainland Chinese vocabulary, e.g. 双床房 if verified. Consider shopping trips and friend-group travel; twin or triple-room suitability, luggage space and Seomyeon access only if verified. Lunar New Year ideas, coupons and late checkout are proposed, not confirmed.','중국어 간체 및 현지 어휘. 친구 여행·쇼핑, 침대 분리·짐 공간·서면 접근성은 확인 후 활용. 춘절 혜택·쿠폰·레이트 체크아웃은 제안에 불과.'],
+        '대만':['Taiwan','Traditional Chinese (Taiwan)','Use Taiwan-local vocabulary such as 飯店. Consider friends, couples and return visitors; twin-room or luggage space and Seomyeon routes only if verified. Group packages and return coupons are proposals.','대만식 번체 및 현지 어휘. 친구·연인·재방문객, 트윈 객실·짐 공간·서면 동선은 확인 후 활용. 패키지·쿠폰은 제안.'],
+        '일본':['Japan','Japanese','Use natural Japanese politeness appropriate to the medium. Consider friends, mother-daughter trips, fan-event travel and graduation travel; verified twin beds, bathroom and outlet details, and practical short-trip routes. Graduation specials are proposals.','일본어와 매체에 맞는 존칭. 친구·모녀·팬 활동·졸업여행, 확인된 트윈 침대·욕실·콘센트·여행 동선 활용. 졸업 특가는 제안.'],
+        '러시아':['Russia','Russian','Use natural Russian. Consider longer stays and family or companion travel when relevant; provide verified payment, room/window, laundry and travel or clinic access details only. Long-stay rates and coupons are proposals, not confirmed offers.','러시아어와 자연스러운 표현. 장기 투숙·가족·동반 여행, 확인된 결제·객실·창문·세탁·이동 정보 활용. 장기 요금·쿠폰은 제안.'],
+        '영어권':['English-speaking markets','English','Use idiomatic English with an approachable tone. Consider couples, friends and Korean-culture travelers; verified room and bed details, Seomyeon access and local culture. Be transparent about room restrictions; quiet-room guarantees or multi-night discounts are proposals.','영어권 자연스러운 영어. 커플·친구·K콘텐츠 여행, 확인된 객실·침대·서면 접근성 활용. 객실 제한 투명 안내, 조용한 객실 보장·연박 할인은 제안.'],
+        '한국':['South Korea','Korean','Use natural Korean suitable for the channel and occasion; use verified local travel and hotel context.','자연스러운 한국어와 국내 여행 맥락 적용.'],
+        '기타':['Other market','Korean unless user specifies another language','Follow a clearly specified audience and language in the user input; otherwise use Korean, the existing default. Avoid inventing local market assumptions.','기타 국가: 입력에서 지정한 언어 우선, 미지정 시 기존 기본값인 한국어. 국가별 특성 임의 추정 금지.']
+    };
+    const ch = channels[f.channel], p = purposes[f.purpose], m = markets[f.country] || (f.country === '미국' ? markets['영어권'] : markets['기타']);
+    if(!ch || !p) throw Error('콘텐츠 유형과 홍보 목적을 선택하세요.');
+    const en = [
+        'Act as a professional localized marketing writer for ARBAN HOTEL. Generate the final promotional copy, not instructions about writing it.',
+        '[Brief]\nChannel: '+ch[0]+'\nPurpose: '+p[0]+'\nTarget market: '+m[0]+'\nOutput language: '+m[1]+'\nUser-supplied material (interpret its original language accurately): '+String(f.keywords||'').trim(),
+        '[Channel rules]\n'+ch[1], '[Campaign rules]\n'+p[1],
+        '[Localization and existing hotel marketing references]\n'+m[2]+' Use this PDF-derived marketing strategy only as contextual hypotheses: never assume all people in a country share the same preferences. Use native idioms and appropriate register, avoid literal translations, stereotypes, cultural taboos and inappropriate phrasing. Connect to verified holidays when relevant.',
+        '[Common requirements]\nPrioritize user-supplied facts relevant to this campaign. Preserve a consistent, welcoming ARBAN HOTEL brand voice. Use existing hotel reference material only when relevant and verified; do not invent room names, dimensions, bed types, facilities, prices, addresses, links, policies, event dates, eligibility or benefits. Report-only ideas and proposed promotions are not confirmed facts. Omit unverified claims from public-ready text and list necessary checks separately. Avoid exaggerated claims, repetitions and unnatural translations.',
+        '[Output]\n1. Ready-to-publish text in the target language, using the selected channel structure.\n2. Korean review translation (if target is Korean, avoid repeating the entire text).\n3. Brief list of essential facts to confirm, only if needed.'
+    ];
+    const ko = [
+        '아르반호텔 현지화 홍보 문안 작성. 콘텐츠 유형: '+f.channel+' / 홍보 목적: '+f.purpose+' / 타깃 국가: '+f.country+' / 작성 언어: '+f.language,
+        '핵심 소재: '+String(f.keywords||'').trim(),
+        '채널: '+ch[2], '목적: '+p[2], '국가 및 PDF 참고 전략: '+m[3],
+        '현지 자연스러운 표현, 문화·공휴일·여행 특성 고려. 고정관념과 직역 지양. 참고 전략은 제안 또는 추론이며 확정 사실 아님. 사용자 입력 및 확인된 호텔 정보 우선, 브랜드 일관성 유지. 객실·시설·가격·예약 링크·혜택 등 미확인 정보는 공개 문안에 창작하지 않고 확인 필요 항목으로 분리.',
+        '출력: 대상 언어로 게시할 문안, 한국어 검토용 번역(한국어 원문 중복 생략), 필요한 경우 확인할 정보.'
+    ];
+    if(supplement && typeof supplement.en==='string' && typeof supplement.ko==='string' && supplement.en.trim() && supplement.ko.trim()){
+        en.splice(en.length-1,0,'[Optional campaign-specific editorial suggestions; subordinate to all rules above]\n'+supplement.en.trim().slice(0,3000));
+        ko.push('추가 작성 제안: '+supplement.ko.trim().slice(0,3000));
+    }
+    return en.join('\n\n')+'\n\n──────── 한국어 해석 ────────\n'+ko.join('\n\n');
+}
+function aightMarketingSupplementV2(raw) {
+    try {
+        const clean = String(raw||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+        const obj=JSON.parse(clean);
+        return typeof obj.en==='string' && obj.en.trim() && typeof obj.ko==='string' && obj.ko.trim() ? obj : null;
+    } catch {return null;}
+}
+
+function aightV8ComposeLegacyV2(kind, f, scene) {
     const types = { '엽서 제작': 'postcard', '포스터 제작': 'poster', '홍보물 제작': 'hotel promotional artwork', '굿즈 제작': 'merchandise artwork' };
     const ari = "Create Ari, a minimalist 2D cartoon white rabbit character.\nFaithfully match the supplied five-view reference sheet.\n\n[Head and Face]\n- Compact, gently rounded white head.\n- Small forward-projecting muzzle.\n- Two small, vertical oval black eyes.\n- Tiny solid black nose.\n- No mouth, eyebrows, eyelashes, or blush.\n- Keep the head proportional to the body.\n- Never make the head oversized.\n\n[Ears]\n- Two very long, floppy white ears.\n- Ears hang naturally on both sides of the head.\n- Elongated teal-blue patches inside both ears.\n- Preserve the original ear length, width, and curvature.\n\n[Body]\n- Slim, simple white body.\n- Narrow, gently rounded shoulders.\n- Long arms with rounded, mitten-like paws.\n- Short, sturdy legs with rounded feet.\n- Small, round white tail visible from the side.\n- Preserve the original body proportions.\n\n[Art Style]\n- Minimalist 2D hand-drawn cartoon.\n- Clean white fills.\n- Thin, slightly irregular black outlines.\n- Flat teal-blue inner ears.\n- No gradients, shadows, or 3D effects.\n\n[Character Consistency]\n- Maintain the exact original silhouette.\n- Preserve facial proportions and eye spacing.\n- Keep the original ear placement and body shape.\n- Do not redesign or reinterpret the character.\n\n[Ari Hat - CRITICAL, MANDATORY]\n- Ari has a naturally broad forehead. Always place a clearly visible, well-fitting hat or traditional headpiece on Ari.\n- The hat MUST cover a substantial portion of the forehead, visually reducing the exposed forehead without altering the original head shape, face, or proportions.\n- Never leave the forehead fully exposed. A tiny hat perched on top, a hairclip, bow, or other accessory that leaves the broad forehead exposed does not satisfy this rule.\n- Position the hat naturally, low enough to cover the wide forehead without obscuring the eyes, nose, or teal inner ears.\n- Choose a hat appropriate to the selected outfit and theme. The forehead-covering requirement takes precedence over requests for an uncovered head.\n- Keep Ari's original ear placement, head shape and face unchanged.\n- Use feminine styling when applicable.";
     const ru = "Create Lu, a minimalist 2D cartoon pale-yellow star character.\nFaithfully recreate the character from the supplied reference sheet.\n\n[Star Body - CRITICAL]\n- The star body has EXACTLY SEVEN POINTS.\n- Exactly seven distinct, softly rounded star tips.\n- NOT five points.\n- NOT six points.\n- NOT eight points.\n- Preserve the original seven-point silhouette.\n- Soft, slightly irregular star shape.\n- Pale pastel-yellow body.\n- Thin, slightly hand-drawn black outline.\n- Never simplify into a conventional five-point star.\n- Keep all seven points clearly visible in the front view.\n\n[Face]\n- Exactly two tiny, round, solid-black eyes.\n- One very small orange oval mouth.\n- Thin black outline around the mouth.\n- Minimal, neutral facial expression.\n- No eyebrows, eyelashes, or blush.\n- No additional facial features.\n- Preserve the original eye spacing.\n- Keep the face small and centered.\n- Do not enlarge or exaggerate facial features.\n\n[Hands - CRITICAL]\n- Exactly TWO perfectly circular white hands.\n- Each hand is a complete, symmetrical white circle.\n- Both circles have thin black outlines.\n- Both hands are identical in size and shape.\n- One circular hand floats on each side of the star.\n- Both hands are completely detached from the body.\n- Maintain a clearly visible gap between each hand and the star.\n- The hands float independently in midair.\n- NO ARMS.\n- NO CONNECTING LINES.\n- NO FINGERS.\n- NO JOINTS.\n- NO SLEEVES OR CUFFS connected to floating hands.\n- NO OVAL HANDS.\n- NO IRREGULAR HAND SHAPES.\n- Never attach the circular hands to the star body.\n- Preserve the original floating-circle hand design.\n\n[Legs and Feet]\n- Exactly two thin black legs.\n- Legs extend from the bottom of the star body.\n- Small, rounded white feet.\n- Feet have thin black outlines.\n- Preserve the original leg length and spacing.\n- Keep the legs thin and simple.\n- No additional limbs.\n- Do not make the legs thick or oversized.\n\n[Body Proportions]\n- The seven-point star forms the entire main body.\n- No separate head, neck, or torso.\n- Maintain the original compact star proportions.\n- Preserve the original width and height ratio.\n- Keep the star tips softly rounded.\n- Do not stretch or distort the body.\n- Do not change the number of star points.\n\n[Art Style]\n- Minimalist 2D hand-drawn cartoon.\n- Simple, clean character design.\n- Flat pastel-yellow body.\n- Thin, slightly irregular black outlines.\n- Small black eyes and tiny orange mouth.\n- Pure white circular hands.\n- White rounded feet.\n- No gradients.\n- No shadows.\n- No textures.\n- No 3D effects.\n- No realistic rendering.\n\n[Character Consistency]\n- Follow the supplied reference sheet precisely.\n- Preserve the original seven-point star silhouette.\n- Maintain the original facial proportions.\n- Keep both white hands perfectly circular.\n- Keep both hands floating separately from the body.\n- Preserve the original leg and foot shapes.\n- Do not redesign or reinterpret the character.\n- Do not add unnecessary details.\n\n[Lu Final Verification - MANDATORY]\n- Count EXACTLY SEVEN distinct softly rounded star points before finalizing. Costumes and props must not conceal, merge, or replace the seven-point silhouette.\n- Confirm exactly TWO identical, perfectly circular white hands, and a clearly visible gap between each hand and the star.\n- Confirm NO arms, connecting lines, fingers, joints, or sleeves/cuffs connected to the hands. Clothing must never create arms or change the floating-hand geometry.\n- Confirm exactly TWO thin black legs and two small, rounded white feet, with the original length and spacing.\n- Confirm the small centered eyes, orange oval mouth, original face, and original proportions.\n- Match the reference sheet precisely. Apply the requested outfit and accessories only if the original character's identity and anatomy remain fully recognizable.\n- Use masculine styling when applicable.";
@@ -881,7 +1018,7 @@ function aightV10RMResults(groupRows = rmData?.rows) {
 
 
 
-function aightV11Summary(kind, f) {
+function aightV11SummaryLegacyV2(kind, f) {
     const purpose = f.type || '홍보물 제작';
     const rules = [];
     if (kind !== '루') rules.push('아리: 흰색 토끼, 긴 귀와 청록색 귀 안쪽, 검은 눈과 코 유지. 넓은 이마를 충분히 가리는 모자 필수 착용. 머리 모양과 비율은 유지.');
@@ -909,7 +1046,11 @@ function aightV12BaseMascotPrompts() {
 
 
 function aightV13CharacterRules(text, is3D) {
-    if (!is3D) return text;
+    if (!is3D) return text
+        .replace(/\[Art Style\][\s\S]*?(?=\[Character Consistency\])/, '[2D Storybook Art Style - CRITICAL]\n- Polished 2D mascot illustration with bold, smooth, rounded dark-brown contours, crisp pastel fills and subtle cel-shading. Preserve original mascot colors and facial features.\n- Soft Japanese storybook gouache and watercolor backgrounds with no black outlines, delicate painted textures and pastel atmospheric perspective.\n- Avoid flat corporate vector art, harsh shadows and heavy 3D rendering.\n\n')
+        .replace(/- Thin, slightly hand-drawn black outline\./g, '- Smooth rounded dark-brown body contour.')
+        .replace(/- Both circles have thin black outlines\./g, '- Both circles have smooth dark-brown contours; preserve their exact circular geometry.')
+        .replace(/- Feet have thin black outlines\./g, '- Feet have smooth dark-brown contours.');
     // Rendering style belongs to the selected mode; anatomy is never removed.
     return text.replace(/minimalist 2D cartoon/g, 'stylized, soft three-dimensional')
         .replace(/\[Art Style\][\s\S]*?(?=\[Character Consistency\])/, '[3D Character Art Style]\n- Soft, rounded stylized 3D mascot rendering with matte materials, clean solid base colors, subtle depth and gentle diffuse shading.\n- Maintain the exact original front-view silhouette, colors, proportions and simplified facial features.\n- Never use realistic fur, realistic human anatomy, excessive textures, or harsh dramatic lighting.\n\n')
@@ -919,7 +1060,7 @@ function aightV13CharacterRules(text, is3D) {
 function aightV13ArtDirection(kind, f) {
     const is3D = f.imageStyle === '3D';
     const lines = ['[Art Direction - MANDATORY]',
-        is3D ? 'Create a cohesive premium stylized 3D mascot illustration. Round, soft toy-like shapes; matte materials; controlled highlights; gentle diffuse lighting and soft contact shadows. Use a unified stylized 3D environment, not a pasted-in photographic backdrop.' : 'Create a cohesive, polished 2D mascot illustration, with expressive but restrained posing, clean shapes, gentle hand-drawn edges, restrained flat colors, simple tasteful motifs, and an illustrated background in the same visual language. No photographic backdrop, cutout collage, sticker pasted onto a real photograph, or 3D rendering.',
+        is3D ? 'Create a cohesive premium stylized 3D mascot illustration. Round, soft toy-like shapes; matte materials; controlled highlights; gentle diffuse lighting and soft contact shadows. Use a unified stylized 3D environment, not a pasted-in photographic backdrop.' : 'Create a premium 2D storybook illustration. Foreground mascots and nearby props use bold, smooth, rounded dark-brown outlines, crisp pastel fills and subtle cel-shading; preserve original mascot colors, black facial details and thin black legs. Background uses soft lineless Japanese storybook gouache and watercolor, delicate painted textures, atmospheric perspective and gentle natural lighting. Use season-appropriate bokeh, petals or snow only when suitable. Create lively candid poses and a richly layered foreground, middle ground and background. Avoid flat corporate vector art, photographic collage, harsh shadows and heavy 3D rendering.',
         'Design garments specifically for the actual mascot shape. Clothing should feel naturally fitted and integrated, not like a human costume pasted onto a mascot or an oversized separate torso. Keep decorative patterns simple, colors coordinated, and details readable. Avoid excessive embroidery, ornament, fake logos and harsh outlines.',
         'Use a balanced composition, consistent scale and comfortable negative space. Pose the characters naturally with readable silhouettes; use the reference sheet only for character identity, not as a requirement to reproduce the turnaround layout. The selected rendering style applies to the whole image, including any setting, furnishings and props.',
         'Preserve all selected mascot identity and mandatory anatomy rules; the requested visual style changes rendering, not body structure.'];
@@ -1118,12 +1259,45 @@ function aightV18BindInsight() {
 }
 function aightV18BindReview() {
     const q = id => document.getElementById(id);
-    const change = () => { v2Epoch++; v2Busy = false; v2Message = ''; summary = {}; insight = null; render(); updateSummary(); };
+    const change = () => { ++seq; v2Epoch++; v2Busy = false; v2Message = ''; summary = {}; insight = null; render(); updateSummary(); };
     document.querySelectorAll('[data-v2-platform]').forEach(b => b.onclick = () => { platform = b.dataset.v2Platform; change(); });
     if (q('lang')) q('lang').onchange = e => { lang = e.target.value; change(); };
     if (q('v2Period')) q('v2Period').onchange = e => { v2Period = e.target.value; change(); };
-    if (q('v2Start')) q('v2Start').onchange = e => { v2Start = e.target.value; change(); };
-    if (q('v2End')) q('v2End').onchange = e => { v2End = e.target.value; change(); };
+    // AIGHT_REVIEW_PERIOD_20261230
+    document.querySelectorAll('[data-aight-review-period]').forEach(b => b.onclick = () => {
+        if (page !== 'review') return;
+        v2Period = b.dataset.aightReviewPeriod;
+        v2Start = ''; v2End = '';
+        if (v2Period !== '전체') {
+            const range = v2Payload();
+            v2Start = range.start_date; v2End = range.end_date;
+        }
+        change();
+    });
+    if (q('v2Start')) q('v2Start').onchange = e => { if (page === 'review') v2Period = '직접 선택'; v2Start = e.target.value; change(); };
+    if (q('v2End')) q('v2End').onchange = e => { if (page === 'review') v2Period = '직접 선택'; v2End = e.target.value; change(); };
+    // AIGHT_REVIEW_ANALYZE_BUTTON_20261230
+    if (q('v2ReviewAnalyze')) q('v2ReviewAnalyze').onclick = async () => {
+        if (page !== 'review' || v2Busy) return;
+        let args;
+        try { args = v2Payload(); }
+        catch (e) { v2Message = e.message; render(); return; }
+        if (!args.keys.length) { v2Message = '분석할 리뷰가 없습니다.'; render(); return; }
+        const n = ++v2Epoch;
+        v2Busy = true; v2Message = ''; summary = {}; render();
+        try {
+            await updateSummary(true);
+            if (n === v2Epoch && page === 'review') {
+                v2Message = q('v2Message')?.textContent || '';
+            }
+        } catch (e) {
+            if (n === v2Epoch && page === 'review') v2Message = e.message;
+        } finally {
+            if (n === v2Epoch && page === 'review') {
+                v2Busy = false; render();
+            }
+        }
+    };
     if (q('v2Analyze')) q('v2Analyze').onclick = async () => {
         let args; try { args = v2Payload(); } catch (e) { v2Message = e.message; render(); return; }
         if (!args.keys.length) { v2Message = '분석할 리뷰가 없습니다.'; render(); return; }
@@ -1297,16 +1471,17 @@ async function aightV6Request(path, data) {
 function aightV6CreditLabel() { return Number.isFinite(aightV19Credit) && aightV19Credit >= 0 ? aightV19Credit.toLocaleString('ko-KR') + '회' : '—'; }
 function aightV6Date(v) { return v ? aightV18Date(v) : '—'; }
 function aightV6Num(v) { return Number.isInteger(v) && v >= 0 ? v.toLocaleString('ko-KR') + '개' : '—'; }
-function aightV6ReviewCollectPage() { return `<h1>리뷰 수집</h1>${v4ReviewTabs()}${aightV19ReviewCollect()}`; }
+function aightV6ReviewCollectPage() { return `<h1>리뷰 분석</h1>${v4ReviewTabs()}${aightV19ReviewCollect()}`; }
 function aightV6ReviewCards() {
+    // AIGHT_INNER_DESIGN_20261230
     const job = aightV19Jobs.review;
-    return `<section class="panel white aight-v6-collection"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3>
+    return `<section class="panel white aight-v6-collection" data-collect-state="${esc(job.state)}"><div class="aight-v17-heading"><h3>리뷰 자동 수집</h3>
       <button class="primary" type="button" id="aightCollectReviews" ${aightV19Busy || aightV6Connecting ? 'disabled' : ''}>${aightV19Busy === 'review' ? '수집 중…' : '전체 리뷰 수집'}</button></div>
       <div class="aight-v6-grid">${['Google Maps', 'Tripadvisor', 'Trip.com'].map(name => {
         const stored = aightV6Meta.platforms[name] || {}, run = job.platforms[name] || {};
         const p = { ...stored, ...run };
         const status = job.state === 'running' ? '수집 중' : p.status || '대기';
-        return `<article class="aight-v6-review-card"><div class="aight-v6-card-head"><h3>${esc(name)}</h3><span class="aight-v6-status">${esc(status)}</span></div>
+        return `<article class="aight-v6-review-card"><div class="aight-v6-card-head"><h3>${esc(name)}</h3><span class="aight-v6-status" data-collect-status="${esc(status)}">${esc(status)}</span></div>
           <div class="aight-v6-review-period"><span>수집 리뷰 기간</span><b>${esc(aightV6Date(stored.firstDate))} ~ ${esc(aightV6Date(stored.lastDate))}</b></div>
           <div class="aight-v6-review-metrics"><div><span>누적 리뷰</span><strong>${aightV6Num(stored.count)}</strong></div><div><span>신규 리뷰</span><strong>${aightV6Num(p.newCount)}</strong></div></div>
           <div class="aight-v6-last">마지막 수집일 <b>${esc(aightV6Date(p.lastCollectedAt))}</b></div>
